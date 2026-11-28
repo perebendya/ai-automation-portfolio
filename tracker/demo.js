@@ -74,14 +74,9 @@ function demoPlan() {
 }
 
 function renderDemo() {
-  const done = courseChecklist.dates();
   const course = {
     title: "Системний дизайн",
-    note: "Десять уроків із практикою та фінальним тестом. У саду курс відкривається натисканням на березу, а черв’ячок веде до вправи про права доступу.",
-    items: courseChecklist.lessons.map(([id, title]) => ({
-      id: "course-" + id, courseLesson: id, text: title, done: !!done[id], doneOn: done[id] || ""
-    })),
-    links: [{label:"Відкрити курс",url:"./architecture/"}, {label:"Врятувати корінці",url:"./architecture/"}]
+    links: [{label: "Про приватний курс", url: "./architecture/"}]
   };
   render(demoState.jobs, [], [...demoState.prep, course], demoPlan());
 }
@@ -103,10 +98,6 @@ function send(path, payload, focus = null) {
       section.items.push(item);
     }
     Object.assign(item, { done: true, doneOn: todayISO });
-  } else if (path.startsWith("prep/course-")) {
-    courseChecklist.set(path.slice("prep/course-".length), payload.done);
-  } else if (path.startsWith("prep/course-")) {
-    courseChecklist.set(path.slice("prep/course-".length), payload.done);
   } else if (path.startsWith("prep/")) {
     const item = items.find(item => item.id === path.slice(5));
     if (!item) return false;

@@ -855,9 +855,6 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
   color: var(--ink); background: var(--surface); font: 600 .85rem/1.4 var(--body);
 }
 body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hidden; }
-.lesson-check { display: flex; gap: .625rem; align-items: baseline; }
-.lesson-check a { color: var(--accent); text-underline-offset: .2em; }
-.lesson-check input:checked + a { color: var(--muted); }
 @media (min-width: 64rem) and (max-width: 91rem) {
   main#app { margin-left: 8.5rem; width: calc(100% - 8.5rem); }
 }
@@ -882,8 +879,8 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
 </head>
 <body>
 <main id="app"></main>
-<a class="course-entrance" href="./architecture/" target="_blank" rel="noopener" aria-label="Відкрити курс «Системний дизайн» у новій вкладці"></a>
-<a class="worm-entrance" href="./architecture/" target="_blank" rel="noopener" data-hint="Врятувати корінці" aria-label="Врятувати корінці. Продовжити курс у новій вкладці"></a>
+<a class="course-entrance" href="./architecture/" target="_blank" rel="noopener" aria-label="Про приватний курс системного дизайну та архітектури (нова вкладка)"></a>
+<a class="worm-entrance" href="./architecture/" target="_blank" rel="noopener" data-hint="Врятувати корінці" aria-label="Врятувати корінці. Про приватний курс (нова вкладка)"></a>
 
 <svg class="ambient-field" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <defs>
@@ -1078,7 +1075,6 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
   </g>
 </svg>
 
-<script src="./architecture/checklist.js"></script>
 <script src="./demo.js"></script>
 <script>
 const gardenEntrances = document.querySelectorAll("body > :is(.course-entrance, .worm-entrance)");
@@ -1508,12 +1504,6 @@ function checklistBox(item, prefix) {
       if (prefix === "today" && box.checked) document.getElementById(`plant-${item.id}`)?.classList.add("just-bloomed");
     } else { box.checked = item.done; box.disabled = false; }
   };
-  if (item.courseLesson) {
-    box.setAttribute("aria-label", "Пройдено · " + item.text);
-    const link = el("a", { href: "./architecture/#" + encodeURIComponent(item.courseLesson),
-      target: "_blank", rel: "noopener", text: item.text, title: "Відкрити урок у новій вкладці" });
-    return el("div", { class: "lesson-check" }, box, link);
-  }
   return el("label", {}, box, el("span", { text: item.text }));
 }
 function section(s, i) {
@@ -2712,7 +2702,7 @@ function refreshInterests() {
   document.querySelectorAll(".queue-workspace, .closed-table, .company-choice").forEach(node => node.dispatchEvent(new Event("interests-changed")));
 }
 window.addEventListener("storage", e => {
-  if (e.key === courseChecklist.changeKey || e.key === "tochka-demo-v1-day" || e.key === demoStore || e.key === null) {
+  if (e.key === "tochka-demo-v1-day" || e.key === demoStore || e.key === null) {
     load();
   }
   if (e.key !== "tochka-demo-v1-interests" && e.key !== null) return;
