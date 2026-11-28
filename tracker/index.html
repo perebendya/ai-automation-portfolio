@@ -1,0 +1,2728 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Точка росту · Демо трекера вакансій</title>
+<meta name="description" content="Інтерактивний трекер пошуку роботи. Полистай вакансії, відкрий картку або відміть виконану справу, щоб побачити, як росте сад.">
+<!-- Пагінець із шапки, спрощений для вкладки браузера. -->
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAACxLAAAsSwGlPZapAAAFOklEQVR4nO2ZW2gcVRjHj5e2VlTUB7UKUumTgj5UEIQ8KAhai1oRRfTBx1YRpVBRNJCHamZSk16CaUztFcSStXvOdpNsm86ZPXNJNkmzzc5lc2mSnZNorQ9WayXV2hqOnCSbTDZtuptNL7MzP/hg9yx7Zv//833nfDMLQEBAQEBAQEBAQOlAKbnDpsrjJlXW2KPyKlDqGMPtD5iO+p7pkN0GJabpKJdMqjAeKao8D0qR9E+J+w1H+cikpMtwyHhWcG4kR9QVoJSwJ1KbHDCocuFKorNhOOR3UCqkKFlpUtI432pfxoAW4HWSyeQS0yHlpkPO5yO6Y1B2v/8CeBljRH3MpEpnvises1rZ8aH4TAZkSBnwKlaGvGBS5c98xR8fjrP9Hc3usd9CLHQb8CLWiPquQcm/+Yrnsa+zhTWbra4xcgB4EYOStwvZ6Hi0WMdYFY6w7mEyPWZR5WXgNQxKXjIpuViI+MRgnFXLEba/s2Vm3FFOeS79U5SsNBzyRyHiU47CdupRJmLEtIGZ3d+gymbgJQght/OOrhDxPA52H5kQ/127a/NzyHkrgx8EXsKkZGOh4nndc/E85D7Jtfpk+6L9sC+PhFeIUnitIEU2ihhuFTFqECX0gyDBvaIExUoMN4gSLKuIRu9c6DV4r25Scq4Q8aQPT2x6XPxOvcm9859LU/LQohkgYtSfdXnekNA/AoZHRQm9syMWW1bINUyHVBcivmMwzmrik+J5cDOmV98hm8BiImBUmZcBrhAk9Ksowfcbkg1Lrja/NarfZ1DyV97NzlCc1aqHp691wLXz89vgdDq9dFENEDF8plADXGGLEnpyXgMy5MN8xSczhH2jTe74PHgWHJ869/mdoZXRngKLDWPsFkFCPy/UBAHDMRHDNVeavyejpPIVnz3usnHMPuY6DtX14FohYFRTRBbwkrgoSPC13HlPjLY9nG/a1+WIb+yOuepe2QquJVtkuErEaLwoEzAcE+Loafe8+qBaezXx7SdltkOZqXkeexLNXHR20/ueMXYruNaIGB4qxoDJTIADNYnQcj5fbLDzHu2kOjafeLkPsxoyW/yutiaWcqb6fUepvy7iOV/hyBMCRv8VbQJGlXw+aOvlHcPqFcXD1FEmyrO/uzfRzHoyhAu/ZDnKp3x/AtcTUUL1xRsAx2pw0yPQ0k93Z+Ya0DVE2O725lnfqZIj7McTR7hwnvr9FlWeBTeCbQTdK2J0ulgTarWWCLR1fnS5+neFRY1WVu1qcHjUaVGm9GP++VmDks8W/ZwvFEFCzxVbCl/HIxe4ASlXW1uvN80Rzh9v9WTIAL9P6O9vuxvcLIgy2lRsFhzsIYz0YrarvYltkSNsOznMU388dCJ2hvRKrbyl5Y+/wc2KKEGxGAP2dEoMpnUWsTUW7dX2J39JLvhm6kZnwvhCDKjTY4yXAY+wpa4FXkWUYJkgoeFCDdimRqcM0P6OJj24+m4qSOguAaPPRYzO5GsAr/uJ1bc1DZQKFaHQ0iqM1gkS/FbAMCVI8Kz7/K+SUaauLcb2dUms0VCyBtSDUoa5ujVotW3I1r0rPgZ+AdrqJ3MMsPS3gF+Atl6ea0A43fYq8AthS9uca8AhW30R+AVoaRW5BiBLWwf8QtjS188pAVv7APgFZOuvzDHA0rz1F1YxhE119WUyoBH4hVAisRza2sXZJmingJ+AttadmwWhtP4o8AvQ1mvnnAS2+gbwC9DS3/T1URgbjC0LW3rXzCmgd/Ex4CdC6fTSsKW/zoO/vtG/JyAgICAgICAA+JX/AcQrJ6sNG5pFAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Cpath%20d%3D%22M15%2026Q13%2019%2018%2013%22%20fill%3D%22none%22%20stroke%3D%22%23AED3C3%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M15%2020C9%2022%205%2018%203.5%2012C9%2010.7%2014.5%2013.3%2015%2020Z%22%20fill%3D%22%2388BCAF%22%2F%3E%3Cpath%20d%3D%22M15%2018C14.8%2010.7%2020.5%205.5%2028.2%204.8C27.2%2012.8%2022.2%2018.7%2015%2018Z%22%20fill%3D%22%23D1DFC0%22%2F%3E%3Cpath%20d%3D%22M15%2018Q21.2%2015.3%2026.3%207C24.2%2014.2%2020.2%2018.4%2015%2018Z%22%20fill%3D%22%2388BCAF%22%2F%3E%3C%2Fsvg%3E">
+<!-- Шрифти з мережі; без інтернету сторінка працює на системних. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root {
+  --canvas: #ECF3F4; --surface: #F8FBFB; --band: #E7EFF2; --ink: #202D38; --muted: #536573; --line: #CCD9DD;
+  --go: #17875A; --stop: #C2334A; --idle: #8B91A8; --win: #B87A00;
+  --sky: #9ABFD4; --accent: #245975; --selected: #345F76; --on-selected: #FFF;
+  --favorite: #795018; --met: #24654E; --blocked: #9B3945;
+  --fresh: #194966; --fresh-bg: #D4E9F4; --fresh-line: #83A9BD;
+  --display: "Unbounded", "PT Sans", system-ui, sans-serif;
+  --body: "Onest", "PT Sans", system-ui, sans-serif;
+  --field-blue: #C4DFF2; --field-teal: #BFE3D4; --leaf: #356E61; --leaf-light: #A5CFA4;
+  --panel-radius: 20px; --horizon-glow: transparent; --day-action: #F4D5A4; --day-action-ink: #48381F;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #3B505B; --surface: #35434C; --band: #43545B; --ink: #F7F6EF; --muted: #DAE5DF; --line: #556A6D;
+    --go: #3FBF8A; --stop: #F0667C; --idle: #7D84A3; --win: #F2B632;
+    --accent: #C0E6EA; --selected: #B9DCE0; --on-selected: #203B40;
+    --favorite: #F9D9A6; --met: #B7E6C6; --blocked: #FFC4B7;
+    --fresh: #D9F1FF; --fresh-bg: #324E61; --fresh-line: #658B9E;
+    --field-blue: #486879; --field-teal: #536E70; --leaf: #B3D7BB; --leaf-light: #E1E8B9;
+    --horizon-glow: rgb(255 196 159 / .43); --day-action: #F2C997; --day-action-ink: #3F3021;
+  }
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body {
+  margin: 0; color: var(--ink); font: 400 1rem/1.5 var(--body);
+  min-height: 100vh; isolation: isolate; background: var(--canvas);
+}
+.ambient-field {
+  position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; color: var(--accent);
+  background:
+    radial-gradient(ellipse 52% 30% at 78% 58%, var(--horizon-glow), transparent 98%),
+    radial-gradient(ellipse 46% 47% at 89% 0%, color-mix(in srgb, var(--field-teal) 65%, transparent), transparent),
+    radial-gradient(ellipse 63% 76% at 0% 10%, var(--field-blue), transparent),
+    radial-gradient(ellipse 67% 78% at 100% 92%, var(--field-teal), transparent),
+    linear-gradient(130deg, var(--canvas) 30%, color-mix(in srgb, var(--canvas) 75%, var(--field-blue)));
+}
+main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+
+.is-go { --c: var(--go); } .is-stop { --c: var(--stop); } .is-win { --c: var(--win); }
+.is-idle, .is-shut { --c: var(--idle); }
+
+.masthead {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto;
+  grid-template-areas: "name growth" "tabs growth"; align-items: center; gap: .25rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.tracker-name { grid-area: name; margin: 0; font: 500 clamp(2rem, 3.4vw, 3.15rem)/1.12 var(--display); letter-spacing: -.035em; }
+.tracker-name em { color: var(--leaf); font: italic 1.22em/1 "STIX Two Text", Georgia, serif; letter-spacing: -.025em; }
+.growth { grid-area: growth; display: flex; align-items: center; gap: .75rem; margin: 0; }
+.growth figcaption { display: grid; gap: .125rem; text-align: end; color: var(--muted); font-size: .875rem; }
+.growth strong { color: var(--ink); font-size: 1.25rem; font-weight: 600; }
+.growth-art { display: block; width: clamp(9rem, 14vw, 13rem); height: clamp(6rem, 9vw, 8rem); }
+.view-title { margin: 1.5rem 0 .875rem; font: 500 clamp(1.35rem, 2.1vw, 1.875rem)/1.22 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+.view-title span { color: var(--leaf); font-weight: 700; }
+.tabs { grid-area: tabs; display: flex; gap: clamp(.75rem, 2vw, 1.75rem); max-width: 100%; overflow-x: auto; }
+.tabs :is(button, a) { text-decoration: none; padding: .6rem 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 500 .9375rem/1.3 var(--body); white-space: nowrap; cursor: pointer; }
+.tabs :is(button, a):hover { color: var(--ink); }
+.tabs button[aria-pressed="true"] { color: var(--accent); font-weight: 600; border-bottom-color: currentColor; box-shadow: inset 0 -1px currentColor; }
+.tabs :is(button, a):focus-visible { outline-offset: -2px; }
+.tabs small { margin-left: .375rem; font-size: .8125rem; font-variant-numeric: tabular-nums; opacity: .75; }
+.tabs [aria-pressed="true"] small { opacity: 1; }
+@media (max-width: 46rem) {
+  .masthead { grid-template-areas: "name growth" "tabs tabs"; }
+  .growth-art { width: 6.5rem; height: 4.5rem; }
+}
+@media (max-width: 28rem) {
+  .tracker-name { font-size: 1.625rem; }
+  .masthead, .growth { gap: .25rem; }
+  .growth-art { width: 3.75rem; height: 3.5rem; }
+  .growth figcaption { max-width: 5rem; font-size: .75rem; }
+  .growth strong { font-size: .9375rem; }
+}
+
+.list { border: 1px solid var(--line); border-radius: var(--panel-radius); overflow: hidden; }
+.list details + details { border-top: 1px solid var(--panel-divider); }
+.list > details[open] { background: var(--inset-fill); }
+.list summary:not(:where(.task-results summary)) {
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 15rem) 1rem; gap: .25rem 1rem; align-items: center;
+  padding: .875rem 1.25rem; cursor: pointer; list-style: none;
+}
+.list summary:not(:where(.task-results summary))::-webkit-details-marker { display: none; }
+.list summary:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.list summary:not(:where(.task-results summary))::after {
+  content: ""; width: .5rem; height: .5rem; justify-self: end; transform: rotate(45deg); transition: transform .15s;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+}
+.list details[open] > summary::after { transform: rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .list summary:not(:where(.task-results summary))::after { transition: none; } }
+.num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.since { display: grid; justify-self: start; padding: .1875rem .5rem; border-radius: 8px; color: var(--muted); font-size: .8125rem; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.since b { font-weight: 500; }
+.since small { font-size: .75rem; }
+.since.new { background: var(--fresh-bg); color: var(--fresh); box-shadow: inset 0 0 0 1px var(--fresh-line); }
+.since.new b { font-weight: 600; }
+.who strong { display: block; font-weight: 500; }
+.state { display: grid; gap: .25rem; font-size: .875rem; }
+.track { display: flex; flex-wrap: wrap; align-items: center; row-gap: .125rem; }
+.track em { font-style: normal; font-weight: 500; color: var(--c); }
+
+.panel { padding: .25rem 1.25rem 1.25rem 4.25rem; }
+.panel dl { display: grid; grid-template-columns: 9rem minmax(0, 60ch); gap: .5rem 1rem; align-items: baseline; margin: 0 0 1rem; }
+.panel dt { color: var(--muted); }
+.panel dd { margin: 0; }
+.panel dd small { display: block; color: var(--muted); font-size: .875rem; }
+.panel ul { margin: 0; padding-left: 1.125rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 4px; }
+.choices button, .choices a, .pill { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .75rem; background: var(--surface); color: var(--ink); font: 400 .875rem/1.4 var(--body); text-decoration: none; cursor: pointer; }
+.choices button:hover, .choices a:hover, .pill:hover { border-color: var(--muted); }
+.choices button[aria-pressed="true"], .pill[aria-pressed="true"] {
+  --choice-tone: color-mix(in srgb, var(--c, var(--selected)) 42%, var(--selected));
+  background: var(--choice-tone); border-color: var(--choice-tone); color: var(--on-selected); font-weight: 600;
+}
+.panel input, .panel textarea { width: 100%; padding: .375rem .625rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+.open { display: inline-block; padding: .4375rem 1rem; border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.open:hover { background: var(--ink); color: var(--surface); }
+
+.tracker-overview {
+  display: none; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: var(--panel-radius);
+}
+.with-today .tracker-overview { display: block; }
+.plan-body { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1rem, 2.5vw, 2.25rem); }
+.daily-goal h3 { margin: 0 0 .4rem; color: var(--muted); font: 400 .875rem/1.4 var(--body); }
+.daily-goal p { margin: 0 0 .65rem; font: 500 clamp(1.35rem, 1.7vw, 1.65rem)/1.25 var(--body); letter-spacing: -.018em; font-variant-numeric: tabular-nums; }
+.daily-goal progress { width: min(12rem, 100%); height: .55rem; accent-color: var(--met); }
+.plan-goal { flex: 0 0 auto; width: clamp(15.5rem, 25vw, 20.5rem); display: grid; justify-items: center; align-content: start; gap: .2rem; padding-left: 1rem; border-left: 1px solid var(--line); text-align: center; }
+.plan-goal h3 { margin: 0; color: var(--muted); font: 400 .875rem/1.4 var(--body); }
+.goal-figure { display: grid; justify-items: center; gap: .15rem; width: clamp(13.5rem, 17vw, 16.75rem); max-width: 100%; }
+.goal-figure svg { display: block; width: 100%; height: auto; }
+.goal-leaf { fill: color-mix(in srgb, var(--garden-sage) 14%, transparent); stroke: var(--leaf); stroke-opacity: .66; stroke-width: 1; }
+.goal-leaf.filled { fill: var(--met); stroke: var(--met); stroke-opacity: 1; }
+.pick-leaf { cursor: pointer; touch-action: manipulation; }
+.pick-leaf .goal-leaf:not(.filled) { stroke: var(--favorite); stroke-width: 1.8; stroke-opacity: 1; fill: color-mix(in srgb, var(--favorite) 22%, var(--surface)); }
+.pick-leaf:hover .goal-leaf, .pick-leaf:focus-visible .goal-leaf { stroke: var(--ink); stroke-opacity: 1; stroke-width: 2; }
+.pick-leaf:focus-visible { outline: none; }
+.pick-rank circle { fill: var(--day-action); stroke: var(--surface); stroke-width: 1.5; }
+.pick-rank text { fill: var(--day-action-ink); font: 600 13px var(--body); text-anchor: middle; }
+.pick-leaf.submitted .pick-rank circle { fill: var(--met); }
+.pick-leaf.submitted .pick-rank text { fill: var(--surface); }
+.ranked-picks { flex: 0 1 17rem; min-width: 0; text-align: start; }
+.ranked-picks h3 { margin: 0 0 .42rem; color: var(--muted); font: 400 .875rem/1.4 var(--body); }
+.ranked-picks ol { list-style: none; margin: 0; padding: 0; }
+.ranked-picks li + li { border-top: 1px solid var(--line); }
+.ranked-picks button { display: flex; gap: .6rem; align-items: center; width: 100%; padding: .45rem .2rem; color: var(--ink); border: 0; border-radius: .35rem; background: transparent; text-align: start; font: inherit; cursor: pointer; }
+.ranked-picks button:hover, .ranked-picks button:focus-visible { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.rank-number { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: color-mix(in srgb, var(--day-action) 15%, transparent); border: 1px solid color-mix(in srgb, var(--favorite) 36%, transparent); color: var(--favorite); font: 500 .8125rem/1 var(--body); }
+.ranked-picks .submitted .rank-number { background: var(--met); color: var(--surface); }
+.ranked-picks strong, .ranked-picks small { display: block; overflow-wrap: anywhere; }
+.ranked-picks strong { line-height: 1.3; font-weight: 500; }
+.ranked-picks small { margin-top: .15rem; font-size: .8125rem; line-height: 1.4; color: var(--muted); }
+@media (min-width: 54.01rem) {
+  .plan-body:has(.ranked-picks) { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto; gap: clamp(1rem, 2vw, 2rem); }
+}
+@media (max-width: 54rem) {
+  .plan-body:has(.ranked-picks) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .plan-body:has(.ranked-picks) .daily-goal { grid-column: 1 / -1; }
+  .plan-body:has(.ranked-picks) .plan-goal { display: grid; align-content: center; justify-content: stretch; justify-items: center; width: 100%; border: 0; padding: 0; }
+  .plan-body:has(.ranked-picks) .goal-figure { width: 100%; max-width: 15rem; }
+}
+@media (max-width: 28rem) {
+  .plan-body:has(.ranked-picks) { grid-template-columns: minmax(0, 1fr); }
+  .plan-body:has(.ranked-picks) .plan-goal { border-top: 1px solid var(--line); padding-top: .65rem; }
+}
+.leaf-hint { color: var(--muted); font-size: .77rem; line-height: 1.3; max-width: 24ch; }
+.advisor-reason { border-inline-start: 3px solid var(--leaf); padding: .65rem .85rem; background: var(--band); margin: .8rem 0 1rem; }
+.advisor-reason strong { color: var(--ink); }
+.advisor-reason p { margin: .25rem 0 0; }
+.goal-total { color: var(--ink); font: 500 1.25rem/1.2 var(--body); font-variant-numeric: tabular-nums; }
+@media (max-width: 45rem) {
+  .plan-body { padding: .875rem 1rem; }
+  .plan-goal { width: 42%; }
+}
+@media (max-width: 34rem) {
+  .plan-body { display: grid; }
+  .plan-goal { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .65rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .plan-goal h3 { text-align: start; }
+  .goal-figure { width: min(60%, 13.5rem); }
+}
+/* Дошка активних відгуків та воронка. */
+.rail { display: none; }
+.with-funnel .rail {
+  display: block; margin: .375rem 0 1.25rem; padding: 1.25rem clamp(1rem, 2.5vw, 2rem) 1.15rem;
+  border: 1px solid var(--line); border-radius: var(--panel-radius);
+}
+.rail h3 { margin: 0; font: 500 1.25rem/1.3 var(--body); }
+.rail p { margin: .28rem 0 0; font-size: .9rem; color: var(--muted); }
+.growth, .rail {
+  --plot-earth: color-mix(in srgb, var(--surface) 68%, #98774e);
+  --plot-furrow: color-mix(in srgb, var(--surface) 37%, #98774e);
+  --shoot-wood: var(--garden-wood); --shoot-leaf: var(--garden-sage); --shoot-light: var(--garden-willow);
+  --shoot-shadow: var(--garden-forest);
+  --shoot-vein: var(--garden-vein);
+}
+.rail .dry { --shoot-wood: #957a60; --shoot-leaf: #a18a6d; --shoot-light: #bd9e7c; --shoot-vein: #e2c9a2; }
+.garden-beds { display: grid; gap: .8rem; margin: 1rem 0 .65rem; }
+.garden-bed {
+  position: relative; isolation: isolate; border-radius: 1rem;
+  border: 1px solid var(--panel-divider);
+  background: linear-gradient(160deg, var(--inset-fill), color-mix(in srgb, var(--garden-sage) 11%, transparent));
+}
+.bed-edge {
+  position: absolute; z-index: -1; inset: auto 0 0 auto; width: min(42%, 18rem); height: auto;
+  border-bottom-right-radius: inherit; color: var(--garden-sage); opacity: .45; pointer-events: none;
+}
+.garden-plots {
+  list-style: none; margin: 0; padding: .35rem;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem;
+}
+.garden-plots > li { display: flex; min-width: 0; }
+.plant-plot {
+  display: flex; flex-flow: column; align-items: center; width: 100%; min-width: 0; padding: .15rem .6rem .75rem;
+  border: 1px solid transparent; border-radius: .8rem; color: var(--ink); font: inherit;
+  background: transparent;
+  cursor: pointer; text-align: center; overflow-wrap: anywhere;
+}
+.plant-plot:is(:hover,:focus-visible) { background: var(--band); border-color: var(--card-edge); }
+.plant-art { display: block; }
+.plant-plot .plant-art { width: clamp(8rem, 14vw, 12rem); max-width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .plant-plot.new-growth .plant-art > g:last-child { transform-origin: 90px 117px; animation: orchard-grow .72s cubic-bezier(.2,.7,.3,1); }
+  @keyframes orchard-grow { from { scale: .78 .52; } to { scale: 1; } }
+}
+.plot-company { font-weight: 500; font-size: 1.02rem; line-height: 1.35; }
+.plot-role, .plot-date { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.plot-role { margin-top: .1rem; }
+.plant-trail { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15rem .34rem; margin-top: auto; padding-top: .5rem; font-size: .83rem; }
+.plant-trail strong { color: var(--met); font-weight: 500; }
+[data-result="відмова"] .plant-trail strong { color: var(--blocked); }
+[data-result="закрита"] .plant-trail strong { color: var(--muted); }
+[data-result="офер"] .plant-trail strong { color: var(--favorite); }
+.trail-arrow, .plant-trail > span { color: var(--muted); }
+.plot-date { margin-top: .13rem; font-variant-numeric: tabular-nums; }
+.garden-foot { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--panel-divider); }
+.garden-foot small { display: block; color: var(--muted); font-size: .875rem; }
+.garden-key { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .5rem; margin: .2rem 0 0; padding: 0; list-style: none; }
+.garden-key li { display: grid; justify-items: center; align-content: end; text-align: center; color: var(--muted); font-size: .875rem; }
+.garden-key .plant-art { width: min(100%, 9rem); height: auto; }
+.garden-key .unreached .plant-art { opacity: .82; }
+.garden-key b { color: var(--ink); font-size: 1rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) {
+  .garden-key { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 50rem) {
+  .garden-plots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+  .plant-plot { padding-inline: .25rem; }
+  .garden-key { row-gap: .65rem; }
+}
+@media (max-width: 22rem) {
+  .garden-plots { grid-template-columns: minmax(0, 1fr); }
+}
+
+.with-funnel .list:has(.pipeline) { background: none; border: 0; border-radius: 0; }
+.pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.lane { min-width: 0; padding: .75rem; border: 1px solid var(--line); border-radius: 16px; }
+.lane h3 { display: flex; justify-content: space-between; gap: .5rem; margin: 0 0 .75rem; font: 500 .9375rem/1.4 var(--body); }
+.lane h3 span, .lane p { color: var(--muted); }
+.lane p { margin: 0; font-size: .875rem; }
+.job-card { display: grid; gap: .25rem; width: 100%; padding: .75rem; margin: 0 0 .5rem; border: 1px solid var(--panel-divider); border-radius: 12px; background: var(--inset-fill); color: var(--ink); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.job-card strong { font-weight: 500; }
+.job-card:hover { border-color: var(--accent); background: var(--band); }
+.job-card[draggable="true"] { position: relative; cursor: grab; }
+.job-card[draggable="true"] strong { padding-inline-end: .875rem; }
+.job-card[draggable="true"]::after { content: ""; position: absolute; top: .95rem; right: .65rem; width: 8px; height: 12px; background: radial-gradient(circle, var(--muted) 1px, transparent 1.2px) 0 0 / 4px 4px; opacity: .65; pointer-events: none; }
+.job-card.is-dragging { opacity: .45; cursor: grabbing; }
+.lane.drop-target { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.job-history { margin: .875rem 0; border-block: 1px solid var(--line); }
+.panel .job-history > summary { display: list-item; list-style: disclosure-closed inside; padding: .625rem 0; color: var(--ink); font: 500 .9375rem/1.4 var(--body); cursor: pointer; }
+.panel .job-history[open] > summary { list-style-type: disclosure-open; }
+.panel .job-history > summary::after { content: none; }
+.job-history time { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.job-history ol { margin: 0 0 .75rem; padding-left: 1.35rem; }
+.job-history li + li { margin-top: .5rem; }
+.job-history p { margin: 0; overflow-wrap: anywhere; }
+.job-card small { color: var(--muted); }
+.job-drawer { box-sizing: border-box; position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 42rem); max-width: none; height: 100%; max-height: none; padding: 0; border: 0; border-inline-start: 1px solid var(--card-edge); background: var(--surface); color: var(--ink); overflow-wrap: anywhere; }
+.job-drawer::backdrop { background: rgb(16 26 34 / .54); }
+.job-drawer header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.25rem; border-bottom: 1px solid var(--line); }
+.job-drawer h2 { margin: 0; font-size: 1.25rem; }
+.job-drawer header p { margin: .25rem 0 0; color: var(--muted); }
+.job-drawer .panel { padding: 1.25rem; }
+@media (max-width: 800px) { .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .pipeline { grid-template-columns: 1fr; } }
+
+/* Вкладка «Підготовка» */
+.panel.prep { display: grid; gap: 1rem; }
+.panel.prep > * { max-width: 60ch; margin: 0; }
+.prep > p { color: var(--muted); }
+.panel .checks { display: grid; gap: .5rem; padding: 0; list-style: none; }
+.checks label { display: flex; gap: .625rem; align-items: baseline; cursor: pointer; }
+.checks input { flex: none; width: 1rem; height: 1rem; margin: 0; padding: 0; accent-color: var(--go); transform: translateY(.1875rem); }
+.checks input:checked + span { color: var(--muted); text-decoration: line-through; }
+.prep dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.prep dt { color: var(--ink); font-weight: 500; }
+.prep dd + dt { margin-top: .75rem; }
+.tpl { padding: .75rem 1rem; border: 1px solid var(--panel-divider); border-radius: 12px; background: var(--inset-fill); }
+.tpl figcaption { font-weight: 500; }
+.tpl p { margin: .25rem 0 .625rem; }
+
+.empty { margin: 0; padding: 2rem 1.25rem; color: var(--muted); }
+.errors { margin-bottom: 1.5rem; padding: 1rem 1.25rem; background: var(--surface); border: 1.5px solid var(--stop); border-radius: 12px; }
+.errors p { margin: .5rem 0 0; }
+.errors ul { margin: .5rem 0 0; padding-left: 1.125rem; }
+
+@media (max-width: 640px) {
+  .list summary:not(:where(.task-results summary)) { grid-template-columns: 1.75rem minmax(0, 1fr) 1rem; }
+  .state { grid-column: 2; grid-row: 2; }
+  .list summary:not(:where(.task-results summary))::after { grid-column: 3; grid-row: 1; }
+  .panel { padding-left: 1.25rem; }
+  .panel dl { grid-template-columns: 1fr; gap: 0; }
+  .panel dd { margin-bottom: .625rem; }
+}
+.list:has(.job-table) { overflow: visible; }
+.queue-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .625rem 1rem; padding: .75rem 1.25rem; }
+.queue-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; }
+.queue-scopes small { margin-left: .35rem; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.queue-scopes button, .queue-scopes button[aria-pressed="true"] { border: 0; border-radius: 0; padding: .35rem .5rem; background: none; color: var(--muted); }
+.queue-scopes button[aria-pressed="true"] { color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px currentColor; }
+.queue-controls label { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .8125rem; }
+.queue-filters { position: relative; }
+.list .queue-filters > summary { display: flex; gap: .6rem; align-items: center; padding: .25rem .75rem; }
+.list .queue-filters > summary::after { width: .375rem; height: .375rem; }
+.queue-filter-body { position: absolute; z-index: 2; inset: calc(100% + .5rem) 0 auto auto; width: min(22rem, 85vw); padding: 1rem; display: grid; gap: 1rem; border: 1px solid var(--line); border-radius: var(--panel-radius); box-shadow: 0 .5rem 1.5rem color-mix(in srgb, var(--ink) 12%, transparent); }
+.queue-filter-body strong { display: block; margin-bottom: .375rem; font-size: .875rem; font-weight: 600; }
+.queue-clear { justify-self: start; }
+.queue-clear:disabled { opacity: .5; cursor: default; }
+.queue-scroll { overflow-x: auto; border-radius: 0 0 var(--panel-radius) var(--panel-radius); }
+.job-table { width: 100%; min-width: 51rem; border-collapse: collapse; table-layout: fixed; text-align: start; }
+.job-table th, .job-table td { padding: .8rem .875rem; text-align: start; overflow-wrap: anywhere; }
+.job-table th:first-child, .job-table td:first-child { padding-left: 1.5rem; }
+.job-table thead th { padding-top: .55rem; padding-bottom: .55rem; border-block: 1px solid var(--panel-divider); background: var(--band); color: var(--muted); font-size: .8125rem; font-weight: 500; }
+.queue-table thead th:nth-child(1) { width: 18%; }
+.queue-table thead th:nth-child(2) { width: 25%; }
+.queue-table thead th:nth-child(3) { width: 13%; }
+.queue-table thead th:nth-child(4) { width: 13%; }
+.queue-table thead th:nth-child(5) { width: 10%; }
+.job-table tbody tr[data-n] { cursor: pointer; }
+.job-table tbody tr[data-n]:hover, .job-table tbody tr[data-n]:focus-within { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.job-table tbody tr + tr { border-top: 1px solid var(--panel-divider); }
+.job-table td { font-size: .9375rem; line-height: 1.45; }
+.queue-company strong, .queue-match strong { font-weight: 500; }
+.job-table td > small { display: block; color: var(--muted); font-size: .8125rem; }
+.job-table .queue-company .wanted, .job-drawer .company-choice[aria-pressed="true"] { color: var(--favorite); font-weight: 600; }
+.job-table .queue-company .wanted { margin-top: .125rem; }
+.job-table .queue-match strong { font-size: 1.0625rem; }
+.job-table .queue-match[data-entry="2"] small { color: var(--met); }
+.job-table .queue-match[data-entry="3"] small { color: var(--met); font-weight: 600; }
+.job-table .queue-match[data-entry="1"] small { color: var(--ink); font-weight: 500; }
+.job-table .queue-match[data-entry="0"] small { color: var(--blocked); font-weight: 600; }
+.queue-table tr:has(.role-choice[aria-pressed="true"]) > td:first-child { box-shadow: inset 3px 0 var(--selected); }
+.queue-match strong { font-variant-numeric: tabular-nums; }
+.job-table .since { display: inline-grid; gap: 0; padding: .1875rem .4rem; }
+.job-table .since:not(.new) { padding-left: 0; }
+.job-open { padding: 0; border: 0; background: none; color: var(--ink); text-align: start; font: inherit; cursor: pointer; }
+.job-open:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; }
+.role-choice { white-space: nowrap; }
+.queue-day th { background: var(--inset-fill); font-size: .875rem; font-weight: 500; }
+.queue-day small { margin-left: .5rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.job-drawer .company-choice { margin-top: .5rem; padding: .125rem 0; border: 0; background: none; color: var(--accent); font: 500 .875rem/1.4 var(--body); cursor: pointer; }
+.company-choice:hover { text-decoration: underline; text-underline-offset: .18em; }
+.queue-active { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: 0 1.25rem .75rem; }
+.queue-active:empty { display: none; }
+.favorite-list { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.5rem; list-style: none; margin: 0; padding: .25rem 1.5rem 1rem; }
+.favorite-list[hidden] { display: none; }
+.favorite-list li { display: flex; align-items: center; gap: .625rem; font-size: .9375rem; font-weight: 500; }
+.favorite-list li + li { padding-inline-start: 1.5rem; border-inline-start: 1px solid var(--line); }
+.favorite-list img { display: block; width: auto; max-width: 6.25rem; height: 2.125rem; object-fit: contain; }
+.brand-mark { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+.favorite-list small { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: light) { .favorite-list img.mono-logo { filter: brightness(0); } }
+.closed-table { min-width: 38rem; }
+.closed-table thead th:first-child { width: 20%; }
+.closed-table thead th:nth-child(2) { width: 45%; }
+.closed-table thead th { border-top: 0; }
+.closed-table thead th:first-child { border-top-left-radius: var(--panel-radius); }
+.closed-table thead th:last-child { border-top-right-radius: var(--panel-radius); }
+.closed-table .queue-day th { padding-block: .55rem; border-block: 1px solid var(--panel-divider); }
+.closed-table time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.job-panel { display: grid; gap: 1.25rem; }
+.job-panel > .open { justify-self: start; }
+.job-panel h3 { margin: 0 0 .75rem; font-size: 1.125rem; }
+.job-panel section, .job-panel details { border-top: 1px solid var(--panel-divider); padding-top: 1rem; }
+.job-panel dl { margin: 0; }
+.job-panel textarea { display: block; min-height: 4.5rem; resize: vertical; }
+.job-panel summary { cursor: pointer; font-weight: 500; }
+.job-panel details[open] > summary { margin-bottom: .75rem; }
+@media (min-width: 55rem) {
+  .queue-scroll { overflow: visible; }
+  .job-table thead th { position: sticky; top: 0; z-index: 1; }
+}
+@media (max-width: 52rem) {
+  .queue-controls { position: relative; width: 100%; justify-content: space-between; }
+  .queue-filters { position: static; }
+  .queue-filter-body { width: min(22rem, 100%); }
+  .queue-table thead th:last-child { width: 6rem; }
+}
+.daily-goal p { font-variant-numeric: tabular-nums; }
+.daily-help { max-width: 46ch; margin-top: .65rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; text-wrap: pretty; }
+.job-actions, .queue-actions { display: flex; flex-wrap: wrap; gap: .45rem .7rem; align-items: center; }
+.queue-actions a { flex-basis: 100%; color: var(--accent); text-underline-offset: .18em; }
+.record-application {
+  color: var(--met); background: color-mix(in srgb, var(--met) 9%, transparent);
+  border-color: color-mix(in srgb, var(--met) 45%, transparent); font-weight: 500;
+}
+.record-application:hover { background: color-mix(in srgb, var(--met) 16%, transparent); }
+.growth-priority { color: var(--met); font-weight: 600; }
+@media (max-width: 55rem) {
+  .queue-table { display: block; min-width: 0; }
+  .queue-table[hidden] { display: none; }
+  .queue-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .queue-table tbody { display: block; }
+  .queue-table tr { display: flex; flex-wrap: wrap; gap: .35rem .9rem; align-items: baseline; padding: .85rem 1rem; }
+  .queue-table td, .queue-table td:first-child { padding: 0; }
+  .queue-table td:nth-child(1), .queue-table td:nth-child(2), .queue-table td:last-child { flex-basis: 100%; }
+  .queue-table .queue-match small { display: inline; margin-left: .3rem; }
+  .queue-table td:nth-child(5)::before { content: "У мережі з "; color: var(--muted); }
+  .queue-table .since { display: inline-flex; align-items: baseline; gap: .35rem; }
+  .queue-actions { margin-top: .35rem; }
+  .queue-actions a { flex-basis: auto; }
+  .panel input, .panel textarea, .queue-controls select { font-size: 1rem; }
+}
+.day-queue-link, .day-actions a { display: inline-block; margin-top: .75rem; color: var(--accent); text-underline-offset: .2em; }
+.day-queue-link {
+  padding: .5rem 1rem; border-radius: 999px; background: var(--day-action); color: var(--day-action-ink);
+  text-decoration: none; font-weight: 500; box-shadow: inset 0 1px 0 rgb(255 255 255 / .32);
+}
+.day-queue-link:hover { background: color-mix(in srgb, var(--day-action) 84%, white); }
+.today-tasks { --garden-pad: clamp(1.5rem, 2.5vw, 2.25rem); padding: var(--garden-pad); }
+.today-head, .today-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.today-head { align-items: end; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.today-head h3 { margin: 0; font: 500 1.25rem/1.25 var(--body); }
+.today-head small, .today-list small { color: var(--muted); font-size: .875rem; }
+.today-head small { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.today-list { padding: 0; list-style: none; }
+.today-list li { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.today-list small { display: block; margin: 0 0 .25rem 1.625rem; }
+.today-list label { max-width: 74ch; }
+.day-remove { background: transparent; border: 0; color: var(--muted); font: inherit; font-size: .8125rem; cursor: pointer; }
+.day-remove:hover { text-decoration: underline; }
+.day-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem 1.25rem; padding-top: .5rem; }
+.day-actions a { margin: 0; }
+.day-launch { padding: .55rem 1rem; background: var(--selected); color: var(--on-selected); border-color: var(--selected); font-weight: 600; }
+.screening-dialog { width: min(26rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; box-sizing: border-box; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--panel-radius); color: var(--ink); background: var(--surface); }
+.screening-dialog::backdrop { background: rgb(9 18 28 / .58); }
+.screening-dialog h2 { margin: 0; font-weight: 500; font-size: 1.35rem; line-height: 1.25; }
+.screening-dialog p { margin: .45rem 0 1rem; color: var(--muted); }
+.screening-dialog .meeting-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .8rem; }
+.screening-dialog label { display: grid; gap: .25rem; min-width: 0; font-size: .88rem; font-weight: 550; }
+.screening-dialog input { box-sizing: border-box; width: 100%; min-width: 0; padding: .55rem .6rem; border: 1px solid var(--line); border-radius: .5rem; color: var(--ink); background: var(--surface); font: inherit; }
+.screening-dialog footer, .meeting-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.screening-dialog footer { justify-content: flex-end; margin-top: 1.25rem; }
+.screening-dialog footer button { padding: .55rem .9rem; }
+.screening-dialog [type=submit] { color: var(--on-selected); background: var(--selected); border-color: var(--selected); }
+.screening-dialog [role=status]:empty { display: none; }
+.screening-dialog [role=status] { margin: 1rem 0 0; }
+.meeting-actions { margin-top: .35rem; }
+.task-picker { width: min(40rem, calc(100% - 2rem)); height: min(36rem, calc(100dvh - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--panel-radius); color: var(--ink); background: var(--surface); }
+.task-picker[open] { display: flex; flex-direction: column; }
+.task-picker::backdrop { background: rgb(9 18 28 / .65); }
+.task-tools { padding: 1.25rem clamp(1rem, 3vw, 1.75rem) 1rem; border-bottom: 1px solid var(--line); }
+.task-tools header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .8rem; }
+.task-tools h2 { margin: 0; font: 500 1.25rem/1.25 var(--body); }
+.task-tools input { width: 100%; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--canvas); color: var(--ink); font: inherit; }
+.task-tools input::placeholder { color: var(--muted); opacity: 1; }
+.task-results { overflow: auto; overscroll-behavior: contain; min-height: 0; padding: .4rem clamp(1rem, 3vw, 1.75rem) 1rem; }
+.task-results details + details { border-top: 1px solid var(--line); }
+.task-results summary { cursor: pointer; padding: .85rem .125rem; font-weight: 500; }
+.task-results summary small { margin-left: .5rem; color: var(--muted); font-weight: 400; }
+.task-results ul { list-style: none; margin: 0 0 .6rem; padding: 0; }
+.task-results li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 1rem; padding: .7rem .5rem; line-height: 1.5; overflow-wrap: anywhere; }
+.task-results li + li { border-top: 1px solid var(--line); }
+.task-results li button { min-height: 2.25rem; color: var(--accent); }
+#queue-feedback:empty { display: none; }
+#queue-feedback { margin: 0; padding: .75rem 1.25rem; color: var(--met); }
+@media (max-width: 40rem) {
+  .today-tasks { --garden-pad: 1.25rem; }
+  .today-list li { flex-wrap: wrap; gap: .25rem; }
+  .day-remove { margin-left: 1.625rem; }
+}
+:root {
+  --garden-forest: #276659; --garden-sage: #619982; --garden-willow: #9BB886; --garden-moss: #447D69;
+  --garden-stem: #436F59; --garden-vein: #CEE1AD; --garden-bark: #DBCCA6; --garden-wood: #826A50;
+  --garden-mist: #DAEAE2; --garden-hill: #C4DBCB; --garden-bank: #A0C3AF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --garden-forest: #397F71; --garden-sage: #75AA8F; --garden-willow: #A8BD88; --garden-moss: #508670;
+    --garden-stem: #80A48A; --garden-vein: #C4D5A6; --garden-bark: #ACAA89; --garden-wood: #8C9680;
+    --garden-mist: #59767D; --garden-hill: #497A72; --garden-bank: #679173;
+  }
+}
+.ambient-field { z-index: -2; }
+.garden-grove, .garden-canopy {
+  --garden-sage: color-mix(in srgb, var(--garden-bank) 55%, var(--leaf));
+  --garden-willow: color-mix(in srgb, var(--garden-bank) 68%, var(--leaf-light));
+  --garden-vein: var(--garden-bank);
+  --garden-bark: color-mix(in srgb, var(--garden-bank) 68%, var(--garden-wood));
+}
+.garden-grove { opacity: .41; --breeze-angle: 1.35deg; }
+.garden-canopy { opacity: .57; --breeze-angle: 2.5deg; }
+.garden-near-trees { opacity: .70; --breeze-angle: 1.8deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .garden-landscape .garden-sway {
+    transform-box: view-box;
+    animation: garden-breeze var(--breeze-period) ease-in-out var(--breeze-delay) infinite alternate;
+  }
+  @keyframes garden-breeze {
+    from { transform: rotate(calc(-1 * var(--breeze-angle))); }
+    to { transform: rotate(var(--breeze-angle)); }
+  }
+}
+.garden-landscape { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.garden-world { width: 100%; height: 100%; display: block; }
+.garden-landscape {
+  --garden-path: color-mix(in srgb, var(--garden-vein) 58%, var(--garden-bank));
+  --garden-cream: color-mix(in srgb, var(--garden-vein) 40%, #F4D8A2);
+  --garden-gold: #BA945E; --garden-blush: #CF9C86; --garden-meadow-blue: #92B9C9;
+  --garden-soil: color-mix(in srgb, var(--garden-bank) 72%, var(--garden-forest));
+}
+/* New shoots share the lighting and pigments of the foreground. */
+.daily-foliage {
+  --garden-new-leaf: color-mix(in srgb, var(--garden-willow) 65%, var(--garden-sage));
+  --garden-vein: color-mix(in srgb, var(--garden-sage) 68%, #C7D7B3);
+}
+.completed-day-growth { display: none; }
+.garden-day-complete .completed-day-growth { display: inline; }
+@media (prefers-reduced-motion: no-preference) {
+  .daily-shoot.growing { transform-origin: 0 0; animation: unfold-shoot .85s cubic-bezier(.22,.78,.25,1) both; }
+  @keyframes unfold-shoot { from { transform: rotate(-7deg) scale(.32,.12); } to { transform: none; } }
+}
+/* Shared card surfaces. Lists stay legible over the garden, overlays over the lists. */
+:where(.board, .tracker-overview, .rail, dialog) {
+  --surface: #FBFDFB; --band: #E9F0EF; --ink: #1B2A32; --muted: #455A5B;
+  --card-edge: #B9CACA; --progress-track: #B3C4C3;
+  --panel-base: var(--surface); --panel-warmth: rgb(242 203 150 / .23); --panel-mint: rgb(152 211 189 / .25);
+  --panel-edge: color-mix(in srgb, var(--card-edge) 54%, transparent);
+  --panel-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 6px 20px -12px rgb(16 40 36 / .22);
+  --panel-divider: color-mix(in srgb, var(--ink) 14%, transparent);
+  --inset-fill: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :where(.board, .tracker-overview, .rail, dialog) {
+    --surface: #28353D; --band: #304043; --ink: #F3F3E9; --muted: #C2D0CA;
+    --card-edge: #65797E; --progress-track: #71838A;
+    --panel-base: #202D30; --panel-warmth: rgb(225 184 119 / .14); --panel-mint: rgb(135 205 175 / .16);
+    --panel-edge: rgb(200 220 205 / .19);
+    --panel-shadow: inset 0 1px 0 rgb(251 242 208 / .08), 0 8px 24px -14px rgb(8 22 23 / .34);
+  }
+}
+.board > .list:not(:has(.pipeline)), .tracker-overview, .with-funnel .rail, .lane,
+.job-drawer, .queue-filter-body, .task-picker, .screening-dialog {
+  background:
+    radial-gradient(ellipse 60% 13rem at 0 0, var(--panel-warmth), transparent),
+    radial-gradient(ellipse 55% 16rem at 100% 0, var(--panel-mint), transparent),
+    color-mix(in srgb, var(--panel-base) var(--panel-opacity, 92%), transparent);
+  border-color: var(--panel-edge);
+  box-shadow: var(--panel-shadow);
+}
+.with-today .tracker-overview, .with-funnel .rail {
+  --panel-opacity: 85%; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.with-today :is(.plan-goal, .ranked-picks li + li, .today-head, .today-list li) { border-color: var(--panel-divider); }
+.job-drawer, .queue-filter-body, .task-picker, .screening-dialog { --panel-opacity: 100%; }
+.job-drawer {
+  --control-edge: #879B9B;
+  --accent: #245E6C; --selected: #335D6D; --on-selected: #FFF;
+  --favorite: #80551D; --go: #326B50; --stop: #964D45; --win: #79571D; --idle: #605E59;
+}
+@media (prefers-color-scheme: dark) {
+  .job-drawer {
+    --control-edge: #738886;
+    --accent: #B7E2EC; --selected: #B4D9E1; --on-selected: #182C34;
+    --favorite: #F6D199; --go: #A6D9BC; --stop: #F0B0A4; --win: #F2CC85; --idle: #D3C9B8;
+  }
+}
+.job-drawer {
+  --drawer-inset: clamp(1rem, 3vw, 1.75rem);
+  --drawer-title: 500 clamp(1.55rem, 3vw, 2rem)/1.15 var(--body);
+  --drawer-heading: 500 1.25rem/1.25 var(--body);
+  --drawer-caption: 500 .875rem/1.45 var(--body);
+}
+.job-drawer header { border-color: var(--panel-divider); padding: 1.35rem var(--drawer-inset) 1.1rem; }
+.job-drawer h2 { font: var(--drawer-title); letter-spacing: -.018em; text-wrap: balance; }
+.job-drawer h3 { font: var(--drawer-heading); }
+.job-drawer header p { margin-top: .32rem; }
+.job-drawer .panel { padding: 1.2rem var(--drawer-inset) 2rem; }
+.job-overview {
+  margin: 1rem var(--drawer-inset) 0; border: 1px solid var(--panel-edge);
+  border-radius: .85rem; background: var(--inset-fill);
+}
+.job-metrics { display: grid; grid-template-columns: 1.25fr 1fr; margin: 0; }
+.job-metrics > div { min-width: 0; padding: .85rem 1rem; }
+.job-metrics > div + div { border-inline-start: 1px solid var(--panel-divider); }
+.job-metrics dt, .job-metrics small { font: var(--drawer-caption); color: var(--muted); }
+.job-metrics dd { margin: .2rem 0 0; }
+.job-metrics strong {
+  display: block; font: 600 clamp(1.12rem, 3.5vw, 1.45rem)/1.25 var(--body);
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.job-metrics small { display: block; margin-top: .25rem; }
+.salary-evidence { border-top: 1px solid var(--panel-divider); }
+.salary-evidence summary { padding: .55rem 1rem; color: var(--accent); font: var(--drawer-caption); cursor: pointer; }
+.salary-evidence p { margin: 0 1rem .7rem; max-width: 65ch; line-height: 1.55; text-wrap: pretty; }
+.salary-sources { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: 0 1rem .85rem; }
+.salary-sources a { color: var(--accent); font: var(--drawer-caption); text-underline-offset: .18em; }
+.job-drawer .advisor-reason {
+  margin: 1rem var(--drawer-inset) 0; padding-inline-start: .85rem;
+  border-inline-start: 3px solid var(--favorite);
+}
+.job-drawer .advisor-reason h3 { margin: 0; font: 600 1rem/1.35 var(--body); }
+.job-drawer .advisor-reason p { margin: .3rem 0 0; max-width: 65ch; line-height: 1.55; text-wrap: pretty; }
+@media (max-width: 32rem) {
+  .job-metrics { grid-template-columns: 1fr; }
+  .job-metrics > div { padding: .7rem .9rem; }
+  .job-metrics > div + div { border-inline-start: 0; border-top: 1px solid var(--panel-divider); }
+}
+.job-drawer .panel dt { font: var(--drawer-caption); }
+.application-materials .material-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .5rem 1rem; padding: .65rem 0;
+}
+.application-materials .material-row + .material-row { border-top: 1px solid var(--panel-divider); }
+.material-label { display: grid; gap: .15rem; }
+.material-label strong { font-weight: 500; }
+.material-label small, .material-feedback { color: var(--muted); font: var(--drawer-caption); }
+.material-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.material-tools :is(a, button, select) {
+  font: var(--drawer-caption); color: var(--ink); background: var(--band);
+  border: 1px solid var(--control-edge); border-radius: .5rem; padding: .4rem .65rem; cursor: pointer;
+}
+.material-tools a { text-decoration: none; }
+.material-tools :is(a, button, select):hover { border-color: var(--accent); color: var(--accent); }
+.material-tools .preview-toggle { padding-inline: .25rem; background: none; border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
+.letter-preview { margin: .25rem 0 0; padding: .9rem 1rem; background: var(--band); border-radius: .5rem; white-space: pre-wrap; line-height: 1.55; }
+.material-feedback:empty { display: none; }
+.job-drawer .panel dd { line-height: 1.55; text-wrap: pretty; }
+.job-drawer .job-actions .record-application { background: transparent; border: 1px solid var(--control-edge); color: var(--ink); border-radius: 999px; padding: .48rem .9rem; }
+.job-drawer .job-actions .record-application:hover { background: var(--band); }
+.job-drawer .choices button[aria-pressed="true"] { --choice-tone: var(--c, var(--selected)); }
+.job-drawer .choices button:not([aria-pressed="true"]), .job-drawer header .pill,
+.job-drawer :is(input, textarea) { border-color: var(--control-edge); }
+.job-drawer .choices button:not([aria-pressed="true"]):hover, .job-drawer header .pill:hover { border-color: var(--accent); }
+.job-drawer :is(input, textarea) { background: var(--band); }
+.job-drawer :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+.job-drawer .choices a { color: var(--accent); }
+.job-drawer .job-actions .open {
+  background: var(--day-action); color: var(--day-action-ink); border-color: var(--day-action);
+  border-radius: 999px; font-weight: 500; box-shadow: inset 0 1px 0 rgb(255 255 255 / .32);
+}
+.job-drawer .job-actions .open:hover { background: color-mix(in srgb, var(--day-action) 84%, white); }
+.job-drawer :focus-visible, .job-card:focus-visible { outline-color: var(--accent); }
+
+
+.today-head { align-items: center; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.today-progress {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem;
+  width: min(100%, max(15.5rem, calc(var(--flower-count) * 2.15rem)));
+}
+.today-progress .progress-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.day-extra {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+  gap: .4rem 1.5rem; margin: 1rem 0 .5rem; padding: .85rem 1rem;
+  border-radius: .8rem; background: color-mix(in srgb, var(--leaf) 8%, var(--surface));
+}
+.day-extra label { color: var(--ink); font: 600 1rem/1.3 var(--body); }
+.day-entry-field {
+  display: flex; align-items: stretch; min-width: 0; padding: .2rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 50%, var(--surface));
+  border-radius: .65rem; background: var(--surface);
+}
+.day-entry-field:focus-within { border-color: var(--leaf); box-shadow: 0 0 0 1px var(--leaf); }
+.day-extra input {
+  flex: 1; min-width: 0; padding: .5rem .65rem; border: 0; border-radius: .4rem;
+  background: transparent; color: var(--ink); font: inherit;
+}
+.day-extra input::placeholder { color: var(--muted); opacity: .9; }
+.day-extra input:focus-visible { outline: 0; }
+.day-extra button {
+  flex: none; padding: .45rem .85rem; border: 0; border-radius: .45rem; cursor: pointer;
+  background: var(--met); color: var(--surface); font: 600 .9375rem/1.3 var(--body);
+}
+.day-extra button:hover { filter: brightness(1.08); }
+.day-extra button:disabled { opacity: .65; }
+.day-extra-status { grid-column: -2 / -1; color: var(--met); font-size: .875rem; }
+.day-extra-status:empty { display: none; }
+@media (max-width: 48rem) {
+  .day-extra { grid-template-columns: minmax(0,1fr); gap: .55rem; }
+}
+@media (max-width: 30rem) {
+  .day-extra { padding: .85rem; }
+  .day-entry-field { display: grid; gap: .45rem; padding: 0; border: 0; background: none; }
+  .day-entry-field:focus-within { box-shadow: none; }
+  .day-extra input { border: 1px solid var(--line); background: var(--surface); }
+  .day-extra input:focus-visible { outline: 2px solid var(--leaf); }
+  .day-extra button { justify-self: start; min-height: 2.5rem; }
+}
+.today-blooms {
+  --pollen: #BB8A4D;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(1rem, 1fr); overflow-x: auto;
+  align-items: end; justify-items: center; margin-bottom: -.35rem;
+}
+.today-blooms svg { display: block; width: min(100%, 2.15rem); height: auto; }
+.today-blooms :is(.stems, .grass) { fill: none; stroke: var(--leaf); stroke-linecap: round; }
+.today-blooms .stems { stroke-width: 1.6; }
+.today-blooms .grass { stroke-width: 1; opacity: .6; }
+@media (prefers-reduced-motion: no-preference) {
+  .today-blooms .just-bloomed .shoot { transform-origin: 24px 61px; animation: task-blooms .6s ease-out both; }
+  @keyframes task-blooms { from { transform: scale(.75,.33); } to { transform: scale(1); } }
+}
+.compact-garden { display: none; }
+@media (max-width: 80rem) {
+  .garden-has-shoots .with-today .compact-garden { display: flex; align-items: end; justify-content: space-between;
+    pointer-events: none; height: 3.1rem; margin-bottom: -.5rem;
+    filter: brightness(calc(.24 + .76 * var(--terrain-light, 1))); }
+  .compact-garden svg { width: min(25%, 7rem); height: 100%; }
+}
+.today-progress strong { font-size: 1.3rem; line-height: 1; font-weight: 500; color: var(--met); font-variant-numeric: tabular-nums; }
+.today-progress progress { width: 100%; }
+.daily-goal progress, .today-progress progress { appearance: none; display: block; height: .45rem; border: 0; border-radius: 1rem; overflow: hidden; background: var(--progress-track); color: var(--met); }
+.daily-goal progress::-webkit-progress-bar, .today-progress progress::-webkit-progress-bar { background: var(--progress-track); }
+.daily-goal progress::-webkit-progress-value, .today-progress progress::-webkit-progress-value { background: var(--met); border-radius: 1rem; }
+.daily-goal progress::-moz-progress-bar, .today-progress progress::-moz-progress-bar { background: var(--met); border-radius: 1rem; }
+.today-list { margin-top: .45rem; }
+.today-list li { align-items: baseline; }
+.day-remove { white-space: nowrap; background: transparent; border-radius: .375rem; padding: .2rem .45rem; }
+@media (max-width: 50rem) {
+  .daily-fern { width: clamp(15rem, 35vw, 20rem); right: -1.5rem; }
+}
+@media (max-width: 40rem) {
+  .today-head { align-items: start; }
+  .today-progress { width: 100%; }
+  .daily-fern { width: 14rem; right: -2.25rem; bottom: -.75rem; }
+}
+
+
+/* The sky follows Kyiv even when the device uses a different colour scheme. */
+:root[data-sky-ink] .ambient-field {
+  --sky-top: color-mix(in srgb, #213644, #a8d1df var(--daylight));
+  --sky-low: color-mix(in srgb, #405b65, #e4eed8 var(--daylight));
+  --sky-warm: color-mix(in srgb, transparent, #ffc794 var(--afterglow));
+  background: radial-gradient(ellipse 63% 51% at var(--solar-x) 61%, var(--sky-warm), transparent 92%),
+    linear-gradient(174deg, var(--sky-top) 8%, var(--sky-low) 77%);
+}
+:root[data-sky-ink="light"] :is(.masthead, .view-title) {
+  --ink: #fffffc; --muted: #fbfff9; --accent: #e4f9ff; --leaf: #e0f6d9; --leaf-light: #e8ebbb;
+  color: var(--ink); text-shadow: 0 1px 2px rgb(14 34 44 / .45);
+}
+:root[data-sky-ink="dark"] :is(.masthead, .view-title) {
+  --ink: #0b242b; --muted: #102a30; --accent: #103943; --leaf: #173e32; --leaf-light: #a4c992;
+  color: var(--ink);
+}
+[data-sky-ink] .tabs small { opacity: 1; }
+.garden-stars, .garden-sun, .garden-moon { position: absolute; pointer-events: none; }
+.garden-stars { inset: 0; width: 100%; height: 92%; fill: #f9efcf; opacity: var(--starlight, 0); }
+.garden-sun {
+  width: clamp(1.4rem, 4vmin, 2.8rem); aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; visibility: hidden;
+  background: color-mix(in srgb, #fff8d8, #ffdb9c var(--afterglow));
+  box-shadow: 0 0 1.2rem .45rem rgb(255 232 169 / .47), 0 0 4rem 1.1rem rgb(255 229 173 / .3);
+}
+.garden-moon {
+  width: clamp(1.65rem, 4.6vmin, 3rem); aspect-ratio: 1; transform: translate(-50%, -50%);
+  visibility: hidden; overflow: visible;
+  filter: drop-shadow(0 0 .32rem rgb(228 236 220 / .34));
+}
+/* Above the narrow layout, leave a strip of open sky clear of the cards and navigation. */
+@media (max-width: 80rem) {
+  main { padding-top: 3.75rem; }
+}
+.garden-world { position: relative; }
+.garden-terrain { filter: brightness(var(--terrain-light, 1)); }
+.garden-feeding { filter: brightness(calc(.36 + .64 * var(--terrain-light, 1))); }
+
+
+/* One of the birches on the middle slope opens the course. */
+.course-birch {
+  --garden-sage: color-mix(in srgb, var(--garden-forest) 38%, #72b58a);
+  --garden-willow: color-mix(in srgb, var(--garden-sage) 28%, #a0ce9e);
+  --breeze-angle: 1.15deg;
+}
+.birch-roots {
+  color: color-mix(in srgb, var(--garden-wood) 78%, var(--garden-bank));
+}
+@media (prefers-color-scheme: dark) {
+  .birch-roots { color: color-mix(in srgb, var(--garden-bark) 62%, var(--garden-vein)); }
+}
+.garden-world {
+  --root-bark: var(--garden-bark);
+  --worm-skin: #cc939e;
+}
+:root[data-sky-ink="light"] .garden-world {
+  --root-bark: color-mix(in srgb, var(--garden-bark) 44%, #ead8b7);
+  --worm-skin: #ecacbb;
+}
+:root:has(.course-entrance:is(:hover,:focus-visible)) .course-birch {
+  --garden-sage: #78b896;
+  --garden-willow: #a9d5ab;
+  --garden-wood: #b3c39a;
+  filter: drop-shadow(0 0 2.2px rgb(194 226 177 / .65));
+}
+:root:has(.course-entrance:is(:hover,:focus-visible)) #birch-foot-tone {
+  --garden-bark: #e6edc6;
+  --garden-stem: #bbcf9f;
+}
+:root:has(.course-entrance:is(:hover,:focus-visible)) .birch-roots {
+  color: #e2f2c9;
+  filter: drop-shadow(0 0 1.6px #c2e2b1)
+          drop-shadow(0 0 2.8px rgb(181 219 161 / .46));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .birch-roots, .course-birch { transition: color .23s ease-out, filter .23s ease-out; }
+  #birch-foot-tone stop { transition: stop-color .23s ease-out; }
+}
+:is(.course-entrance, .worm-entrance) {
+  position: fixed; z-index: 2;
+}
+.course-entrance {
+  top: var(--course-top, -100vh); left: var(--course-left, 0px);
+  width: var(--course-width, 0px); height: var(--course-height, 0px);
+  border-radius: 40% 40% 14% 14% / 22% 22% 5% 5%;
+}
+.course-entrance:focus-visible {
+  outline: 2px dashed var(--ink); outline-offset: 2px; border-radius: 40% 40% 14% 14% / 22% 22% 5% 5%;
+}
+.worm-entrance {
+  z-index: 3; left: var(--worm-x, -100vw); top: var(--worm-y, -100vh);
+  width: max(44px, var(--worm-width)); height: max(44px, var(--worm-height));
+  transform: translate(-50%, -50%); border-radius: 45%;
+  outline-offset: 1px;
+  filter: drop-shadow(0 1px 1px rgb(22 42 32 / .45));
+}
+.worm-entrance:focus-visible { outline: 2px dashed #f7f5e9; background: rgb(255 249 219 / .14); }
+.worm-entrance:is(:hover, :focus-visible)::after {
+  content: attr(data-hint); position: absolute; bottom: 100%; left: 0;
+  padding: .35rem .65rem; border-radius: .45rem; white-space: nowrap;
+  color: var(--ink); background: var(--surface); font: 600 .85rem/1.4 var(--body);
+}
+body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hidden; }
+.lesson-check { display: flex; gap: .625rem; align-items: baseline; }
+.lesson-check a { color: var(--accent); text-underline-offset: .2em; }
+.lesson-check input:checked + a { color: var(--muted); }
+@media (min-width: 64rem) and (max-width: 91rem) {
+  main#app { margin-left: 8.5rem; width: calc(100% - 8.5rem); }
+}
+@media (max-width: 63.999rem) {
+  :root { --course-ledge: calc(max(7rem, 16.2vw) + env(safe-area-inset-bottom)); }
+  main#app {
+    width: 100%; height: calc(100vh - var(--course-ledge)); height: calc(100dvh - var(--course-ledge));
+    overflow-y: auto;
+    mask-image: linear-gradient(to bottom, black calc(100% - .65rem), transparent);
+  }
+  .job-drawer[open] { height: calc(100% - var(--course-ledge)); bottom: var(--course-ledge); }
+  dialog::backdrop {
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--course-ledge)), transparent calc(100% - var(--course-ledge) + 1rem));
+  }
+}
+
+.demo-caption { display:block; margin-top:.4rem; font:500 .85rem/1.4 var(--body); letter-spacing:normal; }
+.demo-description > h3 { margin:1.2rem 0 .2rem; }
+.demo-description > p { margin:.45rem 0; }
+.demo-description > button { margin-top:1rem; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<a class="course-entrance" href="./architecture/" target="_blank" rel="noopener" aria-label="Відкрити курс «Системний дизайн» у новій вкладці"></a>
+<a class="worm-entrance" href="./architecture/#release/practice" target="_blank" rel="noopener" data-hint="Врятувати корінці" aria-label="Врятувати корінці. Відкрити вправу про надмірні дозволи в новій вкладці"></a>
+
+<svg class="ambient-field" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Ботанічні мотиви. Початок координат — біля кореня. -->
+    <linearGradient id="garden-ridge-tone" x1="0" x2=".2" y1="0" y2="1">
+      <stop stop-color="var(--garden-mist)"/><stop offset="1" stop-color="var(--garden-hill)"/>
+    </linearGradient>
+    <linearGradient id="garden-bank-tone" x1="0" x2=".14" y1="0" y2="1">
+      <stop stop-color="var(--garden-bank)"/><stop offset="1" stop-color="color-mix(in srgb, var(--garden-bank) 72%, var(--garden-forest))"/>
+    </linearGradient>
+    <g id="garden-meadow-sprig">
+      <path d="M0 0Q-2-23 0-57M0-8Q-10-28-18-33M0-16Q9-30 14-36" fill="none" stroke="var(--garden-stem)" stroke-width="1.45"/>
+      <path d="M0-7Q-10-9-15-20Q-5-17 0-7M0-14Q10-23 17-22Q11-15 0-14M-1-26Q-10-30-12-39Q-3-35-1-26Z" fill="var(--garden-sage)"/>
+      <g fill="currentColor">
+        <path d="M0-56Q-8-57-7-63Q-1-64 0-56Q4-66 9-63Q8-57 0-56M0-57Q-4-63 0-68Q4-65 0-57Z"/>
+        <path d="M-18-33Q-26-34-25-39Q-20-39-18-33Q-15-42-11-39Q-12-35-18-33Z M14-36Q8-38 9-43Q14-42 14-36Q19-44 22-40Q20-36 14-36Z"/>
+      </g>
+      <g fill="var(--garden-gold)"><circle cy="-57" r="2"/><circle cx="-18" cy="-34" r="1.65"/><circle cx="14" cy="-37" r="1.6"/></g>
+    </g>
+    <g id="garden-leaf">
+      <path d="M0 0C-7-4-11-15-7-25C2-20 7-10 0 0Z" fill="currentColor"/>
+      <path d="M0-1Q-2-12-6-21" fill="none" stroke="var(--garden-vein)" stroke-width=".8" opacity=".7"/>
+    </g>
+    <g id="garden-spray">
+      <path d="M0 0Q-3-36 12-69" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <use href="#garden-leaf" transform="translate(0 -7) rotate(-49) scale(.85)"/>
+      <use href="#garden-leaf" transform="translate(1 -16) rotate(58)"/>
+      <use href="#garden-leaf" transform="translate(2 -24) rotate(-39)"/>
+      <use href="#garden-leaf" transform="translate(4 -35) rotate(58) scale(.85)"/>
+      <use href="#garden-leaf" transform="translate(6 -44) rotate(-30) scale(.78)"/>
+      <use href="#garden-leaf" transform="translate(9 -54) rotate(53) scale(.62)"/>
+      <use href="#garden-leaf" transform="translate(11 -62) rotate(25) scale(.52)"/>
+    </g>
+    <g id="garden-fern">
+      <path d="M0 0Q3-43 29-91" stroke="currentColor" stroke-width="1.35" fill="none"/>
+      <path fill="currentColor" d="M1-7Q-13-12-18-31Q-4-25 1-7 M2-13Q11-31 28-34Q18-18 2-13 M5-22Q-9-32-11-48Q1-41 5-22 M7-30Q17-45 34-46Q21-34 7-30 M10-39Q-1-50 0-63Q10-56 10-39 M14-47Q23-59 40-59Q29-49 14-47 M17-55Q9-64 10-79Q19-68 17-55 M20-63Q30-74 41-72Q34-64 20-63 M23-71Q18-77 19-89Q26-80 23-71 M26-79Q33-90 40-90Q34-81 26-79 M28-85Q27-94 35-102Q35-92 28-85"/>
+    </g>
+    <g id="garden-grass"><path fill="currentColor" d="M0 0Q-5-15-15-26Q-5-23 0-7Q-2-31 1-43Q4-29 3-9Q9-27 21-34Q11-21 6-1Q15-11 23-10L9 0Z"/></g>
+    <g id="garden-bough">
+      <path d="M0 0Q19-29 72-52M18-20Q19-36 14-45M38-34Q50-32 58-28" fill="none" stroke="var(--garden-wood)" stroke-width="1.8" stroke-linecap="round"/>
+      <g color="var(--garden-sage)"><use href="#garden-leaf" transform="translate(13 -14) rotate(-23) scale(.67)"/><use href="#garden-leaf" transform="translate(16 -40) rotate(-19) scale(.6)"/><use href="#garden-leaf" transform="translate(33 -31) rotate(96) scale(.81)"/><use href="#garden-leaf" transform="translate(51 -41) rotate(14) scale(.8)"/><use href="#garden-leaf" transform="translate(66 -49) rotate(61) scale(.74)"/></g>
+      <g color="var(--garden-willow)"><use href="#garden-leaf" transform="translate(20 -22) rotate(100) scale(.62)"/><use href="#garden-leaf" transform="translate(39 -34) rotate(-16) scale(.69)"/><use href="#garden-leaf" transform="translate(55 -30) rotate(118) scale(.63)"/><use href="#garden-leaf" transform="translate(62 -47) rotate(102) scale(.58)"/></g>
+    </g>
+    <g id="garden-birch">
+      <path d="M-9 0Q6-43-3-85Q-11-124 4-172Q-5-121 2-90Q13-53 5 0Z" fill="var(--garden-bark)"/>
+      <g id="garden-birch-detail">
+        <path d="M1 0Q7-44 1-77M-3-90Q-8-128 4-166M-3-18l6-1m-5-12 4-1m-4-19 5-1m-7-19 5-1m-8-25 4 1m-3-18 3 1" fill="none" stroke="var(--garden-wood)" stroke-width="1.4" stroke-linecap="round"/>
+        <use href="#garden-bough" transform="translate(2 -51) scale(-.86 .89) rotate(-4)"/><use href="#garden-bough" transform="translate(2 -71) rotate(-4) scale(1.01)"/><use href="#garden-bough" transform="translate(-3 -97) scale(-.89 .9) rotate(-6)"/><use href="#garden-bough" transform="translate(-5 -117) rotate(9) scale(.77)"/><use href="#garden-bough" transform="translate(-3 -140) scale(-.6 .64) rotate(-12)"/><use href="#garden-bough" transform="translate(0 -152) rotate(-12) scale(.54)"/>
+      </g>
+    </g>
+    <linearGradient id="birch-foot-tone" gradientUnits="userSpaceOnUse" x1="0" y1="-18" x2="2" y2="10">
+      <stop stop-color="var(--garden-bark)"/>
+      <stop offset="1" stop-color="color-mix(in srgb, var(--garden-bark) 52%, var(--garden-stem))"/>
+    </linearGradient>
+    <linearGradient id="garden-loam-tone" gradientUnits="userSpaceOnUse" x1="0" y1="724" x2="0" y2="790">
+      <stop stop-color="color-mix(in srgb, var(--garden-wood) 76%, var(--garden-bank))" stop-opacity=".53"/>
+      <stop offset=".55" stop-color="var(--garden-wood)" stop-opacity=".23"/>
+      <stop offset="1" stop-color="var(--garden-wood)" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="birch-contact-tone">
+      <stop stop-color="var(--garden-wood)" stop-opacity=".45"/>
+      <stop offset="1" stop-color="var(--garden-wood)" stop-opacity="0"/>
+    </radialGradient>
+    <g id="garden-clearing-birch">
+      <path fill="url(#birch-foot-tone)" d="M-28 8C-15 4-9-1-7-10Q3-45-3-85Q-11-124 4-172Q-5-121 2-90Q10-54 4-13C2-5 7 0 15 3Q21 4 26 8C16 5 10 6 3 3Q-2 4-8 12Q-7 7-5 3C-12 4-20 8-28 8Z"/>
+      <use href="#garden-birch-detail"/>
+    </g>
+    <g id="garden-fibrous-roots" fill="currentColor" stroke="none">
+      <!-- Left descending roots. -->
+      <path d="M-5.4 0.6C-7 2.3 -8.3 4.1 -10.1 5.7 -11.6 7.1 -13.6 7.7 -15 9.2 -16.8 11.2 -17.7 13.8 -19.1 16.1 -20.1 17.9 -20.7 19.8 -22.1 21.2Q-23.4 22.4-24.8 22.6Q-24.6 23.9-25.9 24.1L-26.6 23.7L-27.2 24.4L-27.8 24Q-28.2 24-28.6 24.4C -30.3 25.9 -30.7 28.5 -32.5 30 -34.1 31.4 -36.6 31.3 -38.1 32.7 -39.7 34.2 -39.5 36.8 -41.1 38.2 -42.6 39.5 -44.9 39.3 -46.5 40.4 -48.2 41.4 -48.9 43.5 -50.6 44.5 -52.8 45.7 -55.3 45.8 -57.7 46.5
+        C-55.2 46 -52.6 46.1 -50.4 44.9 -48.6 44 -47.8 42.1 -46.1 41 -44.3 40 -42 40.3 -40.5 39 -38.8 37.6 -38.9 35 -37.3 33.7 -35.7 32.3 -33.2 32.5 -31.5 31.2 -29.7 29.8 -29.2 27.2 -27.4 25.8 -25.4 24.3 -22.6 24.4 -20.7 22.8 -18.9 21.4 -18.2 19.3 -16.9 17.5 -15.6 15.4 -14.8 12.9 -13 11.2 -11.6 9.8 -9.5 9.5 -7.9 8.3 -5.9 6.9 -4.4 5.1 -2.6 3.4Z"/>
+      <path d="M-18.5 16.1C-20.2 17.4 -21.5 19 -23.5 19.8 -25.1 20.4 -26.8 19.9 -28.4 20.4 -30.6 21.2 -32.1 23.2 -34.3 24.1 -36.1 24.8 -38 24.5 -39.7 25.3 -41.9 26.2 -43.2 28.5 -45.4 29.4 -46.9 30 -48.5 29.8 -50.1 30
+        C-48.5 29.9 -46.9 30.2 -45.4 29.6 -43.1 28.9 -41.7 26.6 -39.5 25.7 -37.8 25.1 -35.8 25.5 -34.1 24.9 -31.8 24.1 -30.3 22.1 -28 21.4 -26.4 20.9 -24.7 21.5 -23.1 21 -21 20.3 -19.4 18.7 -17.5 17.5Z"/>
+      <path d="M-34.6 24.3C-35.3 25.8 -35.6 27.5 -36.6 28.8 -37.4 29.8 -38.6 30.1 -39.4 31.1 -40.3 32.3 -40.7 33.7 -41.4 35
+        C-40.6 33.7 -40.2 32.4 -39.2 31.3 -38.3 30.4 -37 30.1 -36.2 29.2 -35 27.9 -34.6 26.2 -33.8 24.7Z"/>
+      <path d="M-39.6 25.2C-41.4 25.3 -43 25.2 -44.7 25.5 -46.5 25.9 -48.1 26.6 -49.8 27.2
+        C-48.1 26.8 -46.5 26.1 -44.7 25.9 -43 25.6 -41.3 25.8 -39.6 25.8Z"/>
+      <path d="M-32.7 30.5C-32.9 32.1 -32.8 33.7 -33.2 35.2 -33.6 36.8 -34.8 38 -35 39.5 -35.3 41.1 -34.5 42.7 -34.8 44.2 -35.3 45.9 -36.8 47.1 -37.4 48.7 -37.9 49.8 -37.7 51 -38.2 52 -39 53.5 -40.3 54.4 -41.3 55.6
+        C-40.2 54.4 -38.8 53.6 -38 52.2 -37.4 51.2 -37.4 50 -37 48.9 -36.2 47.3 -34.7 46.1 -34.2 44.4 -33.7 42.9 -34.5 41.2 -34.2 39.7 -33.8 38.2 -32.6 37 -32.2 35.6 -31.7 34 -31.6 32.4 -31.3 30.7Z"/>
+      <path d="M-34.9 39.3C-36 40.5 -36.9 42 -38.3 42.9 -39.5 43.8 -41.2 43.8 -42.4 44.7 -43.6 45.7 -44.2 47 -45.1 48.2
+        C-44.1 47.1 -43.4 45.9 -42.2 45.1 -40.9 44.2 -39.2 44.3 -37.9 43.5 -36.5 42.5 -35.5 41.1 -34.3 39.9Z"/>
+      <path d="M-34.8 44.4C-34.3 45.5 -33.5 46.4 -33.4 47.6 -33.2 48.9 -33.7 50.1 -33.9 51.4
+        C-33.6 50.1 -33 48.9 -33 47.6 -33.1 46.4 -33.8 45.3 -34.2 44.2Z"/>
+      <path d="M-46.6 40.5C-47.5 41.8 -48.7 42.9 -49.3 44.4 -50 45.7 -49.6 47.4 -50.4 48.6 -51.3 50 -52.9 50.7 -54.2 51.8
+        C-52.8 50.8 -51.2 50.2 -50.2 48.8 -49.3 47.6 -49.6 45.9 -48.9 44.6 -48.1 43.2 -47 42.2 -46 40.9Z"/>
+      <path d="M-50.5 44.5C-51.7 44.6 -52.9 44.8 -54.1 44.8 -55.5 44.8 -56.8 44.5 -58.2 44.4
+        C-56.8 44.6 -55.5 44.9 -54.1 45 -52.9 45.1 -51.7 44.9 -50.5 44.9Z"/>
+      <!-- Deeper roots between the lateral fans. -->
+      <path d="M-2.4 2C-2.2 4.6 -1.3 7 -1.7 9.5 -2.1 12.3 -4.3 14.5 -4.8 17.3 -5.2 19.3 -5.2 21.4 -4.8 23.4 -4.5 25.6 -2.6 27.4 -2.7 29.6 -2.8 31.7 -4.6 33.2 -5.2 35.1 -6 37.5 -5.8 40 -6.8 42.2 -7.5 43.9 -9.2 44.8 -9.7 46.6 -10.1 48.3 -8.8 50.1 -9.3 51.8 -9.7 53.4 -11.3 54.4 -11.9 55.9 -12.5 57.6 -12.4 59.5 -12.6 61.3
+        C-12.2 59.5 -12.2 57.7 -11.5 56.1 -10.8 54.5 -9 53.6 -8.5 52 -8 50.3 -9.2 48.5 -8.7 46.8 -8.2 45.2 -6.4 44.3 -5.6 42.8 -4.5 40.5 -4.6 38 -3.8 35.7 -3 33.6 -1.1 32 -0.9 29.8 -0.7 27.4 -2.5 25.5 -2.8 23.2 -3 21.3 -3 19.5 -2.6 17.7 -1.9 14.9 0.2 12.8 0.9 10.1 1.5 7.4 1.2 4.7 1.4 2Z"/>
+      <path d="M-4.2 22.8C-5.8 24.2 -7.6 25.2 -8.8 26.9 -10 28.4 -10 30.6 -11.2 32.1 -12.6 33.7 -14.9 34 -16.2 35.6 -17.5 37 -17.6 39 -18.9 40.4 -20.2 41.9 -22.2 42.3 -23.6 43.7 -24.5 44.7 -25.1 45.9 -25.8 47
+        C-25 45.9 -24.4 44.8 -23.4 43.9 -21.9 42.6 -19.9 42.2 -18.5 40.8 -17.2 39.4 -17 37.4 -15.8 36 -14.3 34.5 -12 34.3 -10.6 32.7 -9.2 31.2 -9.2 29.1 -8 27.5 -6.7 26 -4.9 25.1 -3.4 23.8Z"/>
+      <path d="M-11.3 32.3C-11.5 34.3 -11.5 36.2 -12.1 38.1 -12.5 39.6 -13.9 40.7 -14.2 42.3 -14.5 43.9 -13.9 45.5 -13.8 47.2
+        C-13.8 45.5 -14.2 43.9 -13.8 42.3 -13.4 40.8 -12.1 39.8 -11.5 38.3 -10.9 36.4 -10.9 34.4 -10.5 32.5Z"/>
+      <path d="M-18.7 40.4C-19.9 40.6 -21.1 40.6 -22.3 41.1 -24 41.8 -25.2 43.2 -26.7 44.3
+        C-25.2 43.3 -23.9 42 -22.1 41.3 -21 40.9 -19.8 41 -18.7 40.8Z"/>
+      <path d="M-4.9 35.8C-3.7 37.2 -2.1 38.2 -1.2 39.9 -0.4 41.4 -0.9 43.2 -0.1 44.7 0.7 46.2 2.7 46.7 3.5 48.2 4 49.1 3.6 50.3 4.1 51.3 4.8 52.7 6.3 53.6 7.4 54.8
+        C6.4 53.6 5 52.6 4.3 51.1 3.9 50.2 4.4 49 3.9 48 3.2 46.5 1.3 45.8 0.5 44.3 -0.2 42.8 0.3 41 -0.4 39.5 -1.2 37.7 -2.8 36.6 -4.1 35Z"/>
+      <path d="M-0.1 44.5C-0.2 45.9 0.1 47.2 -0.3 48.5 -0.6 49.8 -1.8 50.7 -2 52 -2.2 53 -1.9 54 -1.8 55
+        C-1.8 54 -2 53 -1.8 52 -1.4 50.8 -0.3 49.9 0.1 48.7 0.5 47.3 0.4 45.9 0.5 44.5Z"/>
+      <path d="M-9.4 46.4C-11 47.4 -12.7 48.1 -14 49.5 -15.2 50.9 -15.2 52.9 -16.4 54.2 -17.5 55.3 -19 55.8 -20.3 56.6
+        C-18.9 55.9 -17.3 55.5 -16.2 54.4 -14.9 53.2 -14.8 51.1 -13.6 49.9 -12.3 48.6 -10.6 48 -9 47Z"/>
+      <path d="M-9.1 52C-8.8 53.4 -8 54.7 -8.1 56.2 -8.1 57.3 -9 58.2 -9.1 59.4 -9.2 60.6 -8.7 61.8 -8.5 63
+        C-8.6 61.8 -9 60.6 -8.9 59.4 -8.8 58.3 -7.8 57.4 -7.7 56.2 -7.6 54.7 -8.3 53.3 -8.7 51.8Z"/>
+      <!-- Right descending roots. -->
+      <path d="M0.5 3.3C2.6 5.5 4.9 7.4 6.7 9.8 7.9 11.4 8.4 13.3 9.6 14.9 11.4 17.2 13.2 19.3 15.5 20.9 18 22.6 21 22.8 23.4 24.4 25.2 25.6 26.6 27 27.8 28.7 29.1 30.5 29.2 32.9 30.8 34.6 32.5 36.5 35.3 37 37.3 38.6 39.1 40.1 40 42.4 41.8 43.7 43.5 44.8 45.7 44.9 47.5 45.8 49.4 46.9 51 48.3 52.8 49.6
+        C51.1 48.2 49.6 46.5 47.7 45.4 46 44.3 44 44.2 42.4 42.9 40.5 41.6 39.8 39.3 38.1 37.8 36.2 36.1 33.5 35.6 31.8 33.6 30.4 31.9 30.4 29.6 29.2 27.7 27.9 25.8 26.4 24.2 24.6 22.8 22.2 21.1 19.2 20.9 16.9 19.1 14.8 17.5 13.2 15.5 11.8 13.3 10.7 11.7 10.4 9.7 9.3 8 7.7 5.3 5.5 3.2 3.5 0.7Z"/>
+      <path d="M9.9 14.1C10 16.6 9.5 19.1 10.1 21.5 10.6 23.6 12.4 25.1 12.8 27.2 13.1 29 12 30.7 12.5 32.5 13 34.8 15.4 36.3 16.1 38.6 16.6 40.5 15.6 42.5 16 44.5 16.4 46.7 17.6 48.5 18.4 50.5
+        C17.7 48.4 16.7 46.6 16.4 44.5 16.2 42.4 17.2 40.4 16.7 38.4 16.2 36.1 13.8 34.6 13.3 32.3 13 30.5 14.1 28.8 13.8 27 13.5 24.9 11.9 23.3 11.5 21.3 11 18.9 11.5 16.5 11.5 14.1Z"/>
+      <path d="M12.9 27.4C14.1 28.9 14.9 30.6 16.4 31.9 17.6 33.2 19.5 33.5 20.6 34.8 21.5 35.9 21.7 37.2 22.2 38.5
+        C21.8 37.2 21.8 35.7 21 34.6 19.9 33.1 18.1 32.7 16.8 31.5 15.5 30.1 14.7 28.4 13.7 26.8Z"/>
+      <path d="M16.1 38.3C15.1 40 13.7 41.4 13.1 43.3 12.5 45.1 13.1 47 12.5 48.6 12.2 49.3 11.6 49.8 11.2 50.4
+        C11.7 49.8 12.4 49.4 12.7 48.8 13.5 47.1 12.8 45.2 13.5 43.5 14.2 41.6 15.6 40.3 16.7 38.7Z"/>
+      <path d="M28.3 28.8C30 29.4 31.6 30.3 33.4 30.5 35.4 30.8 37.3 29.7 39.2 30.1 41.3 30.5 42.7 32.4 44.8 32.9 46.7 33.3 48.6 32.5 50.5 32.9 52.8 33.4 54.8 34.8 57 35.8
+        C54.8 34.7 52.9 33.2 50.5 32.5 48.7 32.1 46.8 32.8 45 32.3 42.9 31.7 41.5 29.8 39.4 29.3 37.5 28.9 35.5 29.8 33.6 29.5 31.8 29.2 30.4 28.3 28.7 27.6Z"/>
+      <path d="M39.5 30C41 29.2 42.3 28 43.9 27.6 45.5 27.3 47.1 28.2 48.7 27.9 50 27.7 51 26.9 52.2 26.4
+        C51 26.8 49.9 27.5 48.7 27.7 47 27.9 45.5 26.9 43.9 27.2 42.1 27.5 40.7 28.6 39.1 29.4Z"/>
+      <path d="M30.7 34.2C31.1 36.3 31.8 38.2 31.8 40.4 31.7 42.2 30.4 43.9 30.6 45.7 30.9 47.8 33.1 49 33.5 51 34 52.8 33.4 54.6 33.4 56.4
+        C33.6 54.6 34.2 52.8 33.9 51 33.5 49 31.4 47.7 31.2 45.7 31 43.8 32.5 42.3 32.6 40.4 32.8 38.2 32.1 36.2 31.9 34Z"/>
+      <path d="M32 40.6C33.4 41.9 35.1 42.8 36.1 44.4 36.9 45.8 37 47.4 37.4 48.9
+        C37.1 47.3 37.3 45.6 36.5 44.2 35.6 42.5 33.8 41.5 32.4 40.2Z"/>
+      <path d="M42.1 43.7C43.9 43.4 45.6 42.8 47.4 43 49.5 43.2 51.2 44.8 53.3 45.1 55 45.3 56.7 44.8 58.4 44.7
+        C56.7 44.7 55 45 53.3 44.7 51.2 44.3 49.6 42.7 47.4 42.4 45.6 42.2 43.9 42.8 42.1 42.9Z"/>
+      <!-- Shallow right-hand laterals. -->
+      <path d="M3.3 3.9C6.5 4.7 9.3 5.8 12.5 6.3 15.7 6.9 18.7 6.4 21.8 7.1 24.3 7.6 26.4 9.2 28.9 9.6 31.6 9.9 34.2 8.7 36.9 9.1 39.6 9.4 41.8 11.3 44.5 11.6 47 11.9 49.5 10.8 52 11 54.8 11.1 57.5 11.7 60.1 12.7 62.3 13.6 63.9 15.5 66.2 16.1 68.8 16.9 71.6 16.2 74.4 16.6 77.3 17 79.9 17.9 82.8 18.6
+        C80 17.7 77.4 16.6 74.4 16 71.8 15.5 69 16.1 66.4 15.3 64.2 14.5 62.7 12.6 60.5 11.7 57.8 10.5 55.1 9.9 52.2 9.6 49.6 9.4 47.2 10.4 44.7 10 42 9.6 39.9 7.6 37.3 7.1 34.6 6.7 31.9 7.8 29.3 7.2 26.8 6.8 25 5 22.6 4.3 19.5 3.4 16.4 3.7 13.3 2.9 10.2 2.1 7.6 0.8 4.7 -0.3Z"/>
+      <path d="M21.6 6.2C23.2 8.2 24.3 10.5 26.4 12 28.3 13.5 30.8 13.4 32.8 14.7 34.6 16 35.5 18.3 37.4 19.5 39.4 20.9 41.8 21 44 22.1 45.9 23 47.2 24.8 49.2 25.5 51.4 26.3 53.6 26 55.9 26.2
+        C53.7 25.8 51.5 26 49.4 25.1 47.4 24.3 46.1 22.6 44.2 21.5 42.2 20.4 39.8 20.2 37.8 18.9 36 17.5 35.2 15.2 33.4 13.9 31.6 12.5 29 12.4 27.2 11 25.3 9.4 24.3 7.1 22.8 5.2Z"/>
+      <path d="M32.7 14.4C33.2 16.5 33.4 18.5 34.3 20.4 35 21.8 36.4 22.7 36.9 24.1 37.3 25.3 37.2 26.5 37.3 27.8
+        C37.3 26.5 37.7 25.2 37.3 23.9 36.9 22.5 35.5 21.6 34.9 20.2 34.1 18.3 34 16.2 33.5 14.2Z"/>
+      <path d="M44.1 22.1C45.6 21.8 47.1 21.3 48.6 21.4 50.2 21.5 51.6 22.2 53.2 22.7
+        C51.6 22.1 50.3 21.2 48.6 21 47.1 20.8 45.6 21.3 44.1 21.5Z"/>
+      <path d="M51.7 10.7C53.7 12.3 55.8 13.4 57.4 15.3 58.6 16.7 58.8 18.7 60.2 20 61.6 21.4 63.8 21.6 65.3 22.8 66.8 24 67.5 25.9 69 27 70.7 28.2 72.7 28.6 74.6 29.4
+        C72.8 28.5 70.8 28.1 69.2 26.8 67.7 25.6 67.1 23.6 65.7 22.4 64.2 21.1 62 21 60.6 19.6 59.3 18.2 59.2 16.2 58 14.7 56.5 12.8 54.4 11.5 52.5 9.9Z"/>
+      <path d="M60.1 19.8C60.3 21.4 60 23 60.7 24.4 61.4 25.7 62.9 26.4 64 27.4
+        C63 26.3 61.7 25.6 61.1 24.2 60.4 22.8 60.8 21.3 60.7 19.8Z"/>
+      <path d="M66.5 16C68 15.2 69.3 14 71 13.6 72.4 13.4 73.8 14.1 75.2 13.9 77 13.7 78.5 12.8 80.2 12.2
+        C78.5 12.7 77 13.5 75.2 13.7 73.7 13.8 72.4 12.9 71 13.2 69.2 13.4 67.8 14.6 66.1 15.4Z"/>
+    </g>
+    <g id="garden-bitten-root" fill="currentColor" stroke="none">
+      <!-- A shallow lateral divides twice before the worm meets its outer fork. -->
+      <path d="M-3 1C-11 4-13 6-21 6.7S-31 10-38.4 10.8C-40 11-41.4 11.1-42.7 11.1Q-43.4 12.6-45.1 12.3L-45.6 11.8Q-47.3 12.5-48.8 11.1C-51 10.8-53.6 11.1-55.6 11.8C-59.4 12.7-62.6 14.8-64.4 16.4L-62.9 16.7L-63.4 17.8L-60.9 18.6Q-61.1 20.2-62.3 21.4L-63.6 21.9L-63.4 23.1L-67.4 24.8C-69.4 26.7-72.8 27.6-75.6 29.6L-74.6 30Q-72.5 29.4-72.2 30.5L-74.4 33.3L-72.7 32.7C-70.4 30.4-66.7 28.5-64.3 25.8C-61.2 23.6-60.3 21.2-59.8 18.1Q-58.6 15.5-55 14.6C-50 13.2-45 14.4-38 13.5C-30 12.7-26 10.1-20.3 9.8S-9 8.4.8 4Z"/>
+      <path d="M-20 7C-26 4.4-30.9 6-35.8 4.1Q-38 3.1-40.5 3L-39.5 4.1Q-37.6 4.5-37.8 5.5L-40.8 6.5L-39.2 6.8L-41 8C-37.5 7.8-36.5 7.1-34.8 7.2C-30.8 8.1-26.5 7.6-23 8.6Z
+        M-38 11.6C-43.9 15-45.8 21.5-51.2 23.6L-54.3 24.7L-52.6 25.4Q-50.5 24.9-50.6 26L-52.6 28L-51 27.6Q-49.6 27-48.5 25.7C-43.1 22.5-41.7 17.4-36 13.1Z
+        M-45.5 20Q-49.3 21.5-53 20.9Q-49.7 22.8-45.6 21.7Z
+        M-69.6 26.9Q-71.7 30.8-72.1 34.3L-73.7 37.2L-72.5 36.6Q-71.3 34.7-70.7 35.6L-70.8 36.6L-69.9 35.4Q-69.1 31.4-66.9 27.4Z"/>
+      <path fill="var(--root-bark)" opacity=".63" d="M-11 5Q-16.6 7.4-22.5 7.8Q-27.3 8.2-31 10.2Q-26.2 8.7-22 8.6T-11 5Z M-52.8 13.2Q-58.8 13.4-62.1 17.1Q-58 14.3-54 14Z"/>
+      <!-- Older grazes along the bark have darkened. -->
+      <path fill="#c3a079" d="M-49.5 11.1Q-47.4 12.4-45.6 11.8L-45.1 12.3Q-43.3 12.6-42.7 11.1L-42.4 12.1Q-43.6 13.6-45.5 13.2L-46.2 12.7Q-48.1 13.4-49.5 11.1Z
+        M-27.8 24L-27.2 24.4L-26.6 23.7L-25.9 24.1Q-24.6 23.9-24.8 22.6Q-23.8 23.1-24.4 24.1L-25.8 25L-26.6 24.6L-28.2 25Z"/>
+    </g>
+    <g id="garden-gnaw-mark" stroke="none">
+      <!-- Exposed fibres follow the broken silhouettes; the oldest tips are duller. -->
+      <path fill="#d0a97f" d="M-40.5 3Q-37.8 3.2-35.8 4.1L-36.6 4.3Q-34.8 5.6-36.7 6.5L-39.2 6.8L-41 8Q-37.7 7.5-37 6.6Q-36.2 5.6-37.8 5.5Q-37.6 4.5-39.5 4.1Z
+        M-73.7 37.2L-72.1 34.3L-71.5 33.5Q-71.7 35.1-70.2 34.1L-69.9 35.4L-70.8 36.6L-70.7 35.6Q-71.3 34.7-72.5 36.6Z"/>
+      <path fill="#e2bd90" d="M-54.3 24.7L-51.2 23.6Q-49.8 23.3-49.6 24.3Q-48.4 24.4-48.5 25.7Q-49.2 26.9-51 27.6L-52.6 28L-50.6 26Q-50.5 24.9-52.6 25.4Z
+        M-75.6 29.6L-73.6 28.5Q-72.2 28-71.5 29L-70.4 29.2Q-70.6 30.7-72.7 32.7L-74.4 33.3L-72.2 30.5Q-72.5 29.4-74.6 30Z"/>
+      <!-- Two exposed faces frame the missing wedge; a peeling strip reaches the worm's mouth. -->
+      <path fill="#f8ddae" d="M-62.2 14.8Q-60.1 15.1-59.8 17.2L-60.9 18.6L-63.4 17.8L-62.9 16.7L-64.4 16.4Z M-67.4 24.8L-63.4 23.1L-63.6 21.9L-62.3 21.4Q-62 23.1-63.3 24.4L-66.9 26Z"/>
+      <path fill="#a67d59" d="M-70 18.4L-66.9 18.9L-65.2 20L-62 19.6Q-64.4 22-66.7 21.5L-69.5 20.4Z"/>
+      <path fill="#ffe7bf" d="M-70 18.4L-66.9 18.9L-65.2 20L-62 19.6L-64.8 21L-67 20.5L-69.4 19.6Z"/>
+    </g>
+    <radialGradient id="worm-cheek-light" gradientUnits="userSpaceOnUse" cx="2.4" cy="-.3" r="6.2">
+      <stop stop-color="#fff2df"/><stop offset=".45" stop-color="#ffe1d0" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#f7bec9" stop-opacity="0"/>
+    </radialGradient>
+    <g id="garden-root-worm">
+      <path fill="var(--worm-skin)" d="M-1.1-1.5Q-1.2-3.9 1.5-4.4C4.8-5.1 6.6-2.6 6.8.3C7.2 3.7 8.2 6.3 11.2 6.1C14.1 6 15.1 1.1 19.3 1.3C23.1 1.5 24.6 5.6 28.4 3.1C25.9 7.5 22.5 4.7 19.5 4.5C16.7 4.5 15.5 10.9 10.6 10.9C5 10.9 4.7 4.9 3.1 3.4Q.2 4.2-1.1 1.9Q.8 1.7 2.2.2Q.6-.4-1.1-1.5Z"/>
+      <path fill="url(#worm-cheek-light)" opacity="calc(100% - var(--daylight, 100%))" d="M-1.1-1.5Q-1.2-3.9 1.5-4.4C4.8-5.1 6.6-2.6 6.8.3Q7.2 3.9 8.5 5.1L6.1 7.4Q4.9 4.6 3.1 3.4Q.2 4.2-1.1 1.9Q.8 1.7 2.2.2Q.6-.4-1.1-1.5Z"/>
+      <path fill="var(--garden-wood)" opacity=".45" d="M6.3.7Q6.1 2.2 4.6 3.5Q6.6 3.1 7 1.8Z M11.3 7.1Q12.1 8.9 11.5 10.4Q13.2 9 12.6 6.7Z M19.6 1.9L19.7 4.1L20.3 4.1Z"/>
+      <ellipse cx="1.9" cy="-1.9" rx="1.42" ry="1.22" fill="#f4e9d4"/>
+      <circle cx="1.35" cy="-1.65" r=".87" fill="#59434c"/>
+      <path fill="#71505a" d="M.25-2.4Q2.1-3 3.5-4Q3-2.3.45-1.8Z"/>
+      <path fill="#aa707c" d="M3.2.7Q4.1-.2 5 .4Q4.5 1.5 3.2.7Z"/>
+    </g>
+    <linearGradient id="contour-ink">
+      <stop stop-color="currentColor" stop-opacity=".24"/>
+      <stop offset=".31" stop-color="currentColor" stop-opacity=".035"/>
+      <stop offset=".65" stop-color="currentColor" stop-opacity=".04"/>
+      <stop offset="1" stop-color="var(--leaf)" stop-opacity=".24"/>
+    </linearGradient>
+    <path id="contour" d="M-240 815C110 1040 80 442 351 476S788 922 1060 599 1260 275 1480 234 1655 94 1790 39"/>
+  </defs>
+  <g fill="none" stroke="url(#contour-ink)" stroke-width="1">
+    <use href="#contour" transform="translate(-78 -75)"/>
+    <use href="#contour" transform="translate(-48 -48)"/>
+    <use href="#contour" transform="translate(-22 -23)"/>
+    <use href="#contour"/>
+    <use href="#contour" transform="translate(21 23)"/>
+    <use href="#contour" transform="translate(46 50)"/>
+    <use href="#contour" transform="translate(78 84)"/>
+  </g>
+</svg>
+
+<script src="./architecture/checklist.js"></script>
+<script src="./demo.js"></script>
+<script>
+const gardenEntrances = document.querySelectorAll("body > :is(.course-entrance, .worm-entrance)");
+function showGardenDialog(dialog) {
+  gardenEntrances.forEach(link => dialog.append(link.cloneNode(true)));
+  dialog.showModal();
+}
+const STAGES = ["у черзі", "подано", "скринінг", "технічний", "фінал"];
+const RESULT_KEY = { "активна": "go", "відмова": "stop", "офер": "win", "закрита": "shut" };
+const RESULT_LABEL = { "закрита": "вакансію закрито" };
+const SILENCE_DAYS = 14;
+
+// Вузли збираються через textContent: назви вакансій приходять із чужих сайтів.
+const el = (tag, attrs = {}, ...kids) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "text") node.textContent = v; else node.setAttribute(k, v);
+  }
+  node.append(...kids.filter(Boolean));
+  return node;
+};
+
+const pad = n => String(n).padStart(2, "0");
+const toDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const todayISO = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const daysSince = s => Math.round((today - toDate(s)) / 864e5);
+const short = s => `${s.slice(8)}.${s.slice(5, 7)}`;
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one
+  : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many;
+const dayWord = n => plural(n, "день", "дні", "днів");
+const stageIdx = j => STAGES.indexOf(j.stage);
+
+function status(j) {
+  if (j.result !== "активна") return { key: RESULT_KEY[j.result] || "queue", label: RESULT_LABEL[j.result] || j.result };
+  const quiet = daysSince(j.updated);
+  return quiet >= SILENCE_DAYS ? { key: "idle", label: `тиша ${quiet} ${dayWord(quiet)}` } : { key: "go", label: "активна" };
+}
+
+// Критерії черги. Оцінки 0–3 лежать у scores запису, свіжість рахується з дати появи в мережі (born).
+// weight — внесок у загальну оцінку «Усе разом», only — підпис фільтра «оцінка 2 або 3».
+const CRITERIA = [
+  { key: "fit", label: "Досвід", only: "збіг із досвідом", weight: 3 },
+  { key: "entry", label: "Прохідність", only: "проходжу вимоги", weight: 3 },
+  { key: "pay", label: "Зарплата", only: "вища зарплата", weight: 2 },
+  { key: "fresh", label: "Свіжість", only: "свіжі", weight: 2 },
+  { key: "growth", label: "Ріст", only: "є куди рости", weight: 2 },
+  { key: "solid", label: "Солідність", only: "солідна компанія", weight: 2 },
+  { key: "benefits", label: "Бенефіти", only: "добрі бенефіти", weight: 1 },
+  { key: "size", label: "Величина", only: "велика компанія", weight: 1 },
+];
+const PRIORITIES = ["A", "B", "C"];
+const BY_PRIORITY = "Пріоритет";
+const BY_INTEREST = "Спершу мій вибір";
+const ALL = "Усе разом";
+const SORTS = [BY_PRIORITY, BY_INTEREST, "Метч", ALL, ...CRITERIA.map(c => c.label)];
+const REMOTE = "можна віддалено"; // фільтр за полем remote
+const FILTERS = [...PRIORITIES, ...CRITERIA.map(c => c.only), REMOTE];
+const KINDS = ["технічна", "менеджерська"]; // значення поля kind
+const freshScore = posted => { const d = posted ? daysSince(posted) : 99; return d <= 7 ? 3 : d <= 14 ? 2 : d <= 30 ? 1 : 0; };
+console.assert(freshScore(todayISO) === 3 && freshScore("2000-01-01") === 0 && freshScore("") === 0, "freshScore");
+// Коли вакансія з'явилась у мережі: найраніша відома поява, інакше дата публікації. Свіжість рахується від неї, бо перевиставлена вакансія не нова.
+const born = j => j.firstSeen || j.posted || "";
+const score = (j, key) => key === "fresh" ? freshScore(born(j)) : j.scores?.[key] ?? 0;
+const total = j => Math.round(100 * CRITERIA.reduce((sum, c) => sum + c.weight * score(j, c.key), 0)
+  / (3 * CRITERIA.reduce((sum, c) => sum + c.weight, 0)));
+// Метч: наскільки людина підходить під вакансію. Лише досвід і вимоги; зарплата, свіжість і компанія сюди не входять.
+const MATCH = ["fit", "entry"];
+const match = j => Math.round(100 * MATCH.reduce((sum, key) => sum + score(j, key), 0) / (3 * MATCH.length));
+console.assert(match({ scores: { fit: 3, entry: 2 } }) === 83 && match({}) === 0, "match");
+const age = (j, iso = j.posted) => { const d = daysSince(iso); return d <= 0 ? "сьогодні" : `${d} ${dayWord(d)} тому`; };
+
+// Найраніша поява вакансії в мережі (firstSeen). Ярлик у рядку — лише коли вакансію перевиставили і вона старша, ніж здається.
+// дата з іншого року — з роком, інакше «14.12» читається як майбутній грудень
+const shortY = s => s.slice(0, 4) === todayISO.slice(0, 4) ? short(s) : `${short(s)}.${s.slice(2, 4)}`;
+const reposted = j => j.firstSeen && j.posted && daysSince(j.firstSeen) - daysSince(j.posted) >= 7;
+console.assert(reposted({ firstSeen: "2000-01-01", posted: todayISO }) && !reposted({ firstSeen: todayISO, posted: todayISO }) && !reposted({ posted: todayISO }), "reposted");
+const span = d => d <= 0 ? "сьогодні" : d === 1 ? "вчора" : d < 14 ? `${d} ${dayWord(d)}` : d < 60 ? `${Math.round(d / 7)} тиж.` : d < 365 ? `${Math.round(d / 30)} міс.` : "понад рік";
+console.assert(span(0) === "сьогодні" && span(17) === "2 тиж." && span(92) === "3 міс." && span(400) === "понад рік", "span");
+const recentOnline = days => days != null && days >= 0 && days < 5;
+console.assert([0, 3, 4].every(recentOnline) && ![5, -1, null].some(recentOnline), "recentOnline");
+const since = j => {
+  const date = born(j), days = date ? daysSince(date) : null;
+  const recent = recentOnline(days);
+  return el("span", { class: recent ? "since new" : "since",
+    title: (recent ? "Нова за останні 5 календарних днів. " : "") + seenTitle(j) },
+    el("b", { text: date ? shortY(date) : "—" }), date && el("small", { text: span(days) }));
+};
+const seenTitle = j => (!born(j) ? "Дата появи вакансії невідома"
+  : !j.firstSeen ? j.firstSeenNote || `Опубліковано ${shortY(born(j))}; раніших копій ще не шукали`
+  : `Уперше з'явилась у мережі ${shortY(j.firstSeen)}, ${age(j, j.firstSeen)}` + (reposted(j) ? `. Ця публікація від ${short(j.posted)}` : ""))
+  + (j.added ? `. Додано в трекер ${short(j.added)}` : "");
+const seenNote = j => !j.firstSeen ? j.firstSeenNote && el("small", { text: j.firstSeenNote }) : el("small", { text: (j.firstSeen < (j.posted || j.firstSeen)
+  ? `Уперше в мережі ${shortY(j.firstSeen)}, ${age(j, j.firstSeen)}` : "Раніше в мережі не знайдено") + (j.firstSeenNote ? `. ${j.firstSeenNote[0].toUpperCase()}${j.firstSeenNote.slice(1)}` : "") });
+
+// Вибір людини біля черги; запам'ятовується в браузері.
+const SCOPES = ["Уся черга", "Бажані компанії", "Збережені", "Проходжу вимоги"];
+const view = { sort: BY_PRIORITY, scope: SCOPES[0], only: new Set() };
+try {
+  const kept = JSON.parse(localStorage.getItem("tochka-demo-v1-view"));
+  if (SORTS.includes(kept.sort) && (kept.version === 2 || kept.sort !== BY_INTEREST)) view.sort = kept.sort;
+  if (kept.scope === "Хочу податися") view.scope = "Збережені";
+  if (SCOPES.includes(kept.scope)) view.scope = kept.scope;
+  if (Array.isArray(kept.only)) view.only = new Set(kept.only.filter(f => FILTERS.includes(f) || KINDS.includes(f)));
+} catch {} // немає збереженого вибору або сховище недоступне
+function rememberView() {
+  try { localStorage.setItem("tochka-demo-v1-view", JSON.stringify({ version: 2, sort: view.sort, scope: view.scope, only: [...view.only] })); } catch {}
+}
+const companyKey = j => j.company.trim().toLowerCase().replace(/\s+/g, " ");
+const preferredNames = new Map(["Коло Орбіт", "Садометр"].map(name => [name.toLowerCase(), name]));
+function saveInterests(value) {
+  try { localStorage.setItem("tochka-demo-v1-interests", JSON.stringify({ version: 4, companies: [...value.companies], roles: [...value.roles] })); } catch {}
+}
+function loadInterests(fallback) {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem("tochka-demo-v1-interests")); } catch { if (fallback) return fallback; }
+  const value = {
+    companies: new Set(Array.isArray(saved?.companies) ? saved.companies : preferredNames.keys()),
+    roles: new Set(Array.isArray(saved?.roles) ? saved.roles : []),
+  };
+  return value;
+}
+let interests = loadInterests();
+const wantsCompany = j => interests.companies.has(companyKey(j));
+const wantsRole = j => interests.roles.has(j.n);
+const meetsRequirements = j => j.scores?.entry >= 2;
+const inScope = (j, scope) => ({
+  "Бажані компанії": wantsCompany(j), "Збережені": wantsRole(j), "Проходжу вимоги": meetsRequirements(j),
+})[scope] ?? true;
+function toggleInterest(group, key) {
+  const add = !interests[group].has(key);
+  interests = loadInterests(interests);
+  const set = interests[group];
+  if (add) set.add(key); else set.delete(key);
+  saveInterests(interests);
+}
+function queuePlan(j) {
+  if (/^пропустити(?:\s|[.:;!,]|$)/iu.test(j.next || "")) return { rank: 3, label: "Пропустити" };
+  if (/відкласти/iu.test(j.next || "")) return { rank: 2, label: "Відкладено" };
+  if (/^запас/iu.test(j.next || "")) return { rank: 2, label: "У запасі" };
+  return { rank: 1, label: "" };
+}
+// Літери й типи ролі всередині своєї групи сумуються, решта вибору звужує.
+const among = (options, value) => { const picked = options.filter(o => view.only.has(o)); return !picked.length || picked.includes(value); };
+const shown = j => among(PRIORITIES, j.priority) && among(KINDS, j.kind) && (!view.only.has(REMOTE) || j.remote === true)
+  && CRITERIA.every(c => !view.only.has(c.only) || score(j, c.key) >= 2);
+// За рівних умов вище той, у кого більший метч; метч має лише сім значень, тож далі йде загальна оцінка.
+const byTotal = (a, b) => total(b) - total(a) || a.n - b.n;
+const byMatch = (a, b) => match(b) - match(a) || byTotal(a, b);
+function growthOpportunity(j) {
+  if (!j.focus || j.priority === "C" || score(j, "entry") < 1 || score(j, "fit") < 2 || score(j, "growth") < 2) return false;
+  return wantsCompany(j) || score(j, "solid") === 3 || (score(j, "solid") >= 2 && (score(j, "growth") === 3 || score(j, "size") === 3));
+}
+const technicalFirst = (a, b) => Number(b.kind === "технічна") - Number(a.kind === "технічна");
+function priorityOrder(a, b) {
+  return Number(score(a, "entry") === 0) - Number(score(b, "entry") === 0)
+    || queuePlan(a).rank - queuePlan(b).rank
+    || Number(a.priority === "C") - Number(b.priority === "C")
+    || technicalFirst(a, b)
+    || Number(b.focus === true) - Number(a.focus === true)
+    || Number(growthOpportunity(b)) - Number(growthOpportunity(a))
+    || a.priority.localeCompare(b.priority)
+    || Number(wantsRole(b)) - Number(wantsRole(a))
+    || Number(wantsCompany(b)) - Number(wantsCompany(a))
+    || byMatch(a, b);
+}
+function queueOrder(a, b) {
+  const c = CRITERIA.find(c => c.label === view.sort);
+  if (view.sort === BY_INTEREST) return Number(queuePlan(a).rank === 3) - Number(queuePlan(b).rank === 3)
+    || Number(wantsRole(b)) - Number(wantsRole(a))
+    || Number(wantsCompany(b)) - Number(wantsCompany(a)) || queuePlan(a).rank - queuePlan(b).rank
+    || priorityOrder(a, b);
+  if (view.sort === BY_PRIORITY) return priorityOrder(a, b);
+  if (view.sort === ALL) return byTotal(a, b);
+  if (c?.key === "fresh") return born(b).localeCompare(born(a)) || byMatch(a, b);
+  return (c ? score(b, c.key) - score(a, c.key) : 0) || byMatch(a, b);
+}
+// Що лишається відкритим між перемальовуваннями.
+const ui = { tab: -1, open: new Set(), focus: null, drawer: null, last: "" };
+
+function save(j, fields, focus = j.n) {
+  const ifCurrent = Object.fromEntries(Object.keys(fields).map(key => [key, j[key] ?? ""]));
+  return send(`job/${j.n}`, { ...fields, ifCurrent }, focus);
+}
+
+function scheduleScreening(j, fields, focus = j.n) {
+  if (document.querySelector(".screening-dialog[open]")) return;
+  const meeting = j.screening;
+  const [day = "", hour = ""] = (meeting?.local || "").split("T");
+  const input = (type, value, attrs = {}) => el("input", { type, value, required: "", ...attrs });
+  const date = input("date", day, { autofocus: "" }), time = input("time", hour);
+  const minutes = input("number", meeting?.minutes ?? 30, { min: 5, max: 240 });
+  const cancel = el("button", { type: "button", class: "pill", text: "Скасувати" });
+  const submit = el("button", { type: "submit", class: "pill", text: meeting ? "Зберегти зміни" : "Зберегти час" });
+  const status = el("p", { role: "status", "aria-live": "polite" });
+  const form = el("form", {},
+    el("h2", { id: "screening-title", text: `Скринінг · ${j.company}` }),
+    el("p", { text: "Обери час. Зустріч збережеться в демо на цьому пристрої." }),
+    el("div", { class: "meeting-grid" }, el("label", {}, "Дата", date), el("label", {}, "Час у Києві", time),
+      el("label", {}, "Тривалість, хв", minutes)), status, el("footer", {}, cancel, submit));
+  const dialog = el("dialog", { class: "screening-dialog", "aria-labelledby": "screening-title" }, form);
+  const trigger = document.activeElement;
+  let busy = false;
+  cancel.onclick = () => dialog.close();
+  dialog.addEventListener("cancel", e => { if (busy) e.preventDefault(); });
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+  });
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    const controls = [date, time, minutes, cancel, submit];
+    controls.forEach(c => { c.disabled = true; });
+    status.textContent = "Зберігаю час…";
+    const ifCurrent = Object.fromEntries(Object.keys(fields).map(key => [key, j[key] ?? ""]));
+    let conflict = false;
+    const ok = await send(`job/${j.n}`, { ...fields, ifCurrent, ifScreening: meeting || null,
+      screening: { local: `${date.value}T${time.value}`, minutes: Number(minutes.value) } }, focus,
+      (message, stale) => { status.textContent = message; conflict = stale; });
+    if (ok) { dialog.close(); return; }
+    busy = false;
+    controls.forEach(c => { c.disabled = false; });
+    if (conflict) {
+      dialog.close();
+      alert(status.textContent);
+    } else submit.focus();
+  };
+  document.body.append(dialog);
+  showGardenDialog(dialog);
+}
+
+const meetingDate = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long", year: "numeric" });
+function meetingTime(j) {
+  const [date, time] = j.screening.local.split("T");
+  return `${meetingDate.format(toDate(date))} о ${time} за Києвом`;
+}
+
+function meetingDetails(j) {
+  if (!j.screening && j.stage !== "скринінг") return null;
+  const edit = el("button", { type: "button", class: "pill", text: j.screening ? "Змінити час" : "Запланувати" });
+  edit.onclick = () => scheduleScreening(j, { stage: "скринінг" });
+  return el("div", {}, j.screening && `${meetingTime(j)} · ${j.screening.minutes} хв`,
+    el("div", { class: "meeting-actions" },
+      j.screening?.url && el("a", { class: "pill", href: j.screening.url, target: "_blank", rel: "noopener", text: "Відкрити в календарі" }),
+      j.stage === "скринінг" && edit));
+}
+
+function setStage(j, stage, focus = j.n) {
+  if (stage === j.stage) return;
+  if (stage === "у черзі") {
+    if (j.applied && !confirm(`Повернути ${j.company} у чергу? Дата подачі зітреться.`)) return;
+    return save(j, { stage, applied: "", result: "" });
+  }
+  const fields = { stage, applied: j.applied || todayISO, result: ["активна", "відмова", "офер"].includes(j.result) ? j.result : "активна" };
+  if (j.stage === "у черзі" && j.next) {
+    // Keep follow-up questions for the conversation. The full pre-application step stays in history.
+    const followUp = j.next.match(/(?:^|[;,]\s*)((?:на (?:скринінгу|співбесіді|першій розмові)|після (?:подачі|відгуку))\s+.+)$/iu);
+    fields.next = followUp ? followUp[1] : "";
+  }
+  if (stage === "скринінг") return scheduleScreening(j, fields, focus);
+  return save(j, fields, focus);
+}
+
+function appliedButton(j) {
+  const button = el("button", { type: "button", class: "pill record-application", text: "Я відгукнулася" });
+  button.title = "Записати вже надісланий відгук у трекер";
+  button.onclick = async () => {
+    button.disabled = true;
+    const saved = await setStage(j, "подано", null);
+    if (!saved) button.disabled = false;
+    else {
+      if (ui.tab === 0 && ui.drawer === j.n) document.querySelector(".job-drawer[open]")?.close();
+      const status = document.getElementById("queue-feedback");
+      if (status) {
+        status.textContent = `Відгук у ${j.company} зараховано. Вакансія тепер у вкладці «В роботі».`;
+        status.focus({ preventScroll: true });
+      }
+    }
+  };
+  return button;
+}
+function setResult(j, result) {
+  if (j.stage === "у черзі") return save(j, { result: j.result === result ? "" : result }); // у черзі це перемикач «закрито»
+  if (result !== j.result) save(j, { result });
+}
+
+function choices(label, options, current, onPick) {
+  const on = o => current instanceof Set ? current.has(o) : o === current; // Set — коли можна обрати кілька
+  return el("div", { class: "choices", role: "group", "aria-label": label }, ...options.map(o => {
+    const b = el("button", { type: "button", class: RESULT_KEY[o] && `is-${RESULT_KEY[o]}`, "aria-pressed": String(on(o)), text: RESULT_LABEL[o] || o });
+    b.addEventListener("click", () => onPick(o));
+    return b;
+  }));
+}
+
+const historyTime = new Intl.DateTimeFormat("uk-UA", { timeZone: "Europe/Kyiv", dateStyle: "short", timeStyle: "medium" });
+const historyFields = { screeningTime: "Час скринінгу", stage: "Етап", result: "Результат", next: "Наступний крок", applied: "Дата подачі", updated: "Дата оновлення" };
+function jobHistory(j) {
+  const events = j.history || [];
+  const entries = events.slice().reverse().map(({ at, changes }) =>
+    el("li", {}, el("time", { datetime: at, text: historyTime.format(new Date(at)) + " за Києвом" }),
+      ...Object.entries(changes).map(([key, pair]) =>
+        el("p", { text: `${historyFields[key]}: ${pair.from || "—"} → ${pair.to || "—"}` }))));
+  return el("details", { class: "job-history" },
+    el("summary", { text: `Історія змін · ${events.length}` }),
+    entries.length ? el("ol", {}, ...entries) : el("p", { text: "Записи з’являться після наступної зміни у трекері." }));
+}
+
+// Older entries may predate saved letters. Offer a clearly marked draft in either language.
+function draftLetter(j, lang) {
+  if (lang === "en") return "Hi " + j.company + " team!\n\nI’m interested in the " + j.role + " role. I can share a short project and explain how I tested it. I’d like to hear more about the first task on your team.";
+  return "Вітаю, командо " + j.company + "!\n\nМене зацікавила роль «" + j.role + "». Особливо цікаве ваше завдання — " + j.task.charAt(0).toLowerCase() + j.task.slice(1) + " Буду рада показати короткий приклад своєї роботи й обговорити перші кроки на цій посаді.";
+}
+
+function applicationMaterials(j) {
+  const saved = j.coverLetter?.trim();
+  const language = !saved && el("select", { "aria-label": "Мова чернетки" },
+    el("option", { value: "uk", text: "Українська" }), el("option", { value: "en", text: "English" }));
+  const letter = () => saved || draftLetter(j, language.value);
+  const preview = el("div", { class: "letter-preview", id: `letter-${j.n}`, hidden: "", tabindex: "-1", text: letter() });
+  const toggle = el("button", { class: "preview-toggle", type: "button", "aria-expanded": "false",
+    "aria-controls": preview.id, text: "Переглянути" });
+  function showPreview(open) {
+    preview.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Згорнути" : "Переглянути";
+  }
+  toggle.onclick = () => showPreview(preview.hidden);
+  const copy = el("button", { type: "button", "aria-label": "Скопіювати супровідний лист", text: "Скопіювати" });
+  const feedback = el("div", { class: "material-feedback", role: "status" });
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(letter());
+      feedback.textContent = "Лист скопійовано.";
+    } catch {
+      showPreview(true);
+      preview.focus();
+      const range = document.createRange();
+      range.selectNodeContents(preview);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = "Текст виділено. Скопіюй його через меню браузера.";
+    }
+  };
+  if (language) language.onchange = () => { preview.textContent = letter(); feedback.textContent = ""; };
+  const label = (title, note) => el("div", { class: "material-label" }, el("strong", { text: title }), el("small", { text: note }));
+  return el("section", { class: "application-materials", "aria-label": "Матеріали для відгуку" },
+    el("h3", { text: "Матеріали для відгуку" }),
+    el("div", { class: "material-row" }, label("Резюме", "Вигаданий профіль для демо"),
+      el("div", { class: "material-tools" }, el("a", { href:"./cv.html", target:"_blank", rel:"noopener", text:"Переглянути" }))),
+    el("div", { class: "material-row" }, label("Супровідний лист", saved ? "Під цю вакансію" : "Чернетка за типом ролі"),
+      el("div", { class: "material-tools" }, language, toggle, copy)), preview, feedback);
+}
+
+function jobOverview(j) {
+  const amount = j.pay?.trim();
+  const estimate = amount?.startsWith("≈");
+  const payCaption = amount && (estimate ? "Ринкова оцінка за місяць" : "З оголошення");
+  const metric = (label, value, caption) => el("div", {}, el("dt", { text: label }),
+    el("dd", {}, el("strong", { text: value }), caption && el("small", { text: caption })));
+  const sources = Array.isArray(j.paySources) ? j.paySources : [];
+  const links = sources.filter(source => source?.label && /^https?:\/\//i.test(source.url))
+    .map(source => el("a", { href: source.url, target: "_blank", rel: "noopener", text: source.label }));
+  const evidence = (j.payNote || links.length) && el("details", { class: "salary-evidence" },
+    el("summary", { text: estimate ? "Як оцінила вилку" : "Деталі оплати" }),
+    j.payNote && el("p", { text: j.payNote }), links.length > 0 && el("div", { class: "salary-sources" }, ...links));
+  return el("div", { class: "job-overview" }, el("dl", { class: "job-metrics" },
+    metric("Зарплатна вилка", amount || "Немає даних", payCaption),
+    metric("Метч із роллю", j.scores ? `${match(j)}%` : "Ще не оцінено",
+      j.scores && `Досвід ${j.scores.fit}/3 · Вимоги ${j.scores.entry}/3`)), evidence);
+}
+
+function jobPanel(j) {
+  const queued = j.stage === "у черзі", inQueue = queued && !j.result;
+  const next = inQueue
+    ? el("textarea", { rows: 3, maxlength: 500, placeholder: "Наприклад, уточнити формат роботи", "aria-label": "Наступний крок" })
+    : el("input", { type: "text", maxlength: 500, "aria-label": "Наступний крок" });
+  next.value = j.next || "";
+  next.addEventListener("change", () => save(j, { next: next.value.trim() }));
+  next.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); next.blur(); } });
+  const notes = Array.isArray(j.notes) && j.notes.length > 0 && el("ul", {}, ...j.notes.map(n => el("li", { text: n })));
+  const facts = [
+    ["Етап", choices("Етап", STAGES, j.stage, s => setStage(j, s))],
+    ["Результат", choices("Результат", queued ? ["закрита"] : ["активна", "відмова", "офер", "закрита"], j.result, r => setResult(j, r))],
+    ["Зустріч", meetingDetails(j)],
+    ["Наступний крок", next],
+    ["Оцінки", j.scores && el("span", {}, `Метч ${match(j)}%`,
+      el("small", { text: [true, false].map(inMatch => CRITERIA.filter(c => MATCH.includes(c.key) === inMatch)
+        .map(c => `${c.label.toLowerCase()} ${score(j, c.key)}`).join(", ")).join(`. Усе разом ${total(j)}%: ще `) + ". Кожна оцінка від 0 до 3." }))],
+    ["Тип ролі", j.kind],
+    ["Опубліковано", (j.posted || j.firstSeen) && el("span", {}, j.posted ? `${short(j.posted)}, ${age(j)}` : "дата публікації невідома", seenNote(j))],
+    ["Додано в трекер", j.added && `${short(j.added)}, ${age(j, j.added)}`],
+    ["Про компанію", j.about], ["Як заробляє", j.money], ["Бенефіти", j.benefits], ["Репутація", j.reputation],
+    ["Джерела", j.sources?.length > 0 && el("span", { class: "choices" },
+      ...j.sources.map(u => el("a", { href: u, target: "_blank", rel: "noopener", text: new URL(u).hostname.replace(/^www\./, "") })))],
+    ["Умови", j.terms], ["Чому підходить", j.fit], ["Що заважає", j.blocker],
+    ["Подано", j.applied && short(j.applied)], ["Оновлено", short(j.updated)], ["Нотатки", notes],
+  ];
+  const factList = pairs => el("dl", {}, ...pairs.filter(([, v]) => v).flatMap(([k, v]) => [el("dt", { text: k }), el("dd", {}, v)]));
+  const link = demoDescription(j);
+  const fields = new Map(facts);
+  const group = (...keys) => factList(keys.map(k => [k, fields.get(k)]));
+  const fit = (j.fit || j.blocker) && el("section", {}, el("h3", { text: "Відповідність ролі" }),
+    group("Чому підходить", "Що заважає"));
+  const steps = inQueue
+    ? el("details", {}, el("summary", { text: "Наступний крок та інші статуси" }), group("Наступний крок", "Етап", "Результат"))
+    : el("section", {}, el("h3", { text: "Перебіг відгуку" }), group("Етап", "Зустріч", "Результат", "Подано", "Оновлено", "Наступний крок"));
+  return el("div", { class: "panel job-panel" }, el("div", { class: "job-actions" }, link, inQueue && appliedButton(j)), applicationMaterials(j), inQueue && fit, steps, jobHistory(j),
+    notes && el("details", {}, el("summary", { text: `Нотатки · ${j.notes.length}` }), notes),
+    !inQueue && fit, el("details", {}, el("summary", { text: "Вакансія й компанія" }),
+      group("Тип ролі", "Умови", "Про компанію", "Як заробляє", "Бенефіти", "Репутація", "Джерела", "Опубліковано", "Додано в трекер", ...(inQueue ? ["Оновлено"] : []), "Оцінки"),
+      el("small", { text: `Пріоритет ${j.priority} · Трек ${j.track} · №${j.n}` })));
+}
+
+// Розділ вкладки «Підготовка»: чекліст, відповіді, шаблони листів і посилання.
+function checklistBox(item, prefix) {
+  const box = el("input", { type: "checkbox", id: `${prefix}-${item.id}`, checked: item.done && "" });
+  box.onchange = async () => {
+    box.disabled = true;
+    if (await send(`prep/${item.id}`, { done: box.checked })) {
+      document.getElementById(box.id)?.focus({ preventScroll: true });
+      if (prefix === "today" && box.checked) document.getElementById(`plant-${item.id}`)?.classList.add("just-bloomed");
+    } else { box.checked = item.done; box.disabled = false; }
+  };
+  if (item.courseLesson) {
+    box.setAttribute("aria-label", "Пройдено · " + item.text);
+    const link = el("a", { href: "./architecture/#" + encodeURIComponent(item.courseLesson),
+      target: "_blank", rel: "noopener", text: item.text, title: "Відкрити урок у новій вкладці" });
+    return el("div", { class: "lesson-check" }, box, link);
+  }
+  return el("label", {}, box, el("span", { text: item.text }));
+}
+function section(s, i) {
+  const key = `prep-${i}`, items = s.items || [], done = items.filter(x => x.done).length;
+  const copy = text => {
+    const b = el("button", { type: "button", text: "Скопіювати" });
+    b.addEventListener("click", () => navigator.clipboard.writeText(text).then(() => b.textContent = "Скопійовано"));
+    return el("div", { class: "choices" }, b);
+  };
+  const details = el("details", { open: ui.open.has(key) && "" },
+    el("summary", {},
+      el("span", { class: "num", text: i + 1 }),
+      el("span", { class: "who" }, el("strong", { text: s.title })),
+      el("span", { class: "state" }, items.length > 0 && (done === items.length
+        ? el("span", { class: "track is-go" }, el("em", { text: "готово" }))
+        : el("span", { class: "next", text: `${done} з ${items.length}` })))),
+    el("div", { class: "panel prep" },
+      s.note && el("p", { text: s.note }),
+      items.length > 0 && el("ul", { class: "checks" }, ...items.map(x => el("li", {}, checklistBox(x, "prep")))),
+      s.answers?.length > 0 && el("dl", {}, ...s.answers.flatMap(a => [el("dt", { text: a.q }), el("dd", { text: a.a })])),
+      ...(s.templates || []).map(t => el("figure", { class: "tpl" }, el("figcaption", { text: t.label }), el("p", { text: t.text }), copy(t.text))),
+      s.links?.length > 0 && el("div", { class: "choices" },
+        ...s.links.map(l => el("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label })))));
+  details.addEventListener("toggle", () => details.open ? ui.open.add(key) : ui.open.delete(key));
+  return details;
+}
+
+const entryLabels = ["Стоп за вимогами", "Є бар’єр", "Є нюанс", "Вимоги виконано"];
+function tableHead(columns) {
+  return el("thead", {}, el("tr", {}, ...columns.map(c => el("th", { scope: "col", text: c,
+    title: c === "Метч" ? "Збіг досвіду й вимог до конкретної ролі" : null }))));
+}
+function jobTableRow(j, openJob, extra, ...cells) {
+  const company = el("td", { class: "queue-company" }, el("strong", { text: j.company }),
+    wantsCompany(j) && el("small", { class: "wanted", text: "★ Бажана компанія" }));
+  const open = el("button", { type: "button", class: "job-open", "aria-label": `Деталі: ${j.company} — ${j.role}`, text: j.role });
+  open.onclick = () => openJob(j, open);
+  const kind = j.kind && `${j.kind[0].toUpperCase()}${j.kind.slice(1)} роль`;
+  const tr = el("tr", { "data-n": j.n }, company,
+    el("td", {}, open, el("small", { text: [kind, extra].filter(Boolean).join(" · ") })), ...cells);
+  tr.onclick = e => { if (!e.target.closest("button, a") && !window.getSelection()?.toString()) open.click(); };
+  return tr;
+}
+function queueWorkspace(jobs, openJob) {
+  const scopes = el("div", { class: "choices queue-scopes", role: "group", "aria-label": "Перегляд черги" });
+  const sort = el("select", { class: "pill", "aria-label": "Сортувати за" }, ...SORTS.map(s => el("option", { value: s, text: s })));
+  sort.value = view.sort;
+  const filterTitle = el("summary", { class: "pill" }), filters = el("details", { class: "queue-filters" }, filterTitle);
+  const active = el("div", { class: "choices queue-active", "aria-label": "Активні фільтри" });
+  const companyList = el("ul", { class: "favorite-list", "aria-label": "Бажані компанії та кількість вакансій у черзі" });
+  filters.onkeydown = e => { if (e.key === "Escape") { filters.open = false; filterTitle.focus(); } };
+  filters.addEventListener("focusout", e => {
+    if (e.relatedTarget && !filters.contains(e.relatedTarget)) filters.open = false;
+  });
+  const reset = el("button", { type: "button", class: "pill queue-clear", text: "Скинути фільтри" });
+  const filterButtons = new Map();
+  const filterGroup = (label, options) => {
+    const group = choices(label, options, view.only, option => {
+      if (view.only.has(option)) view.only.delete(option); else view.only.add(option);
+      rememberView(); refresh();
+    });
+    options.forEach((option, i) => filterButtons.set(option, group.children[i]));
+    return el("div", {}, el("strong", { text: label }), group);
+  };
+  filters.append(el("div", { class: "queue-filter-body" },
+    filterGroup("Тип ролі", KINDS), filterGroup("Пріоритет", PRIORITIES),
+    filterGroup("Умови й оцінки", FILTERS.filter(f => !PRIORITIES.includes(f))), reset));
+  const counts = new Map();
+  SCOPES.forEach(scope => {
+    const count = el("small"), button = el("button", { type: "button" }, scope, count);
+    if (scope === "Проходжу вимоги") button.title = "Прохідність вимог 2 або 3 з 3";
+    counts.set(scope, count); scopes.append(button);
+    button.onclick = () => { view.scope = scope; rememberView(); refresh(); };
+  });
+  const body = el("tbody"), columns = ["Компанія", "Посада", "Метч", "Пріоритет", "У мережі з", "Дії"];
+  const table = el("table", { class: "job-table queue-table", "aria-label": "Вакансії у черзі" }, tableHead(columns), body);
+  const empty = el("p", { class: "empty", role: "status" });
+  const clear = () => { view.only.clear(); rememberView(); refresh(); };
+  reset.onclick = () => { clear(); filterTitle.focus(); };
+  sort.onchange = () => { view.sort = sort.value; rememberView(); refresh(); };
+
+  function queueRow(j) {
+    const selected = wantsRole(j);
+    const choose = el("button", { type: "button", class: "pill role-choice", "aria-pressed": String(selected),
+      "aria-label": `Зберегти вакансію: ${j.company} — ${j.role}`, title: selected ? "Прибрати зі списку «Збережені»" : "Додати до списку «Збережені»", text: selected ? "✓ Збережено" : "Зберегти на потім" });
+    choose.onclick = () => {
+      toggleInterest("roles", j.n); refresh();
+      (body.querySelector(`[data-n="${j.n}"] .role-choice`) || counts.get(view.scope).parentNode).focus({ preventScroll: true });
+    };
+    const plan = queuePlan(j);
+    const growth = !plan.label && growthOpportunity(j);
+    const rankLabel = plan.label || (growth ? "Є куди рости" : { A: "Високий", B: "Середній", C: "Низький" }[j.priority]);
+    const scoreCell = el("td", { class: "queue-match", "data-entry": j.scores?.entry });
+    if (j.scores) scoreCell.append(el("strong", { text: `${match(j)}%` }),
+      el("small", { text: entryLabels[j.scores.entry], title: j.blocker || j.fit }));
+    else scoreCell.append(el("small", { text: "Ще не оцінено" }));
+    const criterion = CRITERIA.find(c => c.label === view.sort && c.key !== "fresh");
+    const sortedValue = criterion && j.scores ? `${criterion.label} ${score(j, criterion.key)}/3`
+      : view.sort === ALL && j.scores ? `Усе разом ${total(j)}%` : "";
+    return jobTableRow(j, openJob, sortedValue, scoreCell, el("td", { text: rankLabel, class: growth ? "growth-priority" : null }),
+      el("td", {}, since(j)), el("td", {}, el("div", { class: "queue-actions" },
+        demoDescription(j), appliedButton(j), choose)));
+  }
+  function refresh() {
+    const eligible = jobs.filter(shown);
+    companyList.hidden = view.scope !== "Бажані компанії" || !interests.companies.size;
+    if (!companyList.hidden) companyList.replaceChildren(...[...interests.companies].sort((a,b) => a.localeCompare(b,"uk")).map(key => {
+      const roles = jobs.filter(j => companyKey(j) === key);
+      const name = roles[0]?.company || preferredNames.get(key) || key;
+      const label = `${roles.length} ${plural(roles.length, "вакансія", "вакансії", "вакансій")} у черзі`;
+      return el("li", { title: `${name} · ${label}` },
+        name,
+        el("small", { text: roles.length, "aria-label": label }));
+    }));
+    for (const [scope, count] of counts) {
+      count.textContent = eligible.filter(j => inScope(j, scope)).length;
+      count.parentNode.setAttribute("aria-pressed", String(scope === view.scope));
+    }
+    for (const [f, b] of filterButtons) b.setAttribute("aria-pressed", String(view.only.has(f)));
+    active.replaceChildren(...[...view.only].map(f => {
+      const b = el("button", { type: "button", text: `${f} ×`, "aria-label": `Зняти фільтр: ${f}` });
+      b.onclick = () => { view.only.delete(f); rememberView(); refresh(); (active.firstElementChild || filterTitle).focus(); };
+      return b;
+    }));
+    filterTitle.textContent = view.only.size ? `Фільтри · ${view.only.size}` : "Фільтри";
+    reset.disabled = !view.only.size;
+    const items = eligible.filter(j => inScope(j, view.scope)).sort(queueOrder);
+    body.replaceChildren(...items.map(queueRow));
+    table.hidden = !items.length;
+    empty.hidden = !!items.length;
+    empty.textContent = !jobs.length ? "Черга поки порожня." : view.only.size
+      ? "За цими фільтрами вакансій немає. Можна скинути фільтри або обрати інший список."
+      : view.scope === "Збережені" ? "Натисни «Зберегти на потім» біля ролі в черзі, і вона з’явиться тут."
+      : view.scope === "Бажані компанії" ? "Тут з’являться вакансії компаній, які ти позначиш як бажані в картці." : "Поки немає вакансій, що проходять вимоги.";
+  }
+  refresh();
+  const workspace = el("div", { class: "queue-workspace" }, el("p", { id: "queue-feedback", role: "status", tabindex: "-1" }), el("div", { class: "queue-toolbar" }, scopes,
+    el("div", { class: "queue-controls" }, el("label", {}, "Сортування", sort), filters)), active, companyList,
+    el("div", { class: "queue-scroll" }, table, empty));
+  workspace.addEventListener("interests-changed", refresh);
+  return workspace;
+}
+
+function svg(tag, attrs) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  return node;
+}
+
+function growthPlant(stages) {
+  const top = stages.findLast(step => step.count > 0);
+  const art = applicationPlant(top?.stage || "у черзі", top?.result || "", 0);
+  art.classList.add("growth-art");
+  if (!top || art.dataset.form === "seed") art.setAttribute("viewBox", "37 74 106 63");
+  return el("figure", { class: "growth" }, el("figcaption", {}, "Найдальший етап",
+    el("strong", { text: top?.label || "Ще немає подач" })), art);
+}
+
+// Same ground line and drawing scale at every milestone, from a single seed to a flowering tree.
+const bloomTones = ["#F2A791", "#F1C978", "#B7D8E8", "#F4B7C5", "#F4D9AA"];
+function applicationPlant(stage, result, variety) {
+  const level = STAGES.indexOf(stage);
+  const form = result === "офер" ? "bloom" : ["soil", "seed", "sprout", "sapling", "bud"][level] || "soil";
+  const dry = result === "відмова";
+  const art = svg("svg", { viewBox: "0 0 180 132", "aria-hidden": "true", focusable: "false",
+    "data-form": form, class: dry ? "plant-art dry" : "plant-art" });
+  const bed = svg("g", { transform: "translate(90 117)" });
+  bed.append(svg("path", { d: "M-46 1Q-30-2-17-3Q-6-7 6-4Q28-6 46 1Q34 7 11 6Q-15 9-46 1Z", fill: "var(--plot-earth)" }),
+    svg("path", { d: "M-33 0q12-4 22-3m23 0q11-1 19 2M-20 3l5 1m28-2 6-1", fill: "none", stroke: "var(--plot-furrow)", "stroke-linecap": "round" }));
+  art.append(bed);
+  if (form === "soil") return art;
+  const tree = svg("g", { transform: variety % 2 ? "translate(180 0) scale(-1 1)" : "translate(0 0)" });
+  art.append(tree);
+  const path = (parent, d, fill) => parent.append(svg("path", { d, fill }));
+  const stem = (d, width) => tree.append(svg("path", { d, fill: "none", stroke: "var(--shoot-wood)", "stroke-width": width, "stroke-linecap": "round" }));
+  if (form === "seed") {
+    path(tree, "M77 114C78 104 89 95 103 96C105 106 98 117 87 120Q79 121 77 114Z", dry ? "#A08A78" : "#E2AA67");
+    path(tree, "M77 114Q91 116 103 96Q105 110 93 117Q81 124 77 114Z", dry ? "#736359" : "#B77248");
+    tree.append(svg("path", { d: dry ? "M82 115l7-5-1-4 7-3" : "M82 114Q93 111 99 101", fill: "none", stroke: "#FFDFAC", "stroke-width": 1.7, "stroke-linecap": "round" }));
+    return art;
+  }
+
+  function leaf(x, y, angle, scale, light, parent = tree) {
+    const blade = svg("g", { transform: `translate(${x} ${y}) rotate(${angle + (dry ? 77 : 0)}) scale(${scale})` });
+    path(blade, "M0 0C2-8 10-12 21-11C19-2 11 5 0 0Z", light ? "var(--shoot-light)" : "var(--shoot-leaf)");
+    path(blade, "M1 0Q11-4 19-10Q9-1 1 0Z", "var(--shoot-vein)");
+    parent.append(blade);
+  }
+  if (form === "sprout") {
+    stem(dry ? "M90 117Q84 94 98 92Q104 91 105 98" : "M90 117Q84 101 92 87", 2.6);
+    leaf(dry ? 98 : 90, dry ? 93 : 96, -114, 1.08, false);
+    leaf(dry ? 103 : 91, dry ? 95 : 91, -12, 1.23, true);
+    return art;
+  }
+
+  // All woody stages share this fork. Mature trees spread roughly twice as wide as the sapling.
+  const mature = form !== "sapling";
+  const scale = { sapling: .61, bud: .84, bloom: 1 }[form];
+  const crown = svg("g", { transform: `translate(90 117) scale(${scale}) translate(-90 -117)` });
+  tree.append(crown);
+  function twig(d, width) {
+    crown.append(svg("path", { d, fill: "none", stroke: "var(--shoot-wood)", "stroke-width": width, "stroke-linecap": "round" }));
+  }
+  if (form === "bloom") {
+    path(crown, "M20 68Q9 56 21 46Q15 30 34 28Q36 13 54 18Q68 4 82 15Q96-1 111 12Q132 5 140 23Q161 19 161 38Q178 46 166 61Q172 74 154 79Q139 91 121 81Q102 91 86 80Q63 91 50 80Q29 86 20 68Z", "var(--shoot-shadow)");
+    path(crown, "M26 51Q18 38 36 31Q40 17 57 22Q73 8 86 22Q105 5 119 18Q140 13 144 34Q160 34 158 47Q149 58 135 52Q126 64 106 56Q90 65 73 53Q58 63 46 54Q34 59 26 51Z", "var(--shoot-leaf)");
+  }
+  path(crown, "M78 118Q87 113 87 98C87 82 93 73 90 56Q88 42 93 31Q92 49 96 59C100 77 91 91 94 106Q94 114 102 117Q95 118 90 115Q85 118 78 118Z", "var(--shoot-wood)");
+  twig("M91 94Q83 79 60 70Q48 64 41 51M62 71Q57 59 59 49M93 78Q108 75 121 61Q129 51 136 48M116 66Q120 54 117 47", 2.8);
+  twig("M93 58Q85 48 73 41Q67 37 64 30M92 49Q101 42 105 30", 2);
+  if (mature) {
+    twig("M44 55Q34 52 28 43M43 54Q38 40 43 31M60 51Q49 42 51 35M124 58Q141 60 152 47M134 49Q145 41 146 33M73 40Q77 32 74 24M103 35Q115 32 120 22M93 36Q87 27 90 18", 1.7);
+  }
+  // Leaf poses follow their branch tips in the same coordinate space as the crown.
+  const blades = [[43,55,-126,1.05],[57,62,-78,.82],[59,52,-49,.9],[70,75,55,.84],
+    [119,59,-93,.92],[124,57,8,1.04],[110,72,40,.94],[74,42,-121,.83],[92,43,-70,.88],[103,36,-17,.82]];
+  if (mature) blades.push([31,47,-150,.78],[42,40,-30,.92],[52,38,-86,.72],[73,29,-97,.72],
+    [89,23,-65,.74],[117,27,-22,.82],[142,41,-52,.87],[146,53,11,.83],[139,60,64,.68]);
+  for (const [i, pose] of blades.entries()) leaf(...pose, i % 3 !== 0, crown);
+  if (mature) {
+    const tips = [[28,42],[43,29],[66,28],[75,23],[91,16],[106,29],[120,22],[146,31],[153,46]];
+    for (const [i, [x, y]] of tips.entries()) {
+      const head = svg("g", { transform: `translate(${x} ${y}) rotate(${dry ? 125 : (i % 3 - 1) * 18})` });
+      crown.append(head);
+      if (form === "bud") {
+        path(head, "M0 2Q-7-1-5-9Q1-13 5-7Q7-1 0 2Z", dry ? "var(--shoot-light)" : bloomTones[variety]);
+        path(head, "M0 3Q-4 1-5-3L0 0L5-4Q5 1 0 3Z", "var(--shoot-leaf)");
+      } else {
+        for (let a = 0; a < 360; a += 72) head.append(svg("ellipse", { cx: 0, cy: -4, rx: 3.5, ry: 4.7,
+          transform: `rotate(${a})`, fill: i % 3 ? bloomTones[variety] : "#FFE5CA" }));
+        head.append(svg("circle", { r: 2.1, fill: "#A95F38" }));
+      }
+    }
+  }
+  return art;
+}
+
+const stageName = stage => stage.charAt(0).toLocaleUpperCase("uk") + stage.slice(1);
+function applicationTrail(job) {
+  // Old records can lack interview history. A jump to a later stage only records the known steps.
+  const visited = new Set();
+  for (const event of job.history || []) {
+    const step = event.changes.stage;
+    if (!step) continue;
+    if (step.to === "у черзі" || step.from === "у черзі") visited.clear();
+    visited.add(step.from);
+    visited.add(step.to);
+  }
+  const steps = STAGES.slice(1, stageIdx(job) + 1)
+    .filter(stage => stage === "подано" || stage === job.stage || visited.has(stage)).map(stageName);
+  if (job.result === "відмова") steps.push("Відмова");
+  if (job.result === "закрита") steps.push("Вакансію знято");
+  if (job.result === "офер") steps.push("Офер");
+  return steps;
+}
+
+function showGardenGrowth() {
+  if (document.querySelector(".job-drawer[open]")) return;
+  document.querySelectorAll(".with-funnel .plant-plot[data-grew]").forEach(plot => {
+    plot.removeAttribute("data-grew");
+    plot.classList.add("new-growth");
+  });
+}
+
+function applicationGarden(applied, totals, onOpen) {
+  const garden = el("section", { class: "rail", "aria-labelledby": "application-garden-title" },
+    el("header", {}, el("h3", { id: "application-garden-title", text: "Мій сад відгуків" }),
+      el("p", { text: applied.length ? "Кожна рослина — окремий відгук. Натисни на неї, щоб відкрити картку." :
+        "Коли позначиш перший відгук як поданий, тут з’явиться насінина з назвою компанії." })));
+  if (!applied.length) return garden;
+  const beds = el("div", { class: "garden-beds" });
+  let plots;
+  // Keep all plots on one baseline. Leave room above ground as the tallest tree grows.
+  const tallest = Math.max(...applied.map(job => job.result === "офер" ? 5 : stageIdx(job)));
+  const skyTop = tallest === 1 ? 70 : tallest === 2 ? 42 : 0;
+  for (const job of [...applied].sort((a, b) => a.applied.localeCompare(b.applied) || a.n - b.n)) {
+    if (!plots || plots.childElementCount === 4) {
+      plots = el("ul", { class: "garden-plots", "aria-label": "Посаджені відгуки" });
+      const edge = svg("svg", { class: "bed-edge", viewBox: "0 0 380 78", "aria-hidden": "true" });
+      edge.append(svg("path", { d: "M0 81Q66 44 161 58T297 40Q341 20 388 28M48 84Q101 58 168 68T306 49Q349 31 388 37",
+        fill: "none", stroke: "currentColor", "stroke-width": "1", opacity: ".6" }));
+      gardenUse(edge, "grass", 300, 40, .31, -8, "sage");
+      gardenUse(edge, "fern", 352, 29, .34, 14, "moss");
+      beds.append(el("div", { class: "garden-bed" }, edge, plots));
+    }
+    const trail = applicationTrail(job);
+    const steps = el("span", { class: "plant-trail" });
+    trail.forEach((name, i) => {
+      if (i) steps.append(el("span", { class: "trail-arrow", "aria-hidden": "true", text: "→" }));
+      steps.append(el(i === trail.length - 1 ? "strong" : "span", { text: name }));
+    });
+    const art = applicationPlant(job.stage, job.result, Math.abs(job.n) % bloomTones.length);
+    art.setAttribute("viewBox", `0 ${skyTop} 180 ${132 - skyTop}`);
+    const plant = el("button", { type: "button", class: "plant-plot", "data-n": job.n, "data-result": job.result,
+      "aria-label": `${job.company}, ${job.role}. ${trail.join(", ")}. Відкрити картку` },
+      art,
+      el("strong", { class: "plot-company", text: job.company }), el("span", { class: "plot-role", text: job.role }),
+      steps, el("time", { class: "plot-date", datetime: job.applied, text: `Посаджено ${shortY(job.applied)}` }));
+    plant.dataset.growth = job.result === "офер" ? STAGES.length : stageIdx(job);
+    const previous = document.querySelector(`.plant-plot[data-n="${job.n}"]`);
+    if (previous && (previous.hasAttribute("data-grew") || (job.result !== "відмова" &&
+        Number(previous.dataset.growth) < Number(plant.dataset.growth)))) {
+      plant.setAttribute("data-grew", "");
+    }
+    plant.onclick = () => onOpen(job, plant);
+    plots.append(el("li", {}, plant));
+  }
+  const key = el("ul", { class: "garden-key", "aria-label": "Скільки відгуків дійшло до кожного етапу або далі" });
+  totals.forEach(({ stage, result, label, count }) => {
+    key.append(el("li", { class: count ? "reached" : "unreached" }, applicationPlant(stage, result, 0),
+      el("span", {}, label, " ", el("b", { text: String(count) }))));
+  });
+  garden.append(beds, el("div", { class: "garden-foot" }, el("small", { text: "Дійшли до етапу або далі" }), key));
+  return garden;
+}
+
+function pipeline(items, onOpen) {
+  let dragged = null;
+  return el("div", { class: "pipeline" }, ...STAGES.slice(1).map(stage => {
+    const jobs = items.filter(j => j.stage === stage);
+    const lane = el("section", { class: "lane", "data-stage": stage },
+      el("h3", {}, stage[0].toUpperCase() + stage.slice(1), el("span", { text: jobs.length })),
+      ...(jobs.length ? jobs.map(j => {
+        const card = el("button", { class: "job-card", type: "button", "data-n": j.n, draggable: "true",
+          title: "Перетягни в іншу колонку або відкрий картку, щоб обрати етап." },
+          el("strong", { text: j.company }), el("span", { text: j.role }),
+          j.stage === "скринінг" && j.screening && el("small", { text: meetingTime(j) }),
+          j.applied && el("small", { text: `Відгук надіслано ${shortY(j.applied)}` }), j.next && el("small", { text: j.next }));
+        card.addEventListener("click", () => onOpen(j, card));
+        card.addEventListener("dragstart", e => {
+          dragged = j;
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", j.company);
+          card.classList.add("is-dragging");
+        });
+        card.addEventListener("dragend", () => {
+          dragged = null;
+          card.classList.remove("is-dragging");
+          lane.parentElement?.querySelector(".drop-target")?.classList.remove("drop-target");
+        });
+        return card;
+      }) : [el("p", { text: "Поки порожньо" })]));
+    lane.addEventListener("dragover", e => {
+      if (!dragged || dragged.stage === stage) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      lane.classList.add("drop-target");
+    });
+    lane.addEventListener("dragleave", e => {
+      if (!lane.contains(e.relatedTarget)) lane.classList.remove("drop-target");
+    });
+    lane.addEventListener("drop", e => {
+      e.preventDefault();
+      lane.classList.remove("drop-target");
+      if (dragged && dragged.stage !== stage) setStage(dragged, stage);
+      dragged = null;
+    });
+    return lane;
+  }));
+}
+
+const TOP_PICK_COUNT = 3;
+const planDate = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long" });
+function applicationTree(slots, openJob) {
+  const target = slots.length;
+  const art = svg("svg", { viewBox: "0 -14 250 179", role: "group", "aria-label": "Дерево відгуків" });
+  art.append(svg("ellipse", { cx: 123, cy: 155, rx: 54, ry: 3.1, fill: "var(--garden-bank)", opacity: ".44" }),
+    svg("path", { d: "M64 154Q84 150 104 152T151 153Q166 151 186 153", fill: "none", stroke: "var(--garden-sage)", "stroke-width": "1" }));
+  for(const [x,s,r] of [[80,.3,-4],[98,.19,12],[145,.27,13],[159,.21,-9]]) gardenUse(art,"grass",x,154,s,r,"sage");
+  // Стовбур і гілки мають спільні точки розгалуження, незалежно від поточної цілі.
+  art.append(svg("path", { d: "M104 154C112 148 114 138 115 126C116 111 123 100 123 84Q124 64 120 48Q128 63 128 81C131 101 121 114 121 129Q120 148 131 154Q120 152 117 150Q112 154 104 154Z", fill: "var(--garden-wood)" }),
+    svg("path", { d: "M114 150Q118 144 118 130T125 97M120 120Q125 105 126 99", fill: "none", stroke: "var(--garden-bark)", "stroke-width": "1.2", "stroke-linecap":"round" }));
+  const branches = [
+    "M118 121C94 122 76 111 59 100S40 95 27 84",
+    "M120 113C148 121 166 107 179 101S204 97 219 82",
+    "M124 100C97 93 85 78 70 70S51 59 43 50",
+    "M125 90C153 90 169 73 185 65S198 54 203 46",
+    "M125 78C105 70 102 54 90 44S77 33 76 25",
+    "M126 73C142 64 144 51 153 41S166 31 172 23",
+    "M125 70C124 51 120 43 124 32S129 20 127 13"
+  ];
+  const wood = svg("g", { fill: "none", stroke: "var(--garden-wood)", "stroke-linecap": "round" });
+  const hitAreas = svg("g", { "aria-hidden": "true", cursor: "pointer" });
+  const leaves = svg("g", {}); art.append(wood, hitAreas, leaves);
+  branches.forEach((d,branch) => {
+    const twig = svg("path", { d, "stroke-width": branch < 4 ? 2.2 : 1.65 });
+    wood.append(twig);
+    const length = twig.getTotalLength();
+    const count = Math.floor(target / branches.length) + Number(branch < target % branches.length);
+    const scale = Math.min(1, Math.sqrt(4 / Math.max(1,count)));
+    for(let i=0;i<count;i++) {
+      const tip = i === count - 1;
+      const distance = length * (tip ? 1 : .28 + .67 * i / (count - 1));
+      const point = twig.getPointAtLength(distance), prev = twig.getPointAtLength(Math.max(0,distance-1));
+      const tangent = Math.atan2(point.y-prev.y,point.x-prev.x)*180/Math.PI;
+      const angle = tangent + (tip ? 0 : (i + branch) % 2 ? 52 : -52);
+      const transform = `translate(${point.x} ${point.y}) rotate(${angle}) scale(${scale})`;
+      // The review starts at the branch tips. The slot keeps its vacancy after submission.
+      const slotIndex = (count - 1 - i) * branches.length + branch;
+      const occupant = slots[slotIndex];
+      const filled = Boolean(occupant?.job.applied);
+      const cluster = svg("g", { transform });
+      wood.append(svg("path", { transform, d: "M0 0Q3 1 6 0", "stroke-width": "1.05" }));
+      cluster.append(svg("path",{ class: filled ? "goal-leaf filled" : "goal-leaf", d:"M4 0C8-5 14-6.5 21-2C17 4 10 6.4 4 0Z" }));
+      if (filled) cluster.append(svg("path",{ d:"M5 0Q12 1 18-2M11 0l2-2", fill:"none", stroke:"var(--garden-vein)", "stroke-width":".95" }));
+      if (occupant) {
+        const { job, why, rank } = occupant;
+        const numbered = rank <= TOP_PICK_COUNT && job.kind === "технічна";
+        const label = (numbered ? `Рекомендація №${rank}. ` : "") + `${job.company} · ${job.role}` + (filled ? ". Подано" : "");
+        cluster.classList.add("pick-leaf");
+        cluster.classList.toggle("submitted", filled);
+        cluster.dataset.pick = job.n;
+        cluster.setAttribute("role", "button");
+        cluster.setAttribute("tabindex", "0");
+        cluster.setAttribute("aria-label", label);
+        const title = svg("title", {}); title.textContent = label;
+        cluster.prepend(title);
+        // Keep generous tap areas underneath the artwork so a nearby pad cannot mask a visible leaf.
+        const pad = svg("ellipse", { transform, cx: 13, cy: -1, rx: 16, ry: 12, fill: "transparent" });
+        pad.append(title.cloneNode(true));
+        hitAreas.append(pad);
+        if (numbered) {
+          // Keep the number upright and equally legible as branches rotate and leaves get smaller.
+          const badge = svg("g", { class: "pick-rank", "aria-hidden": "true",
+            transform: `translate(13 -1) rotate(${-angle}) scale(${1 / scale}) translate(0 -12)` });
+          const digit = svg("text", { y: 4.5 });
+          digit.textContent = String(rank);
+          badge.append(svg("circle", { r: 9 }), digit);
+          cluster.append(badge);
+        } else if (!filled) {
+          cluster.append(svg("path", { d: "M20-11Q20.5-7.5 24-7Q20.5-6.5 20-3Q19.5-6.5 16-7Q19.5-7.5 20-11Z", fill: "var(--favorite)" }));
+        }
+        cluster.onclick = pad.onclick = () => openJob(job, cluster, why);
+        cluster.onkeydown = event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            if (!event.repeat) openJob(job, cluster, why);
+          }
+        };
+      } else {
+        cluster.setAttribute("aria-hidden", "true");
+        cluster.setAttribute("pointer-events", "visiblePainted");
+      }
+      leaves.append(cluster);
+    }
+  });
+  return art;
+}
+function applicationGoal(checkpoint, submitted, slots, openJob) {
+  const deadline = planDate.format(toDate(checkpoint.date)), target = checkpoint.target;
+  const count = el("span", { class: "goal-total", role: "progressbar", "aria-label": `Подано до ${deadline}`,
+    "aria-valuemin": 0, "aria-valuemax": target, "aria-valuenow": Math.min(submitted, target),
+    "aria-valuetext": `Подано ${submitted} із ${target}`, text: `${submitted}/${target}` });
+  return el("section", { class: "plan-goal" }, el("h3", { text: `Ціль до ${deadline}` }),
+    el("div", { class: "goal-figure" }, applicationTree(slots, openJob), count,
+      el("small", { class: "leaf-hint", text: "Золотий листочок відкриває вакансію. Після відгуку він стає зеленим." })));
+}
+
+function rankedPicks(picks, openJob) {
+  const first = picks.slice(0, TOP_PICK_COUNT).filter(({ job }) => job.kind === "технічна");
+  if (!first.length) return null;
+  return el("section", { class: "ranked-picks" }, el("h3", { text: "Спершу раджу" }),
+    el("ol", {}, ...first.map(({ job, why, rank }) => {
+      const status = job.applied ? " · Подано" : "";
+      const button = el("button", { type: "button", class: job.applied ? "submitted" : null,
+        "aria-label": `Рекомендація №${rank}. ${job.company} · ${job.role}${status}` },
+        el("span", { class: "rank-number", "aria-hidden": "true", text: String(rank) }),
+        el("span", {}, el("strong", { text: job.company + status }), el("small", { text: job.role })));
+      button.onclick = () => openJob(job, button, why);
+      return el("li", {}, button);
+    })));
+}
+
+function applicationProgress(applied, cp, slots, picks, openJob) {
+  const dailyTarget = 3;
+  const sent = applied.filter(j => j.applied === todayISO).length;
+  const goalCount = applied.filter(j => j.applied <= cp.date).length;
+  return el("section", { class: "tracker-overview", "aria-label": "Цілі пошуку" },
+    el("div", { class: "plan-body" },
+      el("section", { class: "daily-goal" }, el("h3", { text: "Відгуки на вакансії" }),
+        el("p", { tabindex: "-1", text: `Сьогодні подано ${sent} із ${dailyTarget}` }),
+        el("progress", { max: dailyTarget, value: String(Math.min(sent, dailyTarget)), "aria-label": "Виконання денної цілі" }),
+        el("div", { class: "daily-help", text: "Обери будь-які три вакансії. Після кожного надісланого відгуку натисни «Я відгукнулася»." }),
+        el("a", { class: "day-queue-link", href: "#queue", text: "Обрати вакансію →" })),
+      rankedPicks(picks, openJob), applicationGoal(cp, goalCount, slots, openJob)));
+}
+
+function openTaskPicker(rows, trigger, onPick) {
+  const search = el("input", { type: "search", autofocus: "", placeholder: "Пошук за завданням або темою", "aria-label": "Пошук за завданням або темою" });
+  const close = el("button", { type: "button", class: "pill", text: "Закрити" });
+  const results = el("div", { class: "task-results" });
+  const dialog = el("dialog", { class: "task-picker", "aria-labelledby": "picker-title" },
+    el("div", { class: "task-tools" }, el("header", {}, el("h2", { id: "picker-title", text: "Додати завдання на сьогодні" }), close), search), results);
+  function refresh() {
+    const words = search.value.trim().toLocaleLowerCase("uk").split(/\s+/);
+    const groups = new Map();
+    for (const { item, title } of rows) {
+      const text = (title + " " + item.text).toLocaleLowerCase("uk");
+      if (!words.every(word => text.includes(word))) continue;
+      if (!groups.has(title)) groups.set(title, []);
+      groups.get(title).push(item);
+    }
+    results.scrollTop = 0;
+    results.replaceChildren();
+    for (const [title, items] of groups) {
+      const group = el("details", { open: words[0] || title === "LinkedIn" ? "" : null }, el("summary", {}, title, el("small", { text: items.length })));
+      group.append(el("ul", {}, ...items.map(item => {
+        const add = el("button", { type: "button", class: "pill", text: "Додати", "aria-label": `Додати: ${item.text}` });
+        add.onclick = () => { dialog.close(item.id); };
+        return el("li", {}, el("span", { text: item.text }), add);
+      })));
+      results.append(group);
+    }
+    if (!groups.size) results.append(el("p", { role: "status", text: "Завдань не знайдено. Спробуй інше слово." }));
+  }
+  close.onclick = () => dialog.close();
+  search.oninput = refresh;
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    if (!trigger.isConnected) return;
+    if (dialog.returnValue) onPick(dialog.returnValue);
+    else trigger.focus({ preventScroll: true });
+  });
+  refresh();
+  // Attach inside the page so navigation or a refreshed checklist also dismisses the picker.
+  trigger.closest(".today-tasks").append(dialog);
+  showGardenDialog(dialog);
+  search.focus();
+}
+
+// Повторно використовуємо ті самі ботанічні малюнки в пейзажі й на полях сторінки.
+function gardenUse(parent, species, x, y, scale = 1, turn = 0, tint = "sage", flip = 1) {
+  const plant = svg("use", { href: "#garden-" + species, color: "var(--garden-" + tint + ")",
+    transform: `translate(${x} ${y}) rotate(${turn}) scale(${scale * flip} ${scale})` });
+  parent.append(plant);
+  return plant;
+}
+
+// Гілка обертається в місці прикріплення, дерево — при землі.
+function gardenInBreeze(parent, species, x, y, scale, turn = 0, flip = 1) {
+  const period = 5 + Math.abs(x + y) % 4 * .6;
+  const delay = (Math.abs(x * 3 + y) % 101) / 10;
+  const sway = svg("g", { class: "garden-sway",
+    style: `transform-origin: ${x}px ${y}px; --breeze-period: ${period}s; --breeze-delay: -${delay}s` });
+  parent.append(sway);
+  gardenUse(sway, species, x, y, scale, turn, "sage", flip);
+}
+
+// Solar coordinates from the USNO approximation. Lunar coordinates use the largest periodic
+// terms in Meeus, Astronomical Algorithms, ch. 47. The clock is UTC and the observer is in Kyiv.
+function kyivSkyPosition(time) {
+  const { sin, cos, asin, atan2, hypot, PI } = Math;
+  const rad = PI / 180;
+  const latitude = 50.4501 * rad, longitude = 30.5234;
+  const days = (time - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  const tilt = (23.439 - .0000004 * days) * rad;
+  const sidereal = ((280.46061837 + 360.98564736629 * days + longitude) % 360) * rad;
+  function horizon(lon, lat, distance) {
+    const ascension = atan2(sin(lon) * cos(lat) * cos(tilt) - sin(lat) * sin(tilt), cos(lon) * cos(lat));
+    const declination = asin(sin(lat) * cos(tilt) + cos(lat) * sin(tilt) * sin(lon));
+    const hour = sidereal - ascension;
+    const altitude = asin(sin(latitude) * sin(declination) + cos(latitude) * cos(declination) * cos(hour));
+    // Lunar parallax matters at the horizon. The Sun is distant enough to ignore it here.
+    const elevation = atan2(sin(altitude) - 6378.1 / distance, cos(altitude)) / rad;
+    const azimuth = (atan2(sin(hour), cos(hour) * sin(latitude) - Math.tan(declination) * cos(latitude)) / rad + 540) % 360;
+    return { elevation, azimuth, transitElevation: 90 - Math.abs(latitude - declination) / rad };
+  }
+  const sunAnomaly = (357.528 + .9856003 * days) * rad;
+  const sunLon = (280.460 + .9856474 * days + 1.915 * sin(sunAnomaly) + .020 * sin(2 * sunAnomaly)) * rad;
+  const sun = horizon(sunLon, 0, Infinity);
+
+  const t = (days + 69 / 86400) / 36525; // Approximate terrestrial time in Julian centuries.
+  const meanLon = (218.3164477 + 481267.88123421*t - .0015786*t*t) * rad;
+  const elong = (297.8501921 + 445267.1114034*t - .0018819*t*t) * rad;
+  const m = (134.9633964 + 477198.8675055*t + .0087414*t*t) * rad; // Moon's mean anomaly
+  const f = (93.272095 + 483202.0175233*t - .0036539*t*t) * rad; // Argument of latitude
+  const moonLon = meanLon + rad * (
+    6.2888*sin(m) + 1.2740*sin(2*elong-m) + .6583*sin(2*elong) + .2136*sin(2*m)
+    - .1851*sin(sunAnomaly) - .1143*sin(2*f) + .0588*sin(2*elong-2*m)
+    + .0571*sin(2*elong-sunAnomaly-m) + .0533*sin(2*elong+m) + .0458*sin(2*elong-sunAnomaly)
+    - .0409*sin(sunAnomaly-m) - .0347*sin(elong) - .0304*sin(sunAnomaly+m));
+  const moonLat = rad * (5.1281*sin(f) + .2806*sin(m+f) + .2777*sin(m-f) + .1732*sin(2*elong-f)
+    + .0554*sin(2*elong-m+f) + .0463*sin(2*elong-m-f) + .0326*sin(2*elong+f) + .0172*sin(2*m+f));
+  const distance = 385000.6 - 20905.4*cos(m) - 3699.1*cos(2*elong-m) - 2956*cos(2*elong)
+    - 569.9*cos(2*m) + 246.2*cos(2*m-2*elong) - 204.6*cos(sunAnomaly-2*elong);
+  const moon = horizon(moonLon, moonLat, distance);
+  const cosSeparation = cos(moonLat) * cos(moonLon - sunLon);
+  const along = distance / 149597871 - cosSeparation;
+  moon.illuminated = (1 + along / hypot(along, Math.sqrt(Math.max(0, 1 - cosSeparation**2)))) / 2;
+  // Project the sunlight onto the Moon's local sky plane to orient the bright limb at this hour.
+  const azDiff = (sun.azimuth - moon.azimuth) * rad;
+  const sunAlt = sun.elevation * rad, moonAlt = moon.elevation * rad;
+  const right = cos(sunAlt) * sin(azDiff);
+  const up = sin(sunAlt) * cos(moonAlt) - cos(sunAlt) * sin(moonAlt) * cos(azDiff);
+  moon.limbAngle = atan2(-up, right) / rad;
+  moon.horizonDip = .5667 + asin(1737.4 / distance) / rad; // Refraction and apparent lunar radius.
+  return { sun, moon };
+}
+
+function lightKyivGarden(landscape, world, ridgeCurve) {
+  const sun = el("div", { class: "garden-sun" });
+  const moon = svg("svg", { class: "garden-moon", viewBox: "-21 -21 42 42" });
+  const moonDefs = svg("defs", {});
+  const moonClip = svg("clipPath", { id: "garden-moon-lit" });
+  const litFace = svg("path", {});
+  moonClip.append(litFace);
+  moonDefs.append(moonClip);
+  const surface = svg("g", { "clip-path": "url(#garden-moon-lit)" });
+  surface.append(svg("circle", { r: 20, fill: "#f4efd9" }),
+    svg("path", { fill: "#b5c3bb", opacity: ".38",
+      d: "M-12-10Q-10-14-6-12Q-4-10-5-8Q-1-9 0-5Q0-1-3 1Q-6 1-7 4Q-10 6-12 2Q-15 2-16-2Q-18-6-14-7Z M4-12Q8-15 11-11Q12-8 9-7Q7-5 4-7Q2-9 4-12Z M6 8Q9 6 11 9Q11 12 8 12Q5 12 6 8Z" }));
+  moon.append(moonDefs, surface);
+  const stars = svg("svg", { class: "garden-stars", viewBox: "0 0 1000 400", preserveAspectRatio: "none" });
+  for (const [x,y,r] of [[27,42,.8],[68,105,1.3],[83,76,.7],[133,186,1],[186,54,.9],[244,109,.65],[321,29,1.2],[381,78,.75],[426,151,1],[489,46,.85],[554,126,1.3],[619,68,.75],[681,19,.9],[721,125,.7],[748,95,1.3],[803,48,.8],[858,149,.95],[906,85,1.15],[937,35,.7],[981,128,.9]]) {
+    stars.append(svg("circle", { cx: x, cy: y, r }));
+  }
+  landscape.prepend(stars, moon, sun);
+  const root = document.documentElement;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ridge = svg("path", { d: ridgeCurve });
+  const ridgeLength = ridge.getTotalLength();
+  function paint() {
+    const sky = kyivSkyPosition(Date.now());
+    const elevation = sky.sun.elevation;
+    const daylight = clamp((elevation + 7) / 17);
+    const twilight = clamp((elevation + 15) / 12) * clamp((13 - elevation) / 12);
+    const { left, top, width, height } = landscape.getBoundingClientRect();
+    const transform = world.getScreenCTM();
+    if (!width || !height || !transform || !transform.a) return;
+
+    function place(node, position, horizonDip) {
+      const radius = node.getBoundingClientRect().width / 2;
+      // South is centred. Keep the whole disk inside even a narrow screen at moonrise.
+      const projectedX = width * (.5 + .485 * Math.tanh((position.azimuth - 180) / 44));
+      const x = node === moon ? Math.max(radius + 8, Math.min(width - radius - 8, projectedX)) : projectedX;
+      const worldX = (left + x - transform.e) / transform.a;
+      let lo = 0, hi = ridgeLength;
+      for (let i = 0; i < 13; i++) {
+        const mid = (lo + hi) / 2;
+        if (ridge.getPointAtLength(mid).x < worldX) lo = mid; else hi = mid;
+      }
+      const ridgeY = ridge.getPointAtLength((lo + hi) / 2).y * transform.d + transform.f - top;
+      const riseY = ridgeY + radius;
+      const peakY = height * (.16 - .11 * clamp(position.transitElevation / 64)) * (width < 650 ? .7 : 1);
+      const arc = clamp((position.elevation + horizonDip) / (position.transitElevation + horizonDip)) ** .85;
+      let y = riseY + (peakY - riseY) * arc;
+      if (node === moon) {
+        // Let the Moon traverse the open sky around the tracker instead of passing behind opaque cards.
+        if (window.matchMedia("(max-width: 80rem)").matches) {
+          y = radius + 4 + (48 - 2 * radius) * (1 - arc);
+        } else {
+          const main = document.getElementById("app");
+          const box = main.getBoundingClientRect(), padding = parseFloat(getComputedStyle(main).paddingLeft);
+          const inside = Math.min(x - (box.left + padding - left), box.right - padding - left - x);
+          const blend = clamp((inside + radius + 96) / 96);
+          const openSkyY = radius + 2 + (1 - arc) * 6;
+          y += (Math.min(y, openSkyY) - y) * blend * blend * (3 - 2 * blend);
+        }
+      }
+      node.style.left = x + "px";
+      node.style.top = y + "px";
+      return x;
+    }
+    const sunX = place(sun, sky.sun, .833);
+    sun.style.visibility = elevation >= -.833 ? "visible" : "hidden";
+    const lunar = sky.moon;
+    const moonVisible = lunar.elevation >= -lunar.horizonDip && lunar.illuminated > .002;
+    moon.style.visibility = moonVisible ? "visible" : "hidden";
+    if (moonVisible) {
+      place(moon, lunar, lunar.horizonDip);
+      const terminator = 20 * (1 - 2 * lunar.illuminated);
+      litFace.setAttribute("d", `M0-20A20 20 0 0 1 0 20A${Math.abs(terminator)} 20 0 0 ${terminator < 0 ? 1 : 0} 0-20Z`);
+      litFace.setAttribute("transform", `rotate(${lunar.limbAngle})`);
+      const risen = clamp((lunar.elevation + lunar.horizonDip) / .55);
+      moon.style.opacity = ((1 - .34 * daylight) * risen).toFixed(3);
+    }
+    root.style.setProperty("--solar-x", sunX / width * 100 + "%");
+    root.style.setProperty("--daylight", (daylight * 100).toFixed(2) + "%");
+    root.style.setProperty("--afterglow", (twilight * 100).toFixed(2) + "%");
+    root.style.setProperty("--starlight", clamp((-elevation - 4) / 9).toFixed(3));
+    root.style.setProperty("--terrain-light", (.46 + .54 * clamp((elevation + 14) / 23)).toFixed(3));
+    root.dataset.skyInk = daylight < .48 ? "light" : "dark";
+  }
+  paint();
+  const refresh = () => { if (!document.hidden) paint(); };
+  window.setInterval(refresh, 30000);
+  window.addEventListener("pageshow", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  new ResizeObserver(paint).observe(world);
+}
+
+function dailyGarden() {
+  const landscape = el("div", { class: "garden-landscape", "aria-hidden": "true" });
+  const world = svg("svg", { class: "garden-world", viewBox: "0 0 1600 920", preserveAspectRatio: "xMidYMax slice" });
+  const far = svg("g", { class: "garden-horizon" });
+  const mist = svg("g", { class: "garden-grove" });
+  const ridgeCurve = "M-60 627C185 568 292 639 492 591S841 477 1054 491S1401 573 1660 449";
+  far.append(svg("path", { d: ridgeCurve + "V990H-60Z", fill: "url(#garden-ridge-tone)" }), mist);
+  for (const [x,y,s] of [[-8,628,.7],[49,622,.47],[139,623,.34],[377,635,.26],[467,611,.22],[510,604,.18],[729,543,.18],[770,535,.24],[810,528,.2],[1109,553,.24],[1191,556,.32],[1289,549,.42],[1355,541,.39],[1516,533,.6],[1583,514,.8]]) {
+    gardenInBreeze(mist, "birch", x, y, s);
+  }
+  const middle = svg("g", { class: "garden-middle" });
+  const copse = svg("g", { class: "garden-near-trees" });
+  middle.append(svg("path", { d: "M-60 655C190 573 358 676 609 625S963 504 1194 540S1460 571 1660 481V990H-60Z", fill: "var(--garden-hill)" }), copse);
+  for (const [x,y,s,r] of [[30,723,1.08,-6],[172,735,.56,8],[551,696,.39,-4],[595,685,.32,5],[679,669,.22,0],[1069,657,.45,3],[1154,655,.58,-3],[1220,665,.66,4],[1498,654,.84,-6],[1575,638,1.24,2]]) {
+    gardenInBreeze(copse, "birch", x, y, s, r);
+  }
+  const birchX = 116;
+  const birchY = 722;
+  const bank = svg("g", { class: "garden-ground" });
+  bank.append(svg("path", { d: "M-60 689C145 693 301 769 533 707S855 597 1090 634S1428 705 1660 598V997H-60Z", fill: "url(#garden-bank-tone)" }),
+    svg("path", { d: "M-20 821C212 766 336 806 514 748S728 672 838 650C740 675 668 704 517 751S211 771-20 830Z M784 697C1007 664 1171 732 1392 674Q1480 650 1582 620Q1472 655 1394 678C1160 738 1011 668 784 699Z", fill: "var(--garden-path)", opacity: ".57" }),
+    svg("path", { d: "M-60 854Q246 733 430 799T738 831Q470 848 526 986H-60Z M1108 871Q1302 802 1420 748T1660 717V982H958Q981 918 1108 871Z", fill: "var(--garden-soil)" }));
+  // A shallow cut in the bank exposes the roots below the moss, fading back into the meadow.
+  bank.append(svg("path", { fill: "url(#garden-loam-tone)", d: "M-60 716C-13 711 17 720 43 719S82 720 99 723Q113 727 129 726C146 725 157 732 174 731S212 738 234 737Q274 736 319 750C260 757 221 781 190 796H-60Z" }));
+  for (const [x, y, size, turn] of [[39,719,.13,-17],[65,720,.09,12],[86,722,.15,6],[146,728,.11,-14],[177,731,.13,8]]) {
+    gardenUse(bank, "grass", x, y, size, turn, "moss");
+  }
+  // The trunk flares and the surface roots meet in the same local coordinates on the bank.
+  const birchTransform = `translate(${birchX} ${birchY}) rotate(3) scale(.93)`;
+  const clearing = svg("g", { transform: birchTransform });
+  const courseBirch = svg("g", { class: "course-birch" });
+  const roots = svg("g", { class: "birch-roots" });
+  roots.append(
+    svg("use", { href: "#garden-fibrous-roots" }),
+    svg("use", { href: "#garden-bitten-root" })
+  );
+  gardenInBreeze(courseBirch, "clearing-birch", 0, 0, 1);
+  const worm = svg("use", { href: "#garden-root-worm", transform: "translate(-67.5 19.8) rotate(20) scale(-1.15 1.15)" });
+  const feeding = svg("g", { class: "garden-feeding", transform: birchTransform });
+  feeding.append(svg("use", { href: "#garden-gnaw-mark" }), worm);
+  clearing.append(svg("ellipse", { cx: -2, cy: 4, rx: 37, ry: 5, fill: "url(#birch-contact-tone)" }), roots, courseBirch);
+  bank.append(clearing);
+  for (const [x,y,s,turn] of [[-11,844,.64,18],[65,833,.46,-9],[108,818,.57,5],[235,777,.55,-2],[366,791,.3,6],[531,731,.21,-6],[691,677,.14,4],[1014,698,.21,-5],[1103,717,.3,0],[1201,724,.41,13],[1300,719,.54,-8],[1450,699,.64,6],[1570,686,.9,-4]]) {
+    gardenUse(bank, "grass", x, y, s, turn, "moss");
+  }
+  // Перші квіти сидять на дальньому схилі, великі стебла перекривають ближній.
+  const wild = svg("g", { opacity: ".48" });
+  bank.append(wild);
+  for (const [x,y,s,r] of [[44,837,.38,-6],[88,815,.31,8],[197,804,.35,-4],[340,770,.28,12],[468,741,.23,-6],[624,700,.16,5],[957,700,.19,8],[1026,716,.25,-7],[1162,731,.35,4],[1304,722,.43,8],[1420,707,.38,-11],[1560,691,.53,2]]) {
+    gardenUse(wild,"meadow-sprig",x,y,s,r,"meadow-blue");
+  }
+  const foreground = svg("g", { class: "garden-understory" });
+  for (const [x,y,s,rotation] of [[8,965,1.84,10],[53,960,1.5,-27],[123,944,.86,-16],[171,936,.71,-8],[267,951,.57,-5],[484,945,.42,8],[1110,963,.49,2],[1432,947,.81,-2],[1512,965,1.13,14],[1581,953,1.6,-5]]) {
+    gardenUse(foreground, "spray",x,y,s,rotation,"moss");
+    gardenUse(foreground, "fern",x+11,y,s*.8,rotation-17,"forest");
+  }
+  for (const [x,y,s,r,tint] of [[14,898,1.06,-8,"cream"],[56,884,.73,11,"meadow-blue"],[88,902,.88,-12,"cream"],[142,884,.71,9,"meadow-blue"],[226,875,.55,-8,"cream"],[367,851,.39,6,"meadow-blue"],[525,827,.29,-6,"cream"],[740,812,.20,8,"cream"],[992,831,.27,7,"meadow-blue"],[1135,843,.41,-5,"cream"],[1296,867,.59,5,"meadow-blue"],[1462,834,.87,-9,"cream"],[1509,849,.69,7,"meadow-blue"],[1572,828,1.08,9,"blush"]]) {
+    gardenUse(foreground,"meadow-sprig",x,y,s,r,tint);
+  }
+  const canopy = svg("g", { class: "garden-canopy" });
+  for (const [x,y,s,r,flip] of [[-7,65,1,49,1],[61,12,.91,77,1],[1540,2,.84,-106,-1],[1595,62,1.18,-117,-1]]) {
+    gardenInBreeze(canopy, "bough", x, y, s, r, flip);
+  }
+  // Light the bite separately at dusk, keeping the foreground plants in front.
+  const hillside = svg("g", { class: "garden-terrain" });
+  const borders = svg("g", { class: "garden-terrain" });
+  hillside.append(far, middle, bank);
+  borders.append(foreground, canopy);
+  world.append(hillside, feeding, borders);
+
+  // The same plants appear on the hillside and, when the gutters disappear, below the navigation.
+  const beds = ["west", "east"].map(side => {
+    const bed = svg("g", { class: "daily-bed" });
+    const foliage = svg("g", { id: "daily-" + side, class: "daily-foliage" });
+    const plant = svg("g", {});
+    if (side === "west") {
+      const bonus = svg("g", { class: "completed-day-growth" });
+      gardenUse(bonus, "spray", -38, 5, .92, -32, "moss");
+      gardenUse(bonus, "spray", -38, 5, .97, 6, "willow");
+      foliage.append(bonus);
+    }
+    foliage.append(plant);
+    bed.append(foliage);
+    foreground.prepend(bed);
+    return { bed, plant };
+  });
+  // Keep the birch and the open ground below its roots in the frame.
+  const compactGrove = window.matchMedia("(max-width: 63.999rem)");
+  function frameGarden() {
+    const { left, top, width, height } = world.getBoundingClientRect();
+    if (!width || !height) return;
+    const compact = compactGrove.matches;
+    const scale = compact ? Math.max(.45, width / 1600) : Math.max(width / 1600, height / 920);
+    const viewWidth = width / scale, viewHeight = height / scale;
+    const app = document.getElementById("app");
+    const appBox = app.getBoundingClientRect();
+    const gutter = appBox.left + parseFloat(getComputedStyle(app).paddingLeft);
+    // Reserve the outer edge of the bank for the worm when the scene is cropped.
+    const viewX = compact ? 0 : Math.max(0, Math.min(1600 - viewWidth, birchX - gutter / (2 * scale), 17 - 10 / scale));
+    const viewY = compact ? 825 - viewHeight : Math.min(920 - viewHeight, 516);
+    world.setAttribute("viewBox", [viewX, viewY, viewWidth, viewHeight].join(" "));
+
+    // The link follows the painted crown and the roots without covering the app.
+    const root = document.documentElement.style;
+    const branches = courseBirch.getBoundingClientRect();
+    const rootBounds = roots.getBoundingClientRect();
+    const crownTop = Math.max(2, branches.top - 3, compact ? appBox.bottom : 0);
+    const treeBottom = Math.min(top + height - 1, rootBounds.bottom + 3);
+    const x1 = Math.max(left + 2, Math.min(branches.left, rootBounds.left) - 3);
+    const x2 = Math.min(left + (compact ? width : gutter) - 2, Math.max(branches.right, rootBounds.right) + 3);
+    root.setProperty("--course-left", x1 + "px");
+    root.setProperty("--course-top", crownTop + "px");
+    root.setProperty("--course-width", Math.max(44, x2 - x1) + "px");
+    root.setProperty("--course-height", Math.max(44, treeBottom - crownTop) + "px");
+    const bite = worm.getBoundingClientRect();
+    root.setProperty("--worm-x", Math.max(left + 24, bite.left + bite.width / 2) + "px");
+    root.setProperty("--worm-y", Math.min(top + height - 24, bite.top + bite.height / 2) + "px");
+    root.setProperty("--worm-width", (bite.width + 4) + "px");
+    root.setProperty("--worm-height", (bite.height + 4) + "px");
+
+    if (compact) canopy.setAttribute("transform", "translate(" + viewX + " " + viewY + ") scale(" + viewWidth / 1600 + ")");
+    else canopy.removeAttribute("transform");
+    beds.forEach(({ bed }, side) => {
+      if (compact) {
+        // Keep the day's shoots on the near side of the slope and clear of the birch.
+        const x = viewX + viewWidth * (side ? .9 : .54);
+        bed.setAttribute("transform", "translate(" + x + " 784) scale(.32)");
+      } else {
+        const edge = Math.min(viewWidth * .435, 710);
+        const x = viewX + viewWidth / 2 + (side ? edge : -edge);
+        const y = 895 - .000065 * (x - 800) ** 2;
+        // Leave a strip of meadow between the west bed's tallest shoots and the roots.
+        if (side) bed.setAttribute("transform", `translate(${x} ${y - 6})`);
+        else bed.setAttribute("transform", `translate(${x} ${Math.max(903, y + 7)}) scale(.84)`);
+      }
+    });
+  }
+  landscape.append(world);
+  document.querySelector(".ambient-field").after(landscape);
+  frameGarden();
+  new ResizeObserver(frameGarden).observe(world);
+  compactGrove.addEventListener("change", frameGarden);
+  lightKyivGarden(landscape, world, ridgeCurve);
+  // Each set of seven shoots fans out from a root. Further shoots form neighbouring clumps.
+  const directions = [-8, -48, 29, -28, 53, -68, 9];
+  const lengths = [1.30, 1.07, 1.19, 1.50, .92, .76, 1.04];
+  const tones = ["sage", "moss", "willow", "new-leaf", "moss", "sage", "forest"];
+  function makeShoot(index) {
+    const side = index % 2, slot = Math.floor(index / 2);
+    const clump = Math.floor(slot / directions.length), part = slot % directions.length;
+    const depth = Math.floor((clump + 1) / 2);
+    const x = (clump % 2 ? 1 : -1) * (1 - Math.exp(-depth * .75)) * 95;
+    const y = clump ? -12 - 13 * Math.sin(clump * 2.4) : 0;
+    const size = lengths[part] * (side ? 1.08 : 1.2) * (clump ? .7 : 1);
+    const root = svg("g", { transform: `translate(${side ? -x : x} ${y})` });
+    const shoot = svg("g", { class: "daily-shoot" });
+    root.append(shoot);
+    const species = side ? "fern" : "spray";
+    gardenUse(shoot, species, 0, 0, size, directions[part] + (side ? -10 : 0), tones[part]);
+    return root;
+  }
+  let previousDone = null;
+  return function setProgress(done, total) {
+    beds.forEach(({ plant }, side) => {
+      const target = Math.floor((done + 1 - side) / 2);
+      while (plant.childElementCount > target) plant.lastElementChild.remove();
+      while (plant.childElementCount < target) {
+        const shoot = makeShoot(plant.childElementCount * 2 + side);
+        if (previousDone !== null) shoot.firstElementChild.classList.add("growing");
+        plant.append(shoot);
+      }
+    });
+    document.documentElement.classList.toggle("garden-has-shoots", done > 0);
+    document.documentElement.classList.toggle("garden-day-complete", total > 0 && done === total);
+    previousDone = done;
+  };
+}
+
+// Selection belongs to this browser and day. Completion belongs to the shared preparation checklist.
+let daySelection;
+const PETAL_COLORS = ["#F58C78", "#F6CA54", "#80B8F1", "#EF92BA", "#FFAB67", "#F7EBD1", "#70D2CA", "#D85B79"];
+
+function saveDaySelection() {
+  try { localStorage.setItem("tochka-demo-v1-day", JSON.stringify(daySelection)); } catch {}
+}
+
+function revealFlowers(selected) {
+  const flowers = daySelection.flowers ||= {};
+  const inBloom = new Set(selected.filter(({item}) => item.done && flowers[item.id]?.open)
+    .map(({item}) => flowers[item.id].color));
+  let changed = false;
+  for (const { item } of selected) {
+    const prior = flowers[item.id];
+    if (item.done) {
+      if (prior?.open) continue;
+      const different = PETAL_COLORS.filter(color => color !== prior?.color);
+      const unused = different.filter(color => !inBloom.has(color));
+      const choices = unused.length ? unused : different;
+      const color = choices[Math.floor(Math.random() * choices.length)];
+      flowers[item.id] = { open: true, color };
+      inBloom.add(color);
+      changed = true;
+    } else if (prior?.open) {
+      prior.open = false;
+      changed = true;
+    }
+  }
+  if (changed) saveDaySelection();
+}
+
+function prepPlant(item, color) {
+  const seed = Array.from(item.id).reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
+  const species = seed % 3;
+  const art = svg("svg", { viewBox: "0 0 48 61", "aria-hidden": "true" });
+  art.id = `plant-${item.id}`;
+  art.classList.add("prep-plant");
+  const title = svg("title", {});
+  title.textContent = item.text;
+  art.append(title);
+  const plant = svg("g", { transform: seed % 2 ? "translate(48 0) scale(-1 1)" : "translate(0 0)" });
+  const shoot = svg("g", { class: "shoot" });
+  art.append(plant);
+  plant.append(shoot);
+  if (!item.done) {
+    shoot.append(svg("path", { class: "stems", d: "M24 61Q25 55 23 50" }),
+      svg("path", { fill: "var(--leaf)", d: "M24 54Q16 55 12 46Q21 45 24 54Z" }),
+      svg("path", { fill: "var(--leaf-light)", stroke: "var(--leaf)", "stroke-width": ".7", d: "M23 51Q24 43 32 42Q30 50 23 51Z" }));
+    return art;
+  }
+  shoot.append(svg("path", { class: "stems", d: "M24 61C29 46 18 33 23 16" }),
+    svg("path", { fill: "var(--leaf)", d: "M25 48C16 49 9 41 8 32C16 34 23 38 25 48Z" }),
+    svg("path", { fill: "var(--leaf-light)", stroke: "var(--leaf)", "stroke-width": ".7", d: "M23 38C24 30 31 26 38 25C36 31 31 38 23 38Z" }),
+    svg("path", { class: "grass", d: "M23 46Q17 40 13 37 M25 36l8-7" }));
+  const petal = `color-mix(in srgb, ${color} 61%, var(--leaf-light))`;
+  const head = svg("g", { transform: "translate(23 16)" });
+  shoot.append(head);
+  if (species === 2) {
+    head.append(svg("path", { class: "stems", d: "M0 3Q-4-8-10-4 M0 7Q5-2 10 2" }));
+    for (const [x,y] of [[-10,-4],[10,2]]) {
+      head.append(svg("path", { transform: `translate(${x} ${y})`, fill: petal, stroke: "var(--leaf)", "stroke-width": ".7",
+        d: "M0 0C-5 0-3 6-7 10Q-4 10-2 8Q0 12 2 9Q4 11 6 10C3 7 5 1 0 0Z" }));
+    }
+  } else {
+    const petals = species === 0 ? 8 : 5;
+    for (let n = 0; n < petals; n++) {
+      head.append(svg("ellipse", { cx: 0, cy: -5, rx: species === 0 ? 2.5 : 4.5, ry: 6.5,
+        transform: `rotate(${n * 360 / petals})`, fill: petal,
+        stroke: "var(--pollen)", "stroke-width": ".5" }));
+    }
+    head.append(svg("circle", { r: 3.4, fill: "var(--pollen)" }));
+  }
+  return art;
+}
+
+function compactGarden() {
+  const strip = el("div", { class: "compact-garden", "aria-hidden": "true" });
+  for (const side of ["west", "east"]) {
+    const image = svg("svg", { viewBox: "-105 -165 210 174" });
+    image.append(svg("use", { href: "#daily-" + side }));
+    strip.append(image);
+  }
+  return strip;
+}
+
+function todayTasks(prep) {
+  const items = prep.flatMap(section => (section.items || []).map(item => ({ item, title: section.title })));
+  const byId = new Map(items.map(row => [row.item.id, row]));
+  const inWindow = item => (!item.startOn || item.startOn <= todayISO) && (!item.endOn || todayISO <= item.endOn);
+  const available = items.filter(({ item }) => !item.done && inWindow(item));
+  const scheduled = available.filter(({ item }) => item.startOn).map(({ item }) => item.id);
+  function remember(ids) {
+    const flowers = daySelection?.date === todayISO ? daySelection.flowers : {};
+    daySelection = { date: todayISO, ids, scheduled, flowers };
+    saveDaySelection();
+  }
+  try { daySelection = JSON.parse(localStorage.getItem("tochka-demo-v1-day")) || daySelection; } catch {}
+  if (daySelection?.date !== todayISO || !Array.isArray(daySelection.ids)) {
+    const choices = [...scheduled];
+    for (const [id, prefix] of [["li-post", "li-"], ["pf-links-profiles", "pf-"], ["int-pitch", "int-"]]) {
+      if (choices.length >= 3) break;
+      const pick = available.find(r => r.item.id === id && !choices.includes(id))
+        || available.find(r => r.item.id.startsWith(prefix) && !choices.includes(r.item.id));
+      if (pick) choices.push(pick.item.id);
+    }
+    if (!choices.length) choices.push(...available.slice(0, 3).map(r => r.item.id));
+    if (items.length) remember(choices);
+    else {
+      setGardenProgress(0, 0);
+      return el("p", { class: "empty", text: "Пунктів підготовки поки немає." });
+    }
+  } else {
+    const kept = daySelection.ids.filter(id => {
+      const item = byId.get(id)?.item;
+      return item && (item.done || inWindow(item));
+    });
+    const added = scheduled.filter(id => !kept.includes(id) && !daySelection.scheduled?.includes(id));
+    if (added.length || kept.length !== daySelection.ids.length) remember([...added, ...kept]);
+  }
+  const completedToday = items.filter(({item}) => item.done && item.doneOn === todayISO);
+  const panel = el("section", { class: "today-tasks" });
+  function draw() {
+    const ids = new Set([...daySelection.ids, ...completedToday.map(({item}) => item.id)]);
+    const selected = [...ids].map(id => byId.get(id)).filter(Boolean);
+    const done = selected.filter(({item}) => item.done).length;
+    revealFlowers(selected);
+    setGardenProgress(done, selected.length);
+    const remaining = available.filter(r => !daySelection.ids.includes(r.item.id));
+    const launch = el("button", { type: "button", class: "pill day-launch", "aria-haspopup": "dialog", text: "+ Додати завдання" });
+    launch.onclick = () => openTaskPicker(remaining, launch, id => {
+      remember([...daySelection.ids, id]); draw();
+      document.getElementById(`today-${id}`)?.focus();
+    });
+    const title = el("input", { id: "extra-task-title", type: "text", required: "", maxlength: 300, placeholder: "Що вдалося зробити?" });
+    const submit = el("button", { type: "submit", text: "Зарахувати квітку" });
+    const entry = el("form", { class: "day-extra" },
+      el("label", { for: title.id, text: "Записати виконану справу" }),
+      el("div", { class: "day-entry-field" }, title, submit),
+      el("span", { class: "day-extra-status", role: "status" }));
+    entry.onsubmit = async event => {
+      event.preventDefault();
+      if (!title.value.trim() || submit.disabled) return;
+      submit.disabled = true;
+      if (await send("completion", { text: title.value.trim() })) {
+        document.getElementById("extra-task-title")?.focus({ preventScroll: true });
+        const status = document.querySelector(".day-extra-status");
+        if (status) status.textContent = "Справу зараховано.";
+      } else submit.disabled = false;
+    };
+    panel.replaceChildren(el("div", { class: "today-head" },
+      el("h3", { text: "Підготовка на сьогодні" }),
+      selected.length && el("div", { class: "today-progress", style: `--flower-count: ${selected.length}` },
+        el("div", { class: "progress-caption" }, el("small", { text: `Готово ${done} із ${selected.length}` }),
+          el("strong", { text: `${Math.round(done / selected.length * 100)}%` })),
+        el("div", { class: "today-blooms", "aria-hidden": "true" },
+          ...selected.map(({item}) => prepPlant(item, daySelection.flowers[item.id]?.color))),
+        el("progress", { value: done, max: selected.length, "aria-label": "Виконано справ на сьогодні" }))),
+      selected.length ? el("ul", { class: "checks today-list" }, ...selected.map(({item, title}) => {
+        const remove = el("button", { type: "button", class: "day-remove", text: "Прибрати", "aria-label": `Прибрати з цілей на сьогодні: ${item.text}` });
+        remove.title = "Прибрати лише з сьогоднішнього списку";
+        remove.onclick = () => {
+          remember(daySelection.ids.filter(id => id !== item.id)); draw();
+          (panel.querySelector(".day-launch") || panel.querySelector("a"))?.focus({ preventScroll: true });
+        };
+        return el("li", {}, el("div", {}, el("small", { text: title }), checklistBox(item, "today")),
+          !(item.done && item.doneOn === todayISO) && remove);
+      })) : el("p", { text: remaining.length ? "Обери, над чим хочеш попрацювати сьогодні." : items.some(({ item }) => !item.done) ? "На сьогодні завдань немає." : "Усі пункти чеклістів виконано." }),
+      entry,
+      el("div", { class: "day-actions" }, remaining.length > 0 && launch,
+        el("a", { href: "#prep", text: "Усі чеклісти й матеріали →" })));
+  }
+  draw();
+  return panel;
+}
+function closedTable(jobs, openJob) {
+  const groups = [["офер", "Офери"], ["відмова", "Відмови"], ["закрита", "Вакансію знято"]];
+  const columns = ["Компанія", "Посада", "Останній етап", "Оновлено"];
+  const table = el("table", { class: "job-table closed-table", "aria-label": "Закриті вакансії" });
+  function refresh() {
+    table.replaceChildren(tableHead(columns), ...groups.flatMap(([result, label]) => {
+      const items = jobs.filter(j => j.result === result);
+      if (!items.length) return [];
+      const heading = el("tr", { class: "queue-day" }, el("th", { colspan: columns.length, scope: "rowgroup" },
+        label, el("small", { text: items.length })));
+      const rows = items.map(j => jobTableRow(j, openJob, "",
+        el("td", { text: j.stage === "у черзі" ? "До подачі" : j.stage[0].toUpperCase() + j.stage.slice(1) }),
+        el("td", {}, el("time", { datetime: j.updated, text: shortY(j.updated) }))));
+      return [el("tbody", {}, heading, ...rows)];
+    }));
+  }
+  refresh();
+  table.addEventListener("interests-changed", refresh);
+  return el("div", { class: "queue-scroll" }, table);
+}
+
+function render(jobs, errors = [], prep = [], treePicks = {}) {
+  const applied = jobs.filter(j => j.applied);
+  const queue = jobs.filter(j => j.stage === "у черзі" && !j.result);
+  const byId = new Map(jobs.map(job => [job.n, job]));
+  const goal = treePicks.goal;
+  const visible = new Set(goal?.slots);
+  const picks = (treePicks.picks || []).filter(p => visible.has(p.n))
+    .map((p, i) => ({ job: byId.get(p.n), why: p.why, rank: i + 1 }));
+  const recommended = new Map(picks.map(p => [p.job.n, p]));
+  const slots = goal?.slots.map(n => recommended.get(n) || (n && { job: byId.get(n) }));
+  const reached = i => applied.filter(j => j.result === "офер" || stageIdx(j) >= i).length;
+  const checks = prep.flatMap(s => s.items || []);
+  const completed = checks.filter(item => item.done);
+  const dailyPanel = todayTasks(prep);
+
+  const tabs = [
+    { id: "today", label: "Сьогодні", title: ["Цілі ", "на сьогодні"], items: [] },
+    { id: "active", label: "В роботі", title: ["Відгуки ", "в роботі"], funnel: true, empty: "Зараз немає активних відгуків.",
+      items: jobs.filter(j => j.result === "активна").sort((a, b) => a.updated.localeCompare(b.updated) || a.n - b.n) },
+    { id: "queue", label: "У черзі", title: ["Черга ", "вакансій"], empty: "Черга порожня. Час додати нові вакансії.", picks: true, items: queue },
+    { id: "closed", label: "Закриті", title: ["Закриті ", "вакансії"], closed: true, empty: "Закритих відгуків поки немає.",
+      items: jobs.filter(j => ["відмова", "офер", "закрита"].includes(j.result))
+        .sort((a, b) => (b.result === "офер") - (a.result === "офер") || b.updated.localeCompare(a.updated) || a.n - b.n) },
+    { id: "prep", label: "Підготовка", title: ["Моя ", "підготовка"], empty: "Тут з’являться чеклісти підготовки.", items: prep, row: section,
+      count: `${completed.length}/${checks.length}` },
+  ];
+  // Після зміни статусу йдемо за записом у його нову вкладку.
+  const moved = tabs.findIndex(t => t.items.some(j => j.n === ui.focus));
+  const editingPlant = ui.gardenOrigin && ui.drawer != null && ui.drawer === ui.focus
+    && tabs[ui.tab]?.id === "active" && applied.some(j => j.n === ui.focus);
+  if (moved >= 0 && !editingPlant) ui.tab = moved;
+  if (ui.tab < 0) ui.tab = Math.max(0, tabs.findIndex(t => location.hash === "#" + t.id));
+
+  const heading = el("h2", { class: "view-title" }), list = el("div", { class: "list" });
+  const buttons = tabs.map(t => el("button", { type: "button", "data-page": t.id }, t.label, t.id !== "today" && el("small", { text: t.count ?? t.items.length })));
+  const openJob = (j, card, why) => {
+    ui.drawer = j.n;
+    ui.gardenOrigin = card.matches(".plant-plot");
+    const close = el("button", { type: "button", class: "pill", autofocus: "", text: "Закрити" });
+    const favorite = el("button", { type: "button", class: "company-choice", "aria-label": "Бажана компанія" });
+    const update = () => {
+      favorite.setAttribute("aria-pressed", String(wantsCompany(j)));
+      favorite.textContent = wantsCompany(j) ? "★ Бажана компанія" : "☆ Додати до бажаних компаній";
+    };
+    favorite.onclick = () => { toggleInterest("companies", companyKey(j)); refreshInterests(); };
+    favorite.addEventListener("interests-changed", update);
+    update();
+    const drawer = el("dialog", { class: "job-drawer", "aria-labelledby": "job-drawer-title" },
+      el("header", {}, el("div", {}, el("h2", { id: "job-drawer-title", text: j.company }),
+        el("p", { text: j.role }), favorite), close),
+      jobOverview(j),
+      why && el("aside", { class: "advisor-reason" }, el("h3", { text: "Чому раджу" }), el("p", { text: why })),
+      jobPanel(j));
+    close.addEventListener("click", () => drawer.close());
+    drawer.addEventListener("click", e => { if (e.target === drawer) {
+      const box = drawer.getBoundingClientRect();
+      if (e.clientX < box.left) drawer.close();
+    } });
+    drawer.addEventListener("close", () => {
+      const restoreFocus = drawer.isConnected && !document.querySelector(".job-drawer[open]");
+      drawer.remove();
+      if (!restoreFocus) return;
+      ui.drawer = null;
+      ui.gardenOrigin = false;
+      const target = card.isConnected ? card : list.querySelector(`[data-n="${j.n}"] .job-open`) || list.querySelector('.queue-scopes [aria-pressed="true"]');
+      target?.focus({ preventScroll: true });
+      showGardenGrowth();
+    });
+    document.getElementById("app").append(drawer);
+    showGardenDialog(drawer);
+  };
+  const show = i => {
+    ui.tab = i;
+    buttons.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    const app = document.getElementById("app"), t = tabs[i], items = t.items;
+    app.classList.toggle("with-funnel", !!t.funnel);
+    app.classList.toggle("with-today", t.id === "today");
+    heading.replaceChildren(t.title[0], el("span", { text: t.title[1] }));
+    if (location.hash !== "#" + t.id) history.replaceState(null, "", "#" + t.id);
+    list.replaceChildren(...(t.id === "today" ? [dailyPanel] : t.picks ? [queueWorkspace(items, openJob)] : t.funnel && items.length ? [pipeline(items, openJob)]
+      : t.closed && items.length ? [closedTable(items, openJob)]
+      : items.length ? items.map(t.row) : [el("p", { class: "empty", text: t.empty })]));
+  };
+  buttons.forEach((b, i) => b.addEventListener("click", () => { show(i); showGardenGrowth(); }));
+  show(ui.tab);
+
+  const funnel = STAGES.slice(1).map((stage, index) => ({
+    stage, result: "активна", label: stageName(stage), count: index ? reached(index + 1) : applied.length
+  }));
+  funnel.push({ stage: "фінал", result: "офер", label: "Офер", count: applied.filter(j => j.result === "офер").length });
+  document.getElementById("app").replaceChildren(...[
+    errors.length > 0 && el("div", { class: "errors", role: "alert" },
+      el("strong", { text: "У даних є помилки. Ці записи не показано:" }), el("ul", {}, ...errors.map(e => el("li", { text: e })))),
+    el("header", { class: "masthead" },
+      el("h1", { class: "tracker-name" }, "Точка ", el("em", { text: "росту" }), el("small", { class: "demo-caption", text: "Демо · Вигадані вакансії" })),
+      growthPlant(funnel),
+      el("nav", { class: "tabs", "aria-label": "Розділи трекера" }, ...buttons)),
+    compactGarden(),
+    heading,
+    goal && applicationProgress(applied, goal, slots, picks, openJob),
+    applicationGarden(applied, funnel, openJob),
+    el("div", { class: "board" }, list),
+  ].filter(Boolean));
+
+  if (ui.drawer != null) {
+    const selected = list.querySelector(`.job-card[data-n="${ui.drawer}"], [data-n="${ui.drawer}"] .job-open`);
+    const leaf = ui.tab === 0 && document.querySelector(`.pick-leaf[data-pick="${ui.drawer}"]`);
+    const plot = ui.gardenOrigin && document.querySelector(`.with-funnel .plant-plot[data-n="${ui.drawer}"]`);
+    if (plot) plot.click();
+    else if (selected) selected.click();
+    else if (leaf) leaf.dispatchEvent(new MouseEvent("click"));
+    else ui.drawer = null;
+  }
+  showGardenGrowth();
+  if (ui.focus != null && !editingPlant) list.querySelector(`[data-n="${ui.focus}"]`)?.scrollIntoView({ block: "nearest" });
+  ui.focus = null;
+}
+
+document.addEventListener("pointerdown", e => {
+  const filters = document.querySelector(".queue-filters[open]");
+  if (filters && !filters.contains(e.target)) filters.open = false;
+}, true);
+window.addEventListener("pageshow", event => { if (event.persisted) load(); });
+const setGardenProgress = dailyGarden();
+load();
+window.setInterval(() => {
+  if (!document.hidden && !document.querySelector(".screening-dialog[open]") && new Date().toDateString() !== now.toDateString()) location.reload();
+
+}, 60000);
+function refreshInterests() {
+  document.querySelectorAll(".queue-workspace, .closed-table, .company-choice").forEach(node => node.dispatchEvent(new Event("interests-changed")));
+}
+window.addEventListener("storage", e => {
+  if (e.key === courseChecklist.changeKey || e.key === "tochka-demo-v1-day" || e.key === demoStore || e.key === null) {
+    load();
+  }
+  if (e.key !== "tochka-demo-v1-interests" && e.key !== null) return;
+  interests = loadInterests();
+  refreshInterests();
+});
+window.addEventListener("hashchange", () => {
+  const tab = [...document.querySelectorAll(".tabs button")].find(b => "#" + b.dataset.page === location.hash);
+  if (tab && tab.getAttribute("aria-pressed") !== "true") tab.click();
+});
+</script>
+</body>
+</html>

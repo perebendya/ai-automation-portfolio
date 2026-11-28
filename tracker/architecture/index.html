@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10191e">
+<title>Системний дизайн · Точка росту</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./layers.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./layers.svg">
+<link rel="stylesheet" href="./course.css">
+<script src="./checklist.js" defer></script>
+<script src="./course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#reading">До уроку</a>
+<header class="bar"><div class="bar-inner">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><a href="../">Точка росту<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="growth-mark" width="24" height="24" aria-hidden="true" focusable="false"><path d="M15 26Q13 19 18 13" fill="none" stroke="#AED3C3" stroke-width="2.4" stroke-linecap="round"/><path d="M15 20C9 22 5 18 3.5 12C9 10.7 14.5 13.3 15 20Z" fill="#88BCAF"/><path d="M15 18C14.8 10.7 20.5 5.5 28.2 4.8C27.2 12.8 22.2 18.7 15 18Z" fill="#D1DFC0"/><path d="M15 18Q21.2 15.3 26.3 7C24.2 14.2 20.2 18.4 15 18Z" fill="#88BCAF"/></svg></a><span class="slash" aria-hidden="true">/</span><strong>Системний дизайн</strong></div>
+  <figure class="header-quote" lang="en">
+    <blockquote cite="https://martinfowler.com/articles/architect-elevator.html#:~:text=you%20invest%20in%20architecture">“You invest in architecture so you can change your mind later, at a known cost.”</blockquote>
+    <figcaption><a href="https://martinfowler.com/articles/architect-elevator.html#:~:text=you%20invest%20in%20architecture" target="_blank" rel="noopener noreferrer">Gregor Hohpe</a></figcaption>
+  </figure>
+</div></header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Програма і прогрес">
+    <div class="sidebar-top"><h2>Програма курсу</h2><button type="button" id="menu-toggle" aria-expanded="false" aria-controls="syllabus">Показати уроки</button></div>
+    <div class="progress-line"><span>Пройдено</span><span id="progress-text">…</span></div>
+    <progress id="progress" max="10" value="0" aria-label="Пройдено уроків"></progress>
+    <div id="checklist-error" hidden role="status"><p>Не вдалося звірити галочки з підготовкою.</p><button type="button" id="retry-checklist">Спробувати ще раз</button></div>
+    <nav id="syllabus" aria-label="Уроки"></nav>
+  </aside>
+  <main id="reading" tabindex="-1"><p role="status">Завантажую уроки…</p></main>
+</div>
+<p id="notice" class="sr" role="status"></p>
+<noscript><p>Увімкни JavaScript, щоб відкрити уроки й самоперевірку.</p></noscript>
+<template id="figure-architecture">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 304" role="img" aria-label="Звідки у звіті числа й текст. Slack передає алерти. Код у n8n їх рахує. Claude отримує коментарі й повертає опис. Оля отримує чернетку з числами, навіть якщо опис недоступний.">
+    <title>Звідки у звіті числа й текст</title>
+    <defs><marker id="arrow-architecture" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bac9c8"/></marker></defs>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Звідки у звіті числа й текст</text>
+    <path d="M92 90V136" class="connector" marker-end="url(#arrow-architecture)"/>
+    <text x="107" y="117" class="sub" text-anchor="start">алерти</text>
+    <path d="M176 159H275" class="connector" marker-end="url(#arrow-architecture)"/>
+    <text x="225" y="149" class="sub" text-anchor="middle">коментарі</text>
+    <path d="M275 190H176" class="connector" marker-end="url(#arrow-architecture)"/>
+    <text x="225" y="181" class="sub" text-anchor="middle">опис</text>
+    <path d="M92 201V248" class="connector" marker-end="url(#arrow-architecture)"/>
+    <text x="106" y="231" class="sub" text-anchor="start">чернетка з числами</text>
+    <rect x="16" y="43" width="152" height="56" rx="5" class="node"/>
+    <text x="92.0" y="66" class="label" text-anchor="middle">Slack</text>
+    <text x="92.0" y="87" class="sub" text-anchor="middle">канал «Оплати»</text>
+    <rect x="16" y="136" width="160" height="65" rx="5" class="node focus"/>
+    <text x="96" y="163" class="label" text-anchor="middle">Код у n8n</text>
+    <text x="96" y="187" class="sub" text-anchor="middle">рахує алерти</text>
+    <rect x="275" y="136" width="109" height="65" rx="5" class="node"/>
+    <text x="329" y="163" class="label" text-anchor="middle">Claude</text>
+    <text x="329" y="187" class="sub" text-anchor="middle">пише опис</text>
+    <rect x="16" y="248" width="368" height="42" rx="5" class="node"/>
+    <text x="200" y="275" class="label" text-anchor="middle">Оля перевіряє чернетку звіту</text>
+  </svg>
+</template>
+<template id="figure-requirements">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 217" role="img" aria-label="Чи готовий звіт до зустрічі о 10:00?. Кожен квадрат — одна з 20 п’ятниць. У 18 звіт повний і вчасний. Один надійшов о 10:07, в іншому бракувало скарг.">
+    <title>Чи готовий звіт до зустрічі о 10:00?</title>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Чи готовий звіт до зустрічі о 10:00?</text>
+    <text x="16" y="71" class="label" text-anchor="start">18 п’ятниць · усі канали до 10:00</text>
+    <rect x="16" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="36" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="56" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="76" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="96" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="116" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="136" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="156" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="176" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="196" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="216" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="236" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="256" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="276" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="296" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="316" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="336" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="356" y="90" width="15" height="18" rx="2" class="cell-ok"/>
+    <rect x="16" y="133" width="15" height="18" rx="2" class="cell-miss"/>
+    <text x="43" y="149" class="sub" text-anchor="start">1 п’ятниця · звіт готовий о 10:07</text>
+    <rect x="16" y="168" width="15" height="18" rx="2" class="cell-miss"/>
+    <text x="43" y="184" class="sub" text-anchor="start">1 п’ятниця · у звіті бракує скарг</text>
+  </svg>
+</template>
+<template id="figure-boundaries">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 286" role="img" aria-label="Як порахувати повтор лише раз. Перша сторінка містить «Подвійне списання» та «Відхилена картка». Друга повертає ту саму картку та «Платіж завис». В об’єднаних даних три повідомлення.">
+    <title>Як порахувати повтор лише раз</title>
+    <defs><marker id="arrow-boundaries" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bac9c8"/></marker></defs>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Як порахувати повтор лише раз</text>
+    <rect x="16" y="48" width="176" height="116" rx="5" class="node"/>
+    <rect x="208" y="48" width="176" height="116" rx="5" class="node"/>
+    <text x="30" y="73" class="label" text-anchor="start">Сторінка 1</text>
+    <text x="30" y="102" class="sub" text-anchor="start">Подвійне списання</text>
+    <text x="30" y="127" class="sub" text-anchor="start">Відхилена картка</text>
+    <text x="30" y="152" class="accent-note" text-anchor="start">Є ще сторінка</text>
+    <text x="222" y="73" class="label" text-anchor="start">Сторінка 2</text>
+    <text x="222" y="102" class="sub" text-anchor="start">Відхилена картка</text>
+    <text x="222" y="127" class="sub" text-anchor="start">Платіж завис</text>
+    <text x="222" y="152" class="accent-note" text-anchor="start">Курсор порожній</text>
+    <path d="M104 164V202" class="connector" marker-end="url(#arrow-boundaries)"/>
+    <path d="M296 164V202" class="connector" marker-end="url(#arrow-boundaries)"/>
+    <rect x="16" y="203" width="368" height="66" rx="5" class="node focus"/>
+    <text x="200" y="230" class="label" text-anchor="middle">3 повідомлення з каналу «Оплати»</text>
+    <text x="200" y="255" class="sub" text-anchor="middle">«Відхилена картка» повторилася.</text>
+  </svg>
+</template>
+<template id="figure-state">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 279" role="img" aria-label="Що збережеться, якщо n8n зупиниться. Одна транзакція записує два платіжні алерти й позицію читання. Якщо зупинитися до COMMIT, дані й позиція залишаться попередніми, після COMMIT видно обидві зміни.">
+    <title>Що збережеться, якщо n8n зупиниться</title>
+    <defs><marker id="arrow-state" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bac9c8"/></marker></defs>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Що збережеться, якщо n8n зупиниться</text>
+    <rect x="16" y="47" width="368" height="80" rx="5" class="boundary"/>
+    <text x="30" y="72" class="label" text-anchor="start">Одна транзакція PostgreSQL</text>
+    <text x="30" y="97" class="sub" text-anchor="start">«Подвійне списання», «Відхилена картка»</text>
+    <text x="30" y="118" class="sub" text-anchor="start">і нова позиція читання каналу «Оплати»</text>
+    <path d="M102 127V166" class="connector" marker-end="url(#arrow-state)"/>
+    <path d="M291 127V166" class="connector" marker-end="url(#arrow-state)"/>
+    <rect x="16" y="167" width="174" height="90" rx="5" class="node"/>
+    <rect x="208" y="167" width="176" height="90" rx="5" class="node focus"/>
+    <text x="30" y="193" class="label" text-anchor="start">Збій до COMMIT</text>
+    <text x="30" y="221" class="sub" text-anchor="start">0 нових алертів</text>
+    <text x="30" y="245" class="sub" text-anchor="start">Попередня позиція</text>
+    <text x="222" y="193" class="label" text-anchor="start">Збій після COMMIT</text>
+    <text x="222" y="221" class="sub" text-anchor="start">2 нові алерти</text>
+    <text x="222" y="245" class="sub" text-anchor="start">Нова позиція</text>
+  </svg>
+</template>
+<template id="figure-messages">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 285" role="img" aria-label="Чи отримала команда звіт Олі?. Погодження і завдання «Надіслати звіт» збережені разом. Канал підтвердив доставку або результат запиту невідомий. У другому випадку треба перевірити, чи з’явився допис.">
+    <title>Чи отримала команда звіт Олі?</title>
+    <defs><marker id="arrow-messages" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bac9c8"/></marker></defs>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Чи отримала команда звіт Олі?</text>
+    <rect x="16" y="48" width="368" height="60" rx="5" class="node focus"/>
+    <text x="200" y="73" class="label" text-anchor="middle">Звіт погоджено, доставку заплановано</text>
+    <text x="200" y="96" class="sub" text-anchor="middle">Обидва записи вже в базі.</text>
+    <path d="M200 108V140" class="connector" marker-end="url(#arrow-messages)"/>
+    <rect x="16" y="141" width="368" height="42" rx="5" class="node"/>
+    <text x="200" y="168" class="label" text-anchor="middle">Запит у канал «Підсумки тижня»</text>
+    <path d="M106 183V218" class="connector" marker-end="url(#arrow-messages)"/>
+    <path d="M292 183V218" class="connector" marker-end="url(#arrow-messages)"/>
+    <rect x="16" y="219" width="176" height="56" rx="5" class="node"/>
+    <text x="104.0" y="242" class="label" text-anchor="middle">Канал повернув ID</text>
+    <text x="104.0" y="263" class="sub" text-anchor="middle">Допис доставлено</text>
+    <rect x="207" y="219" width="177" height="56" rx="5" class="node"/>
+    <text x="295.5" y="242" class="label" text-anchor="middle">Час вийшов</text>
+    <text x="295.5" y="263" class="sub" text-anchor="middle">Звірити з каналом</text>
+  </svg>
+</template>
+<template id="figure-reliability">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 267" role="img" aria-label="Чому у звіті бракує скарг. Оплати та повернення дочитані до 5-ї секунди. Скарги отримали відповідь 429 на 2-й секунді й чекають до 32-ї. О 5-й секунді n8n уже складає звіт із двох каналів.">
+    <title>Чому у звіті бракує скарг</title>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Чому у звіті бракує скарг</text>
+    <text x="16" y="57" class="sub" text-anchor="start">Відлік від старту п’ятничного збору</text>
+    <line x1="120" y1="92" x2="376" y2="92" class="rule"/>
+    <line x1="120" y1="90" x2="120" y2="216" class="rule"/>
+    <line x1="160" y1="90" x2="160" y2="216" class="rule"/>
+    <line x1="376" y1="90" x2="376" y2="216" class="rule"/>
+    <text x="120" y="82" class="sub" text-anchor="middle">0 с</text>
+    <text x="160" y="82" class="sub" text-anchor="middle">5 с</text>
+    <text x="376" y="82" class="sub" text-anchor="middle">32 с</text>
+    <text x="16" y="120" class="label" text-anchor="start">Оплати</text>
+    <rect x="120" y="105" width="24" height="16" rx="2" class="bar-ok"/>
+    <text x="16" y="150" class="label" text-anchor="start">Повернення</text>
+    <rect x="120" y="135" width="32" height="16" rx="2" class="bar-ok"/>
+    <text x="16" y="180" class="label" text-anchor="start">Скарги</text>
+    <rect x="120" y="165" width="16" height="16" rx="2" class="bar-ok"/>
+    <rect x="136" y="165" width="240" height="16" rx="2" class="bar-wait"/>
+    <text x="16" y="210" class="label" text-anchor="start">Чернетка</text>
+    <rect x="160" y="195" width="18" height="16" rx="2" class="bar-miss"/>
+    <text x="188" y="209" class="sub" text-anchor="start">готова без скарг</text>
+    <text x="16" y="244" class="sub" text-anchor="start">Пунктир · пауза від 2-ї до 32-ї секунди.</text>
+  </svg>
+</template>
+<template id="figure-release">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 269" role="img" aria-label="Як повернути код і перевірити дані. Старий код запускають із сьогоднішньою базою за сумісної схеми. Учорашню копію розгортають окремо, щоб звірити суми й зберегти два нові погодження Олі.">
+    <title>Як повернути код і перевірити дані</title>
+    <defs><marker id="arrow-release" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bac9c8"/></marker></defs>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Як повернути код і перевірити дані</text>
+    <text x="16" y="65" class="label" text-anchor="start">Повернення робочої версії n8n</text>
+    <rect x="16" y="79" width="156" height="56" rx="5" class="node"/>
+    <text x="94.0" y="102" class="label" text-anchor="middle">Старий образ</text>
+    <text x="94.0" y="123" class="sub" text-anchor="middle">робочий код</text>
+    <rect x="220" y="79" width="164" height="56" rx="5" class="node"/>
+    <text x="302.0" y="102" class="label" text-anchor="middle">Контейнер n8n</text>
+    <text x="302.0" y="123" class="sub" text-anchor="middle">актуальна база</text>
+    <path d="M172 107H220" class="connector" marker-end="url(#arrow-release)"/>
+    <line x1="16" y1="158" x2="384" y2="158" class="rule"/>
+    <text x="16" y="189" class="label" text-anchor="start">Перевірка пошкоджених сум</text>
+    <rect x="16" y="201" width="156" height="56" rx="5" class="node"/>
+    <text x="94.0" y="224" class="label" text-anchor="middle">Учорашня копія</text>
+    <text x="94.0" y="245" class="sub" text-anchor="middle">стан до збою</text>
+    <rect x="220" y="201" width="164" height="56" rx="5" class="node"/>
+    <text x="302.0" y="224" class="label" text-anchor="middle">Окрема база</text>
+    <text x="302.0" y="245" class="sub" text-anchor="middle">звірка сум</text>
+    <path d="M172 229H220" class="connector" marker-end="url(#arrow-release)"/>
+  </svg>
+</template>
+<template id="figure-scale">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 233" role="img" aria-label="Що обмежує читання зі Slack. Для звіту потрібно 12 сторінок за хвилину. Квота Slack у прикладі — 8. Обробник n8n може опрацьовувати 20. Швидкість усієї системи обмежує квота Slack.">
+    <title>Що обмежує читання зі Slack</title>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Що обмежує читання зі Slack</text>
+    <text x="16" y="57" class="sub" text-anchor="start">Сторінок за хвилину · навчальні значення</text>
+    <text x="16" y="101" class="label" text-anchor="start">Для дедлайну</text>
+    <rect x="159" y="86" width="114" height="16" rx="2" class="bar-neutral"/>
+    <text x="282" y="101" class="label" text-anchor="start">12</text>
+    <text x="16" y="144" class="label" text-anchor="start">Квота Slack</text>
+    <rect x="159" y="129" width="76" height="16" rx="2" class="bar-focus"/>
+    <text x="244" y="144" class="label" text-anchor="start">8</text>
+    <text x="16" y="187" class="label" text-anchor="start">Обробник n8n</text>
+    <rect x="159" y="172" width="190" height="16" rx="2" class="bar-neutral"/>
+    <text x="358" y="187" class="label" text-anchor="start">20</text>
+    <line x1="159" y1="204" x2="349" y2="204" class="rule"/>
+    <text x="159" y="225" class="sub" text-anchor="middle">0</text>
+    <text x="349" y="225" class="sub" text-anchor="middle">20</text>
+  </svg>
+</template>
+<template id="figure-ai-boundary">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 285" role="img" aria-label="Хто погоджує уточнення до звіту. Оля погодила текст про 12 звернень. Асистентка через MCP зберігає чернетку з уточненням про два невідомі статуси. Публікація чекає, доки Оля погодить оновлений текст.">
+    <title>Хто погоджує уточнення до звіту</title>
+    <defs><marker id="arrow-ai-boundary" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bac9c8"/></marker></defs>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Хто погоджує уточнення до звіту</text>
+    <rect x="16" y="48" width="368" height="52" rx="5" class="node"/>
+    <text x="30" y="70" class="label" text-anchor="start">Оля погодила текст</text>
+    <text x="30" y="91" class="sub" text-anchor="start">«Надійшло 12 звернень».</text>
+    <path d="M44 100V137" class="connector" marker-end="url(#arrow-ai-boundary)"/>
+    <text x="61" y="124" class="sub" text-anchor="start">Асистентка викликає save_draft</text>
+    <rect x="16" y="138" width="368" height="53" rx="5" class="node"/>
+    <text x="30" y="161" class="label" text-anchor="start">MCP-сервер зберіг нову чернетку</text>
+    <text x="30" y="182" class="sub" text-anchor="start">Додано «Для двох статус невідомий».</text>
+    <path d="M44 191V232" class="connector" marker-end="url(#arrow-ai-boundary)"/>
+    <text x="61" y="218" class="sub" text-anchor="start">Оля перевіряє і погоджує уточнення</text>
+    <rect x="16" y="233" width="368" height="40" rx="5" class="node focus"/>
+    <text x="200" y="259" class="label" text-anchor="middle">Публікація уточненого звіту</text>
+  </svg>
+</template>
+<template id="figure-decision">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 258" role="img" aria-label="Коли можна віддати чернетку Олі?. Початок о 09:50, дедлайн о 10:00. За початкової квоти читання завершується о 10:05. За зміненої умови чотири хвилини читання та дві на чернетку дають 09:56.">
+    <title>Коли можна віддати чернетку Олі?</title>
+    <text x="16" y="29" class="figure-title" text-anchor="start">Коли можна віддати чернетку Олі?</text>
+    <text x="16" y="57" class="sub" text-anchor="start">Старт о 09:50 · здати до 10:00</text>
+    <text x="16" y="91" class="label" text-anchor="start">Початкова квота Slack</text>
+    <rect x="46" y="106" width="300" height="18" rx="2" class="bar-neutral"/>
+    <text x="16" y="149" class="sub" text-anchor="start">15 хв лише на читання → 10:05</text>
+    <text x="16" y="184" class="label" text-anchor="start">Якщо весь тиждень доступний за 4 хв</text>
+    <rect x="46" y="197" width="80" height="18" rx="2" class="bar-neutral"/>
+    <rect x="126" y="197" width="40" height="18" rx="2" class="bar-focus"/>
+    <text x="16" y="243" class="sub" text-anchor="start">4 хв читання + 2 хв на чернетку → 09:56</text>
+    <text x="246" y="92" class="sub" text-anchor="middle">10:00</text>
+    <line x1="246" y1="97" x2="246" y2="129" class="deadline"/>
+    <line x1="246" y1="193" x2="246" y2="219" class="deadline"/>
+  </svg>
+</template>
+</body>
+</html>
