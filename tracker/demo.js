@@ -81,7 +81,7 @@ function renderDemo() {
     items: courseChecklist.lessons.map(([id, title]) => ({
       id: "course-" + id, courseLesson: id, text: title, done: !!done[id], doneOn: done[id] || ""
     })),
-    links: [{label:"Відкрити курс",url:"./architecture/"}, {label:"Врятувати корінці",url:"./architecture/#release/practice"}]
+    links: [{label:"Відкрити курс",url:"./architecture/"}, {label:"Врятувати корінці",url:"./architecture/"}]
   };
   render(demoState.jobs, [], [...demoState.prep, course], demoPlan());
 }

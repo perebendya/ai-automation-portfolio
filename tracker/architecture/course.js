@@ -519,8 +519,14 @@ async function syncChecklist(change) {
 }
 document.getElementById('retry-checklist').addEventListener('click', () => syncChecklist());
 window.addEventListener('pageshow', () => syncChecklist());
+function rememberCourseLocation() {
+  if (current && !document.hidden) saveProgress(s => { s.last = location.hash.slice(1); });
+}
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) syncChecklist();
+  if (!document.hidden) {
+    rememberCourseLocation();
+    syncChecklist();
+  }
 });
 function footer(lesson, index) {
   const foot = element('footer','lesson-foot'), move = element('div','move');
@@ -533,13 +539,14 @@ function footer(lesson, index) {
   return foot;
 }
 function showLesson(focus = false) {
-  const fragment = location.hash.slice(1);
-  const id = fragment.split('/')[0] || state.last;
+  const fragment = location.hash.slice(1) || state.last;
+  const id = fragment.split('/')[0];
   current = id === finalTest.id ? finalTest : lessons.find(l => l.id === id) || lessons[0];
   const openPractice = fragment === current.id + '/practice' && Boolean(labs[current.id]);
   const openWorkshop = fragment === current.id + '/workshop' && Boolean(current.workshop);
-  if (!openPractice && !openWorkshop && location.hash !== '#' + current.id) history.replaceState(null,'','#' + current.id);
-  saveProgress(s => { s.last = current.id; });
+  const route = openPractice || openWorkshop ? fragment : current.id;
+  if (location.hash !== '#' + route) history.replaceState(null, '', '#' + route);
+  rememberCourseLocation();
   const index = lessons.indexOf(current);
   document.title = current.title + ' · Системний дизайн';
   navigation(); setMenu(false);
