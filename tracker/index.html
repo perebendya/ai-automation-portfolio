@@ -872,9 +872,10 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
 }
 
 .demo-caption { display:block; margin-top:.4rem; font:500 .85rem/1.4 var(--body); letter-spacing:normal; }
+.demo-description { width: min(38rem, calc(100% - 2rem)); }
 .demo-description > h3 { margin:1.2rem 0 .2rem; }
 .demo-description > p { margin:.45rem 0; }
-.demo-description > button { margin-top:1rem; }
+.demo-description > header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.6rem; }
 </style>
 </head>
 <body>
@@ -1075,6 +1076,7 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
   </g>
 </svg>
 
+<script src="./vacancies.js"></script>
 <script src="./demo.js"></script>
 <script>
 const gardenEntrances = document.querySelectorAll("body > :is(.course-entrance, .worm-entrance)");
@@ -1487,7 +1489,7 @@ function jobPanel(j) {
   const steps = inQueue
     ? el("details", {}, el("summary", { text: "Наступний крок та інші статуси" }), group("Наступний крок", "Етап", "Результат"))
     : el("section", {}, el("h3", { text: "Перебіг відгуку" }), group("Етап", "Зустріч", "Результат", "Подано", "Оновлено", "Наступний крок"));
-  return el("div", { class: "panel job-panel" }, el("div", { class: "job-actions" }, link, inQueue && appliedButton(j)), applicationMaterials(j), inQueue && fit, steps, jobHistory(j),
+  return el("div", { class: "panel job-panel" }, el("div", { class: "job-actions" }, link, inQueue && appliedButton(j)), demoAssignment(j), applicationMaterials(j), inQueue && fit, steps, jobHistory(j),
     notes && el("details", {}, el("summary", { text: `Нотатки · ${j.notes.length}` }), notes),
     !inQueue && fit, el("details", {}, el("summary", { text: "Вакансія й компанія" }),
       group("Тип ролі", "Умови", "Про компанію", "Як заробляє", "Бенефіти", "Репутація", "Джерела", "Опубліковано", "Додано в трекер", ...(inQueue ? ["Оновлено"] : []), "Оцінки"),
