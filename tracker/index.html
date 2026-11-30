@@ -996,42 +996,66 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
 .demo-description > header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.6rem; }
 
 /* On phones, keep the five destinations in view and read each vacancy from top to bottom. */
-.garden-toggle { display: none; }
+.garden-toggle, .phone-label { display: none; }
 @media (max-width: 40rem) {
   main#app { padding: max(1rem, env(safe-area-inset-top)) .75rem 2rem; }
   .masthead { grid-template-areas: "name growth" "tabs tabs"; gap: .6rem .5rem; }
   .tracker-name { font-size: clamp(1.5rem, 6.4vw, 2.15rem); }
-  .growth { gap: .3rem; }
-  .growth-art { width: clamp(2.5rem, 11vw, 4.5rem); height: 3.1rem; }
-  .growth figcaption { max-width: 5.8rem; font-size: .75rem; line-height: 1.3; }
-  .growth strong { font-size: .95rem; }
+  .growth { gap: .375rem; }
+  .growth-art { width: 2.375rem; height: 2.5rem; }
+  .growth figcaption { max-width: 6rem; font-size: .8125rem; line-height: 1.3; }
+  .growth strong { font: 500 .875rem/1.3 var(--body); }
+  .tracker-name .demo-caption { margin-top: .2rem; font-size: .8125rem; font-weight: 400; }
+  .phone-label { display: inline; }
+  .wide-label { display: none; }
   .tabs { justify-content: space-between; flex-wrap: wrap; gap: .125rem; overflow: visible; }
   .tabs button {
-    display: flex; flex: 1 auto; flex-direction: column; align-items: center; justify-content: center;
-    min-height: 2.9rem; padding: .25rem .125rem; font-size: clamp(.8125rem, 3.55vw, .9375rem);
+    flex: 1 auto; min-height: 2.75rem; padding: .375rem .125rem;
+    font-size: clamp(.8125rem, 3.55vw, .9375rem);
   }
-  .tabs small { margin: .1rem 0 0; font-size: .75rem; line-height: 1; }
-  .view-title { margin: .95rem 0 .6rem; }
-  .garden-has-shoots .with-today .compact-garden { height: 1.65rem; margin-bottom: -.4rem; }
-
-  .plan-body, .plan-body:has(.ranked-picks) { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; padding: .9rem; }
-  .daily-goal { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .6rem; }
-  .daily-goal h3, .daily-help { grid-column: 1 / -1; }
-  .daily-goal p { margin: 0 0 .4rem; font-size: 1.15rem; }
-  .daily-goal progress { grid-area: 3 / 1; width: 100%; }
-  .day-queue-link { grid-area: 2 / 2 / 4; align-content: center; min-height: 2.75rem; margin: 0; padding: .45rem .7rem; font-size: .875rem; text-align: center; }
-  .daily-help { line-height: 1.4; }
-  .ranked-picks { border-top: 1px solid var(--panel-divider); padding-top: .65rem; }
-  .ranked-picks button { min-height: 2.75rem; }
+  .tabs small, .growth .stage-caption {
+    position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .view-title .view-count { margin-inline-start: .5rem; color: var(--muted); font: 400 .875rem/1.4 var(--body); white-space: nowrap; }
+  .with-today .view-title { margin: 1.35rem 0 .7rem; font: 500 1.5rem/1.25 var(--body); letter-spacing: -.025em; }
+  .with-today .view-title span { color: inherit; font-weight: inherit; }
+  .garden-has-shoots .with-today .compact-garden { display: none; }
+  .with-today .tracker-overview { background: color-mix(in srgb, var(--panel-base) 96%, var(--field-teal)); }
+  .plan-body, .plan-body:has(.ranked-picks) {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    grid-template-areas: "daily count" "bar bar" "link link" "goal goal";
+    gap: .35rem .75rem; padding: 1rem;
+  }
+  .plan-body:has(.ranked-picks) { grid-template-areas: "daily count" "bar bar" "picks link" "roles roles" "goal goal"; }
+  .daily-goal, .ranked-picks { display: contents; }
+  .daily-goal h3 { grid-area: daily; margin: 0; color: var(--muted); font-size: .9375rem; }
+  .daily-goal p { grid-area: count; margin: 0; justify-self: end; font-size: 1.125rem; }
+  .daily-goal progress { grid-area: bar; width: 100%; height: .3rem; margin: .1rem 0 .6rem; }
+  .daily-help { display: none; }
+  .day-queue-link, .day-queue-link:hover {
+    grid-area: link; justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem;
+    margin: 0; padding: 0 .125rem; border-radius: .25rem; background: none; box-shadow: none;
+    color: var(--accent); font-size: .875rem; text-decoration: underline; text-underline-offset: .2em;
+  }
+  .plan-body:has(.ranked-picks) .day-queue-link { justify-self: end; }
+  .ranked-picks h3 { grid-area: picks; margin: 0; color: var(--ink); font: 500 1rem/1.4 var(--body); }
+  .ranked-picks ol { grid-area: roles; }
+  .ranked-picks li + li { border: 0; }
+  .ranked-picks button { min-height: 2.75rem; padding: .48rem 0; gap: .65rem; }
+  .ranked-picks .rank-number, .ranked-picks .submitted .rank-number {
+    align-self: start; width: 1rem; height: auto; padding-top: .12rem; border: 0; border-radius: 0;
+    background: none; color: var(--muted); font: 400 .875rem/1.35 var(--body); font-variant-numeric: tabular-nums;
+  }
+  .ranked-picks small { margin-top: .125rem; font-size: .875rem; }
   .plan-body .plan-goal, .plan-body:has(.ranked-picks) .plan-goal {
-    display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
-    grid-template-areas: "tree title" "tree count" "tree hint";
-    align-content: center; align-items: center; justify-items: start;
-    gap: .25rem .85rem; width: 100%; padding: .75rem 0 0; border: 0; border-top: 1px solid var(--panel-divider); text-align: start;
+    grid-area: goal; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    grid-template-areas: "title tree" "count tree" "hint tree";
+    align-content: center; align-items: center; justify-items: start; gap: .2rem .9rem;
+    width: 100%; margin-top: .4rem; padding: .8rem 0 0; border: 0; border-top: 1px solid var(--panel-divider); text-align: start;
   }
   .plan-goal h3 { grid-area: title; align-self: end; }
   .goal-figure { display: contents; }
-  .goal-figure svg { grid-area: tree; width: 100%; max-height: 8.5rem; }
+  .goal-figure svg { grid-area: tree; width: 100%; max-height: 7rem; }
   .goal-total { grid-area: count; }
   .leaf-hint { grid-area: hint; align-self: start; font-size: .8125rem; }
   .today-tasks { --garden-pad: .95rem; }
@@ -1100,8 +1124,6 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
   .tracker-name .demo-caption { font-size: .78rem; }
   .tabs { display: grid; grid-template-columns: repeat(5, auto); gap: 0; }
   .tabs button { min-width: 2.75rem; padding-inline: 0; font-size: .8125rem; white-space: normal; }
-  .daily-goal p { grid-column: 1 / -1; }
-  .day-queue-link { grid-area: 3 / 2; }
   .queue-table tr[data-n] { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr); }
   .garden-key { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: .5rem; }
 }
@@ -2054,7 +2076,7 @@ function growthPlant(stages) {
   const art = applicationPlant(top?.stage || "у черзі", top?.result || "", 0);
   art.classList.add("growth-art");
   if (!top || art.dataset.form === "seed") art.setAttribute("viewBox", "37 74 106 63");
-  return el("figure", { class: "growth" }, el("figcaption", {}, "Найдальший етап",
+  return el("figure", { class: "growth" }, el("figcaption", {}, el("span", { class: "stage-caption", text: "Найдальший етап" }),
     el("strong", { text: top?.label || "Ще немає подач" })), art);
 }
 
@@ -2376,7 +2398,8 @@ function applicationGoal(checkpoint, submitted, slots, openJob) {
     "aria-valuetext": `Подано ${submitted} із ${target}`, text: `${submitted}/${target}` });
   return el("section", { class: "plan-goal" }, el("h3", { text: `Ціль до ${deadline}` }),
     el("div", { class: "goal-figure" }, applicationTree(slots, openJob), count,
-      el("small", { class: "leaf-hint", text: "Золотий листочок відкриває вакансію. Після відгуку він стає зеленим." })));
+      slots.some(slot => slot?.rank) && el("small", { class: "leaf-hint" }, "Золотий листочок відкриває вакансію.",
+        el("span", { class: "wide-label", text: " Після відгуку він стає зеленим." }))));
 }
 
 function rankedPicks(picks, openJob) {
@@ -2400,11 +2423,13 @@ function applicationProgress(applied, cp, slots, picks, openJob) {
   const goalCount = applied.filter(j => j.applied <= cp.date).length;
   return el("section", { class: "tracker-overview", "aria-label": "Цілі пошуку" },
     el("div", { class: "plan-body" },
-      el("section", { class: "daily-goal" }, el("h3", { text: "Відгуки на вакансії" }),
-        el("p", { tabindex: "-1", text: `Сьогодні подано ${sent} із ${dailyTarget}` }),
+      el("section", { class: "daily-goal" }, el("h3", {},
+        el("span", { class: "wide-label", text: "Відгуки на вакансії" }), el("span", { class: "phone-label", text: "Надіслано відгуків" })),
+        el("p", { tabindex: "-1" }, el("span", { class: "wide-label", text: "Сьогодні подано " }), `${sent} із ${dailyTarget}`),
         el("progress", { max: dailyTarget, value: String(Math.min(sent, dailyTarget)), "aria-label": "Виконання денної цілі" }),
         el("div", { class: "daily-help", text: "Обери будь-які три вакансії. Після кожного надісланого відгуку натисни «Я відгукнулася»." }),
-        el("a", { class: "day-queue-link", href: "#queue", text: "Обрати вакансію →" })),
+        el("a", { class: "day-queue-link", href: "#queue" }, el("span", { class: "wide-label", text: "Обрати вакансію →" }),
+          el("span", { class: "phone-label", text: "Уся черга" }))),
       rankedPicks(picks, openJob), applicationGoal(cp, goalCount, slots, openJob)));
 }
 
@@ -3249,6 +3274,7 @@ function render(jobs, errors = [], prep = [], treePicks = {}) {
     app.classList.toggle("with-funnel", !!t.funnel);
     app.classList.toggle("with-today", t.id === "today");
     heading.replaceChildren(t.title[0], el("span", { text: t.title[1] }));
+    if (t.id !== "today") heading.append(el("small", { class: "phone-label view-count", text: t.count ?? items.length }));
     if (location.hash !== "#" + t.id) history.replaceState(null, "", "#" + t.id);
     list.replaceChildren(...(t.id === "today" ? [dailyPanel] : t.picks ? [queueWorkspace(items, openJob)] : t.funnel && items.length ? [pipeline(items, openJob)]
       : t.closed && items.length ? [closedTable(items, openJob)]
