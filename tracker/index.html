@@ -495,7 +495,7 @@ summary::-webkit-details-marker { display: none; }
   .queue-table tr { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, .95fr); gap: .5rem 1rem; align-items: start; padding: 1.5rem 1rem; }
   .queue-table td, .queue-table td:first-child { padding: 0; }
   .queue-table td:nth-child(1), .queue-table td:nth-child(2), .queue-table td:last-child { grid-column: 1 / -1; }
-  .queue-mobile-label { display: block; color: var(--muted); font: var(--job-caption); margin: .5rem 0 .15rem; }
+  .queue-table .queue-mobile-label { display: block; color: var(--muted); font: var(--job-caption); margin: .5rem 0 .15rem; }
   .queue-actions { display: flex; flex-wrap: wrap; margin-top: .55rem; padding-top: .45rem; border-top: 1px solid var(--panel-divider); gap: .25rem .8rem; }
   .queue-actions :is(a, button) { min-height: 2.25rem; }
   .queue-controls select { font-size: 1rem; }
@@ -994,6 +994,123 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
 .demo-description > h3 { margin:1.2rem 0 .2rem; }
 .demo-description > p { margin:.45rem 0; }
 .demo-description > header { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.6rem; }
+
+/* On phones, keep the five destinations in view and read each vacancy from top to bottom. */
+.garden-toggle { display: none; }
+@media (max-width: 40rem) {
+  main#app { padding: max(1rem, env(safe-area-inset-top)) .75rem 2rem; }
+  .masthead { grid-template-areas: "name growth" "tabs tabs"; gap: .6rem .5rem; }
+  .tracker-name { font-size: clamp(1.5rem, 6.4vw, 2.15rem); }
+  .growth { gap: .3rem; }
+  .growth-art { width: clamp(2.5rem, 11vw, 4.5rem); height: 3.1rem; }
+  .growth figcaption { max-width: 5.8rem; font-size: .75rem; line-height: 1.3; }
+  .growth strong { font-size: .95rem; }
+  .tabs { justify-content: space-between; flex-wrap: wrap; gap: .125rem; overflow: visible; }
+  .tabs button {
+    display: flex; flex: 1 auto; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 2.9rem; padding: .25rem .125rem; font-size: clamp(.8125rem, 3.55vw, .9375rem);
+  }
+  .tabs small { margin: .1rem 0 0; font-size: .75rem; line-height: 1; }
+  .view-title { margin: .95rem 0 .6rem; }
+  .garden-has-shoots .with-today .compact-garden { height: 1.65rem; margin-bottom: -.4rem; }
+
+  .plan-body, .plan-body:has(.ranked-picks) { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; padding: .9rem; }
+  .daily-goal { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .6rem; }
+  .daily-goal h3, .daily-help { grid-column: 1 / -1; }
+  .daily-goal p { margin: 0 0 .4rem; font-size: 1.15rem; }
+  .daily-goal progress { grid-area: 3 / 1; width: 100%; }
+  .day-queue-link { grid-area: 2 / 2 / 4; align-content: center; min-height: 2.75rem; margin: 0; padding: .45rem .7rem; font-size: .875rem; text-align: center; }
+  .daily-help { line-height: 1.4; }
+  .ranked-picks { border-top: 1px solid var(--panel-divider); padding-top: .65rem; }
+  .ranked-picks button { min-height: 2.75rem; }
+  .plan-body .plan-goal, .plan-body:has(.ranked-picks) .plan-goal {
+    display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+    grid-template-areas: "tree title" "tree count" "tree hint";
+    align-content: center; align-items: center; justify-items: start;
+    gap: .25rem .85rem; width: 100%; padding: .75rem 0 0; border: 0; border-top: 1px solid var(--panel-divider); text-align: start;
+  }
+  .plan-goal h3 { grid-area: title; align-self: end; }
+  .goal-figure { display: contents; }
+  .goal-figure svg { grid-area: tree; width: 100%; max-height: 8.5rem; }
+  .goal-total { grid-area: count; }
+  .leaf-hint { grid-area: hint; align-self: start; font-size: .8125rem; }
+  .today-tasks { --garden-pad: .95rem; }
+  .day-remove, .day-entry-field :is(input, button), .task-picker button { min-height: 2.75rem; }
+  .today-list li > div, .panel.prep, .panel.prep > * { min-width: 0; overflow-wrap: anywhere; }
+
+  .queue-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); padding: .5rem .85rem; gap: .55rem; }
+  .queue-scopes { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem; }
+  .queue-scopes button, .queue-scopes button[aria-pressed="true"] { min-height: 2.75rem; padding: .25rem .2rem; line-height: 1.25; }
+  .queue-scopes small { display: block; margin: .1rem 0 0; line-height: 1.1; }
+  .queue-controls { flex-wrap: nowrap; gap: .5rem; }
+  .queue-sort { flex: 1; min-width: 0; }
+  .queue-sort select { width: 100%; min-width: 0; }
+  .queue-sort > span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .queue-filters > summary { align-content: center; }
+  .queue-controls :is(select, summary), .queue-check, .queue-clear, .queue-active button { min-height: 2.75rem; }
+  .queue-kinds label span { align-content: center; min-height: 2.75rem; }
+  .queue-filter-body { width: 100%; max-height: min(29rem, 55dvh); overflow: auto; overscroll-behavior: contain; }
+  .queue-order-note, .queue-active { padding-inline: .85rem; }
+  .queue-table tr[data-n] { padding: 1rem .85rem; gap: .35rem .55rem; }
+  .job-table .queue-company strong { font-weight: 600; }
+  .queue-actions { margin-top: .35rem; gap: .25rem .65rem; }
+  .queue-actions :is(a, button) { min-height: 2.75rem; }
+  .favorite-list { gap: .45rem 1rem; padding-inline: .85rem; }
+  .favorite-list li + li { border: 0; padding-inline-start: 0; }
+
+  .closed-table, .closed-table tbody { display: block; min-width: 0; }
+  .closed-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .closed-table .queue-day, .closed-table .queue-day th { display: block; width: 100%; }
+  .closed-table .queue-day th { padding-inline: .85rem; }
+  .closed-table tr[data-n] { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); padding: .85rem; gap: .25rem .75rem; }
+  .closed-table td, .closed-table td:first-child { padding: 0; }
+  .closed-table td:nth-child(-n+2) { grid-column: 1 / -1; }
+  .closed-table .queue-mobile-label { display: block; margin: .35rem 0 .05rem; color: var(--muted); font: var(--job-caption); }
+
+  .with-funnel .rail { margin: 0 0 .75rem; padding: .9rem; }
+  .garden-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem;
+    width: 100%; margin-top: .5rem; padding: .5rem .875rem; border: 1px solid var(--card-edge);
+    border-radius: .65rem; color: var(--accent); background: var(--surface); font: 500 .9375rem/1.35 var(--body);
+    text-align: start; cursor: pointer;
+  }
+  .garden-toggle::after { content: ""; flex: none; width: .5rem; height: .5rem; margin-inline-end: .125rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+  .garden-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .garden-toggle[aria-expanded="false"] + .garden-beds, .rail:has(.garden-toggle[aria-expanded="false"]) header p { display: none; }
+  .garden-foot { margin-top: .65rem; padding-top: .55rem; }
+  .garden-key { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .2rem; }
+  .garden-key li { font-size: .8125rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .garden-key .plant-art { width: min(100%, 3.5rem); }
+  .garden-key b { display: block; }
+
+  .job-drawer[open] { height: 100vh; height: 100dvh; bottom: 0; overscroll-behavior: contain; border: 0; }
+  .job-drawer::backdrop { mask-image: none; }
+  .job-drawer > header { position: sticky; top: 0; z-index: 1; gap: .65rem; padding-block: .7rem .5rem; background: var(--surface); }
+  .job-drawer > header > div { min-width: 0; }
+  .job-drawer h2 { font-size: 1.35rem; }
+  .job-drawer .company-choice { margin: 0; }
+  .job-drawer :is(.company-choice, .pill, .choices button, .material-tools > button, .material-tools a, select, input), .screening-dialog :is(input, button) { min-height: 2.75rem; }
+  .job-drawer .material-tools a { align-content: center; }
+  .job-drawer .panel { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+  .screening-dialog input, .material-tools select { font-size: 1rem; }
+}
+@media (max-width: 22rem) {
+  .tracker-name { font-size: 1.4rem; }
+  .growth figcaption { max-width: 4.7rem; }
+  .tracker-name .demo-caption { font-size: .78rem; }
+  .tabs { display: grid; grid-template-columns: repeat(5, auto); gap: 0; }
+  .tabs button { min-width: 2.75rem; padding-inline: 0; font-size: .8125rem; white-space: normal; }
+  .daily-goal p { grid-column: 1 / -1; }
+  .day-queue-link { grid-area: 3 / 2; }
+  .queue-table tr[data-n] { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr); }
+  .garden-key { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: .5rem; }
+}
+@media (max-height: 31rem) and (max-width: 63.999rem) {
+  main#app { padding-top: .65rem; }
+  .job-drawer[open] { height: 100dvh; bottom: 0; }
+  .job-drawer > header { position: static; }
+  .job-drawer::backdrop { mask-image: none; }
+}
 </style>
 </head>
 <body>
@@ -1430,7 +1547,7 @@ function queueOrder(a, b) {
     || byTotal(a, b);
 }
 // Що лишається відкритим між перемальовуваннями.
-const ui = { tab: -1, open: new Set(), focus: null, drawer: null, last: "" };
+const ui = { tab: -1, open: new Set(), gardenExpanded: false, focus: null, drawer: null, last: "" };
 
 function treeCanRefresh() {
   return !document.hidden && location.hash === "#today" && !document.querySelector("dialog[open]")
@@ -1778,6 +1895,7 @@ function section(s, i) {
 }
 
 const entryLabels = ["Стоп за вимогами", "Є бар’єр", "Є нюанс", "Вимоги виконано"];
+const mobileLabel = text => el("span", { class: "queue-mobile-label", "aria-hidden": "true", text });
 function tableHead(columns) {
   return el("thead", {}, el("tr", {}, ...columns.map(c => el("th", { scope: "col", text: c,
     title: c === "Метч" ? "Збіг досвіду й вимог до конкретної ролі" : null }))));
@@ -1860,7 +1978,6 @@ function queueWorkspace(jobs, openJob) {
     const plan = queuePlan(j);
     const growth = !plan.label && growthOpportunity(j);
     const rankLabel = plan.label || (growth ? "Є куди рости" : { A: "Високий", B: "Середній", C: "Низький" }[j.priority]);
-    const mobileLabel = text => el("span", { class: "queue-mobile-label", "aria-hidden": "true", text });
     const scoreCell = el("td", { class: "queue-match", "data-entry": j.scores?.entry }, mobileLabel("Метч"));
     if (j.scores) scoreCell.append(el("strong", { text: `${match(j)}%` }),
       el("small", { text: entryLabels[j.scores.entry], title: j.blocker || j.fit }));
@@ -2053,7 +2170,14 @@ function applicationGarden(applied, totals, onOpen) {
       el("p", { text: applied.length ? "Кожна рослина — окремий відгук. Натисни на неї, щоб відкрити картку." :
         "Коли позначиш перший відгук як поданий, тут з’явиться насінина з назвою компанії." })));
   if (!applied.length) return garden;
-  const beds = el("div", { class: "garden-beds" });
+  const beds = el("div", { class: "garden-beds", id: "application-plants" });
+  const toggle = el("button", { type: "button", class: "garden-toggle", "aria-controls": beds.id });
+  function updateToggle() {
+    toggle.setAttribute("aria-expanded", String(ui.gardenExpanded));
+    toggle.textContent = ui.gardenExpanded ? "Згорнути рослини" : `Показати рослини (${applied.length})`;
+  }
+  toggle.onclick = () => { ui.gardenExpanded = !ui.gardenExpanded; updateToggle(); };
+  updateToggle();
   let plots;
   // Keep all plots on one baseline. Leave room above ground as the tallest tree grows.
   const tallest = Math.max(...applied.map(job => job.result === "офер" ? 5 : stageIdx(job)));
@@ -2095,7 +2219,7 @@ function applicationGarden(applied, totals, onOpen) {
     key.append(el("li", { class: count ? "reached" : "unreached" }, applicationPlant(stage, result, 0),
       el("span", {}, label, " ", el("b", { text: String(count) }))));
   });
-  garden.append(beds, el("div", { class: "garden-foot" }, el("small", { text: "Дійшли до етапу або далі" }), key));
+  garden.append(toggle, beds, el("div", { class: "garden-foot" }, el("small", { text: "Дійшли до етапу або далі" }), key));
   return garden;
 }
 
@@ -3032,8 +3156,8 @@ function closedTable(jobs, openJob) {
       const heading = el("tr", { class: "queue-day" }, el("th", { colspan: columns.length, scope: "rowgroup" },
         label, el("small", { text: items.length })));
       const rows = items.map(j => jobTableRow(j, openJob, "",
-        el("td", { text: j.stage === "у черзі" ? "До подачі" : j.stage[0].toUpperCase() + j.stage.slice(1) }),
-        el("td", {}, el("time", { datetime: j.updated, text: shortY(j.updated) }))));
+        el("td", {}, mobileLabel(columns[2]), j.stage === "у черзі" ? "До подачі" : stageName(j.stage)),
+        el("td", {}, mobileLabel(columns[3]), el("time", { datetime: j.updated, text: shortY(j.updated) }))));
       return [el("tbody", {}, heading, ...rows)];
     }));
   }
@@ -3130,7 +3254,12 @@ function render(jobs, errors = [], prep = [], treePicks = {}) {
       : t.closed && items.length ? [closedTable(items, openJob)]
       : items.length ? items.map(t.row) : [el("p", { class: "empty", text: t.empty })]));
   };
-  buttons.forEach((b, i) => b.addEventListener("click", () => { show(i); showGardenGrowth(); }));
+  buttons.forEach((b, i) => b.addEventListener("click", () => {
+    const changed = ui.tab !== i;
+    show(i);
+    if (changed) document.getElementById("app").scrollTop = 0;
+    showGardenGrowth();
+  }));
   show(ui.tab);
 
   const funnel = STAGES.slice(1).map((stage, index) => ({
