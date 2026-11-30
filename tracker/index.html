@@ -92,18 +92,23 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .list { border: 1px solid var(--line); border-radius: var(--panel-radius); overflow: hidden; }
 .list details + details { border-top: 1px solid var(--panel-divider); }
 .list > details[open] { background: var(--inset-fill); }
-.list summary:not(:where(.task-results summary)) {
-  display: grid; grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 15rem) 1rem; gap: .25rem 1rem; align-items: center;
-  padding: .875rem 1.25rem; cursor: pointer; list-style: none;
+.select-control, summary { position: relative; --arrow-space: 2.125rem; }
+.select-control { display: inline-flex; align-items: center; max-width: 100%; }
+summary { display: block; list-style: none; cursor: pointer; padding-inline-end: var(--arrow-space); }
+summary::-webkit-details-marker { display: none; }
+.select-control::after, summary::after {
+  content: ""; box-sizing: content-box; position: absolute; top: 50%; inset-inline-end: .875rem;
+  width: .375rem; height: .375rem; border: solid var(--muted); border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg); pointer-events: none;
 }
-.list summary:not(:where(.task-results summary))::-webkit-details-marker { display: none; }
+.select-control::after { inset-inline-end: calc(.875rem + 1px); }
+:is(details[open] > summary, .select-control:has(> select:open))::after { transform: translateY(-30%) rotate(-135deg); }
+@media (prefers-reduced-motion: no-preference) { summary::after { transition: transform .15s; } }
+.list > details > summary {
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 15rem); gap: .25rem 1rem; align-items: center;
+  padding: .875rem var(--arrow-space) .875rem 1.25rem;
+}
 .list summary:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
-.list summary:not(:where(.task-results summary))::after {
-  content: ""; width: .5rem; height: .5rem; justify-self: end; transform: rotate(45deg); transition: transform .15s;
-  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
-}
-.list details[open] > summary::after { transform: rotate(-135deg); }
-@media (prefers-reduced-motion: reduce) { .list summary:not(:where(.task-results summary))::after { transition: none; } }
 .num { color: var(--muted); font-variant-numeric: tabular-nums; }
 .since { display: grid; justify-self: start; padding: .1875rem .5rem; border-radius: 8px; color: var(--muted); font-size: .8125rem; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .since b { font-weight: 500; }
@@ -302,9 +307,7 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .job-card.is-dragging { opacity: .45; cursor: grabbing; }
 .lane.drop-target { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
 .job-history { margin: .875rem 0; border-block: 1px solid var(--line); }
-.panel .job-history > summary { display: list-item; list-style: disclosure-closed inside; padding: .625rem 0; color: var(--ink); font: 500 .9375rem/1.4 var(--body); cursor: pointer; }
-.panel .job-history[open] > summary { list-style-type: disclosure-open; }
-.panel .job-history > summary::after { content: none; }
+.panel .job-history > summary { padding-block: .625rem; color: var(--ink); font: 500 .9375rem/1.4 var(--body); }
 .job-history time { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .job-history ol { margin: 0 0 .75rem; padding-left: 1.35rem; }
 .job-history li + li { margin-top: .5rem; }
@@ -340,9 +343,8 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .errors ul { margin: .5rem 0 0; padding-left: 1.125rem; }
 
 @media (max-width: 640px) {
-  .list summary:not(:where(.task-results summary)) { grid-template-columns: 1.75rem minmax(0, 1fr) 1rem; }
+  .list > details > summary { grid-template-columns: 1.75rem minmax(0, 1fr); }
   .state { grid-column: 2; grid-row: 2; }
-  .list summary:not(:where(.task-results summary))::after { grid-column: 3; grid-row: 1; }
   .panel { padding-left: 1.25rem; }
   .panel dl { grid-template-columns: 1fr; gap: 0; }
   .panel dd { margin-bottom: .625rem; }
@@ -354,11 +356,10 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .queue-scopes small { margin-left: .35rem; font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .queue-scopes button, .queue-scopes button[aria-pressed="true"] { border: 0; border-radius: 0; padding: .35rem .5rem; background: none; color: var(--muted); }
 .queue-scopes button[aria-pressed="true"] { color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px currentColor; }
-.queue-sort { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .8125rem; }
+.queue-sort { gap: .5rem; color: var(--muted); font-size: .8125rem; }
 .queue-order-note { margin: 0; padding: 0 1.25rem .75rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
 .queue-filters { position: relative; }
-.list .queue-filters > summary { display: flex; gap: .6rem; align-items: center; padding: .25rem .75rem; }
-.list .queue-filters > summary::after { width: .375rem; height: .375rem; }
+.queue-filters > summary { padding: .25rem var(--arrow-space) .25rem .875rem; }
 .queue-filter-body { position: absolute; z-index: 2; inset: calc(100% + .5rem) 0 auto auto; width: min(22rem, 85vw); padding: 1rem; display: grid; gap: 1rem; border: 1px solid var(--line); border-radius: var(--panel-radius); box-shadow: 0 .5rem 1.5rem color-mix(in srgb, var(--ink) 12%, transparent); }
 .queue-filter-body fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
 .queue-filter-body legend { padding: 0; margin-bottom: .45rem; color: var(--muted); font: var(--job-caption); }
@@ -377,7 +378,12 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .queue-clear:enabled:hover { text-decoration: underline; }
 .queue-clear:disabled { opacity: .5; cursor: default; }
 .queue-scroll { overflow-x: auto; border-radius: 0 0 var(--panel-radius) var(--panel-radius); }
-.job-table { width: 100%; min-width: 51rem; border-collapse: collapse; table-layout: fixed; text-align: start; }
+.job-table {
+  --job-company: 500 1rem/1.4 var(--body);
+  --job-role: 400 .9375rem/1.5 var(--body);
+  --job-detail: 400 .8125rem/1.45 var(--body);
+  width: 100%; min-width: 51rem; border-collapse: collapse; table-layout: fixed; text-align: start;
+}
 .job-table th, .job-table td { padding: .8rem .875rem; text-align: start; overflow-wrap: anywhere; }
 .job-table th:first-child, .job-table td:first-child { padding-left: 1.5rem; }
 .job-table thead th { padding-top: .55rem; padding-bottom: .55rem; border-block: 1px solid var(--panel-divider); background: var(--band); color: var(--muted); font-size: .8125rem; font-weight: 500; }
@@ -386,28 +392,27 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .queue-table thead th:nth-child(4) { width: 8.75rem; }
 .queue-table thead th:nth-child(5) { width: 6.5rem; }
 .queue-table thead th:last-child { width: 14.75rem; }
-.queue-table td { vertical-align: top; }
+.queue-table td { vertical-align: top; padding-block: 1.75rem; }
 .queue-table tbody tr[data-n]:nth-child(even) { background: var(--inset-fill); }
 .job-table tbody tr[data-n] { cursor: pointer; }
 .job-table tbody tr[data-n]:is(:hover, :focus-within) { background: var(--band); }
 .job-table tbody tr + tr { border-top: 1px solid var(--panel-divider); }
 .job-table td { font-size: .9375rem; line-height: 1.45; }
-.queue-company strong { font: var(--job-company); }
-.queue-match strong { font-weight: 600; }
-.job-table td > small { display: block; color: var(--muted); font-size: .8125rem; }
+.queue-company strong { display: block; font: var(--job-company); }
+.job-table td > small { display: block; color: var(--muted); font: var(--job-detail); }
 .job-table .queue-company .wanted, .job-drawer .company-choice[aria-pressed="true"] { color: var(--favorite); font-weight: 600; }
-.job-table .queue-company .wanted { margin-top: .125rem; }
-.job-table .queue-match strong { font-size: 1.0625rem; }
-.job-table .queue-match[data-entry="2"] small { color: var(--met); }
+.job-table .queue-company .wanted { margin-top: .375rem; font: var(--job-caption); }
+.queue-match strong { display: block; font: 500 .9375rem/1.45 var(--body); font-variant-numeric: tabular-nums; }
+.queue-match strong + small { margin-top: .25rem; }
 .job-table .queue-match[data-entry="3"] small { color: var(--met); }
 .job-table .queue-match[data-entry="1"] small { color: var(--ink); font-weight: 500; }
 .job-table .queue-match[data-entry="0"] small { color: var(--blocked); font-weight: 600; }
 .queue-table tr:has(.role-choice[aria-pressed="true"]) > td:first-child { box-shadow: inset 3px 0 var(--selected); }
-.queue-match strong { font-variant-numeric: tabular-nums; }
-.job-table .since { display: inline-grid; gap: 0; padding: .1875rem .4rem; }
-.job-table .since:not(.new) { padding-left: 0; }
-.job-open { padding: 0; max-width: 100%; border: 0; background: none; color: var(--ink); text-align: start; font: var(--job-role); overflow-wrap: anywhere; cursor: pointer; }
-.job-open + small { margin-top: .25rem; }
+.job-table .since { display: inline-grid; gap: .125rem; padding: .1875rem .4rem; }
+.queue-table .since b { font-size: .875rem; }
+.queue-table .since small { font-size: .8125rem; }
+.job-open { display: block; padding: 0; max-width: 100%; border: 0; background: none; color: var(--ink); text-align: start; font: var(--job-role); text-wrap: balance; overflow-wrap: anywhere; cursor: pointer; }
+.job-open + small { margin-top: .375rem; }
 .job-open:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; }
 .role-choice { white-space: nowrap; }
 .queue-day th { background: var(--inset-fill); font-size: .875rem; font-weight: 500; }
@@ -455,17 +460,18 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
   .queue-filter-body { width: min(22rem, 100%); }
 }
 @media (max-width: 28rem) {
-  .queue-sort { flex: 1; min-width: 0; }
+  .queue-sort { flex: 1; min-width: min(100%, 12rem); }
   .queue-sort select { width: 100%; min-width: 0; }
   .queue-sort > span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 }
 .daily-goal p { font-variant-numeric: tabular-nums; }
 .daily-help { max-width: 46ch; margin-top: .65rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; text-wrap: pretty; }
 .job-actions { display: flex; flex-wrap: wrap; gap: .45rem .7rem; align-items: center; }
-.queue-actions { display: grid; grid-template-columns: max-content max-content; justify-content: start; align-items: center; gap: .125rem .625rem; }
+.queue-actions { display: grid; grid-template-columns: max-content minmax(0, 1fr); justify-items: start; align-items: center; gap: .375rem .75rem; }
+.queue-actions > span { grid-column: 1 / -1; font: var(--job-caption); color: var(--muted); }
 .queue-actions .record-application { grid-column: 1 / -1; justify-self: start; border-radius: .5rem; padding: .25rem .65rem; white-space: nowrap; }
-.queue-actions :is(.posting-action, .role-choice) { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.75rem; font: var(--job-caption); }
-.queue-actions .posting-action { padding: .15rem .125rem; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.queue-actions :is(a, .posting-action, .role-choice) { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.75rem; font: var(--job-caption); }
+.queue-actions a { color: var(--accent); text-underline-offset: .2em; white-space: nowrap; }
 .queue-actions .role-choice { padding: .15rem .125rem; border: 0; background: none; color: var(--muted); }
 .queue-actions .role-choice[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
 .role-choice[aria-pressed="true"] .job-icon { fill: currentColor; }
@@ -476,13 +482,17 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
   border-color: color-mix(in srgb, var(--met) 45%, transparent); font-weight: 500;
 }
 .record-application:hover { background: color-mix(in srgb, var(--met) 16%, transparent); }
-.growth-priority { color: var(--met); font-weight: 600; }
+.queue-table :is(.queue-priority, .growth-priority) { font-size: .875rem; }
+.queue-priority { color: var(--muted); }
+.growth-priority { color: var(--met); font-weight: 500; }
 @container (max-width: 58rem) {
   .queue-table { display: block; min-width: 0; }
   .queue-table[hidden] { display: none; }
   .queue-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .queue-table tbody { display: block; }
-  .queue-table tr { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, .95fr); gap: .25rem .75rem; align-items: start; padding: 1rem; }
+  .queue-toolbar { padding-inline: 1rem; }
+  .queue-order-note { padding-inline: 1rem; }
+  .queue-table tr { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, .95fr); gap: .5rem 1rem; align-items: start; padding: 1.5rem 1rem; }
   .queue-table td, .queue-table td:first-child { padding: 0; }
   .queue-table td:nth-child(1), .queue-table td:nth-child(2), .queue-table td:last-child { grid-column: 1 / -1; }
   .queue-mobile-label { display: block; color: var(--muted); font: var(--job-caption); margin: .5rem 0 .15rem; }
@@ -539,7 +549,7 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .task-tools input::placeholder { color: var(--muted); opacity: 1; }
 .task-results { overflow: auto; overscroll-behavior: contain; min-height: 0; padding: .4rem clamp(1rem, 3vw, 1.75rem) 1rem; }
 .task-results details + details { border-top: 1px solid var(--line); }
-.task-results summary { cursor: pointer; padding: .85rem .125rem; font-weight: 500; }
+.task-results summary { padding: .85rem var(--arrow-space) .85rem .125rem; font-weight: 500; }
 .task-results summary small { margin-left: .5rem; color: var(--muted); font-weight: 400; }
 .task-results ul { list-style: none; margin: 0 0 .6rem; padding: 0; }
 .task-results li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 1rem; padding: .7rem .5rem; line-height: 1.5; overflow-wrap: anywhere; }
@@ -676,7 +686,7 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 }
 .job-metrics small { display: block; margin-top: .25rem; }
 .salary-evidence { border-top: 1px solid var(--panel-divider); }
-.salary-evidence summary { padding: .55rem 1rem; color: var(--accent); font: var(--drawer-caption); cursor: pointer; }
+.salary-evidence summary { padding: .55rem var(--arrow-space) .55rem 1rem; color: var(--accent); font: var(--drawer-caption); }
 .salary-evidence p { margin: 0 1rem .7rem; max-width: 65ch; line-height: 1.55; text-wrap: pretty; }
 .salary-sources { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: 0 1rem .85rem; }
 .salary-sources a { color: var(--accent); font: var(--drawer-caption); text-underline-offset: .18em; }
@@ -706,6 +716,7 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
   border: 1px solid var(--control-edge); border-radius: .5rem; padding: .4rem .65rem; cursor: pointer;
 }
 .material-tools a { text-decoration: none; }
+.select-control > select { appearance: none; padding-inline: .875rem var(--arrow-space); max-width: 100%; }
 .material-tools :is(a, button, select):hover { border-color: var(--accent); color: var(--accent); }
 .material-tools .preview-toggle { padding-inline: .25rem; background: none; border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
 .letter-preview { margin: .25rem 0 0; padding: .9rem 1rem; background: var(--band); border-radius: .5rem; white-space: pre-wrap; line-height: 1.55; }
@@ -977,6 +988,7 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
     mask-image: linear-gradient(to bottom, black calc(100% - var(--course-ledge)), transparent calc(100% - var(--course-ledge) + 1rem));
   }
 }
+.queue-actions .posting-action { padding: .15rem .125rem; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; white-space: nowrap; }
 .demo-caption { display:block; margin-top:.4rem; font:500 .85rem/1.4 var(--body); letter-spacing:normal; }
 .demo-description { width: min(38rem, calc(100% - 2rem)); }
 .demo-description > h3 { margin:1.2rem 0 .2rem; }
@@ -1231,7 +1243,7 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
 
 <script src="./vacancies.js?v=3"></script>
 <script src="./preparation.js?v=3"></script>
-<script src="./demo.js?v=3"></script>
+<script src="./demo.js?v=4"></script>
 <script>
 const gardenEntrances = document.querySelectorAll("body > :is(.course-entrance, .worm-entrance)");
 function showGardenDialog(dialog) {
@@ -1356,6 +1368,7 @@ function rememberView() {
 }
 const companyKey = j => j.company.trim().toLowerCase().replace(/\s+/g, " ");
 const preferredNames = new Map(["Коло Орбіт", "Садометр"].map(name => [name.toLowerCase(), name]));
+const companyLogos = new Map([["коло орбіт", "orbits.svg"], ["садометр", "sadometr.svg"]]);
 function saveInterests(value) {
   try { localStorage.setItem("tochka-demo-v1-interests", JSON.stringify({ version: 4, companies: [...value.companies], roles: [...value.roles] })); } catch {}
 }
@@ -1419,6 +1432,11 @@ function queueOrder(a, b) {
 // Що лишається відкритим між перемальовуваннями.
 const ui = { tab: -1, open: new Set(), focus: null, drawer: null, last: "" };
 
+function treeCanRefresh() {
+  return !document.hidden && location.hash === "#today" && !document.querySelector("dialog[open]")
+    && !document.activeElement?.closest("textarea, input:not([type=checkbox]):not([type=button]), select, [contenteditable=true]");
+}
+
 function save(j, fields, focus = j.n) {
   const ifCurrent = Object.fromEntries(Object.keys(fields).map(key => [key, j[key] ?? ""]));
   return send(`/api/jobs/${j.n}`, { ...fields, ifCurrent }, focus);
@@ -1436,7 +1454,7 @@ function scheduleScreening(j, fields, focus = j.n) {
   const status = el("p", { role: "status", "aria-live": "polite" });
   const form = el("form", {},
     el("h2", { id: "screening-title", text: `Скринінг · ${j.company}` }),
-    el("p", { text: "Обери дату і час. Зустріч збережеться в цьому браузері." }),
+    el("p", { text: "Обери дату й час за Києвом. Зустріч збережеться в демці, а з картки її можна додати у свій Google Календар." }),
     el("div", { class: "meeting-grid" }, el("label", {}, "Дата", date), el("label", {}, "Час у Києві", time),
       el("label", {}, "Тривалість, хв", minutes)), status, el("footer", {}, cancel, submit));
   const dialog = el("dialog", { class: "screening-dialog", "aria-labelledby": "screening-title" }, form);
@@ -1479,13 +1497,27 @@ function meetingTime(j, compact = false) {
   return `${meetingDate.format(toDate(date))} о ${time} за Києвом`;
 }
 
+function demoCalendarLink(j) {
+  if (!j.screening) return null;
+  let start;
+  try { start = demoScreeningStart(j.screening.local); } catch { return null; }
+  const end = new Date(start.getTime() + j.screening.minutes * 60000);
+  const stamp = date => date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const query = new URLSearchParams({
+    action: "TEMPLATE", text: `Скринінг · ${j.company} · ${j.role}`,
+    dates: stamp(start) + "/" + stamp(end), ctz: "Europe/Kyiv"
+  });
+  return el("a", { class: "pill", href: "https://calendar.google.com/calendar/render?" + query,
+    target: "_blank", rel: "noopener", text: "Додати у свій Google Календар" });
+}
+
 function meetingDetails(j) {
   if (!j.screening && j.stage !== "скринінг") return null;
   const edit = el("button", { type: "button", class: "pill", text: j.screening ? "Змінити час" : "Запланувати" });
   edit.onclick = () => scheduleScreening(j, { stage: "скринінг" });
   return el("div", {}, j.screening && `${meetingTime(j)} · ${j.screening.minutes} хв`,
     el("div", { class: "meeting-actions" },
-      j.screening?.url && el("a", { class: "pill", href: j.screening.url, target: "_blank", rel: "noopener", text: "Відкрити в календарі" }),
+      demoCalendarLink(j),
       j.stage === "скринінг" && edit));
 }
 
@@ -1551,12 +1583,46 @@ function jobHistory(j) {
 }
 
 // Older entries may predate saved letters. Offer a clearly marked draft in either language.
+const demoLetterCases = {
+  automation: [
+    "Для навчальної майстерні я з’єднала форму запису з календарем. Перевірила новий запис, повторне надсилання форми й перенесення заняття на інший день.",
+    "I connected a workshop booking form to a calendar. I tested a new booking, a repeated form submission, and moving a class to another day."
+  ],
+  builder: [
+    "Для аудіошколи я зібрала пошук за розшифровками уроків. Разом із редакторкою перевірила, чи веде відповідь до потрібного уривка і що бачить слухачка, коли відповіді в курсі немає.",
+    "I built a search tool for audio lessons. An editor and I checked whether the results led to the right clip. We also tested questions the course could not answer."
+  ],
+  data: [
+    "У навчальній майстерні я прогнозувала, скільки місць на заняттях займуть. Порівняла модель із результатом попереднього тижня й показала, у які години вона найчастіше помилялася.",
+    "I worked on a forecast for class bookings. I compared it with the previous week and showed which time slots had the biggest errors."
+  ],
+  operations: [
+    "Я допомагала адміністраторам майстерні переносити заняття. Після першого тижня змінила форму так, щоб було видно, хто з відвідувачів іще чекає на відповідь.",
+    "I helped workshop staff reschedule classes. After the first week, I changed the form so the team could see who was still waiting for a reply."
+  ],
+  design: [
+    "Я перевіряла форму реєстрації на заняття з клавіатури. Після помилки фокус повертався на початок сторінки. Я описала проблему й повторно пройшла форму після виправлення.",
+    "I tested a class registration form with a keyboard. After an error, focus jumped to the top of the page. I reported the issue and tested the form again after the fix."
+  ]
+};
+
+function demoResumeVariant(j) {
+  return Object.hasOwn(demoLetterCases, j.resumeVariant) ? j.resumeVariant : "automation";
+}
+
 function draftLetter(j, lang) {
-  if (lang === "en") return "Hi " + j.company + " team!\n\nI’m interested in the " + j.role + " role. I can share a short project and explain how I tested it. I’d like to hear more about the first task on your team.";
-  return "Вітаю, командо " + j.company + "!\n\nМене зацікавила роль «" + j.role + "». Особливо цікаве ваше завдання — " + j.task.charAt(0).toLowerCase() + j.task.slice(1) + " Буду рада показати короткий приклад своєї роботи й обговорити перші кроки на цій посаді.";
+  const example = demoLetterCases[demoResumeVariant(j)];
+  return lang === "en"
+    ? `Hi ${j.company} team!\n\nI’m interested in the ${j.role} role. ${example[1]}`
+    : `Вітаю, командо ${j.company}!\n\nМене зацікавила роль «${j.role}». ${example[0]}`;
 }
 
 function applicationMaterials(j) {
+  const variant = demoResumeVariant(j);
+  const links = ["pdf", "docx"].map(ext => el("a", {
+    href: `./formats/${variant}.${ext}`, download: `Olesia_Luhova_${variant}.${ext}`,
+    "aria-label": `Завантажити резюме ${ext.toUpperCase()}`, text: ext.toUpperCase()
+  }));
   const saved = j.coverLetter?.trim();
   const language = !saved && el("select", { "aria-label": "Мова чернетки" },
     el("option", { value: "uk", text: "Українська" }), el("option", { value: "en", text: "English" }));
@@ -1592,9 +1658,9 @@ function applicationMaterials(j) {
   return el("section", { class: "application-materials", "aria-label": "Матеріали для відгуку" },
     el("h3", { text: "Матеріали для відгуку" }),
     el("div", { class: "material-row" }, label("Резюме", j.resumeSent === false ? "Ще не надсилала" : "Приклад для цієї ролі"),
-      el("div", { class: "material-tools" }, el("a", { href:"./cv.html?role=" + encodeURIComponent(j.resumeVariant || "automation"), target:"_blank", rel:"noopener", text:"Переглянути" }))),
+      el("div", { class: "material-tools" }, ...links, el("a", { href: "./cv.html?role=" + variant, target: "_blank", rel: "noopener", text: "Переглянути" }))),
     el("div", { class: "material-row" }, label("Супровідний лист", saved ? "Під цю вакансію" : "Чернетка за типом ролі"),
-      el("div", { class: "material-tools" }, language, toggle, copy)), preview, feedback);
+      el("div", { class: "material-tools" }, language && el("span", { class: "select-control" }, language), toggle, copy)), preview, feedback);
 }
 
 function jobOverview(j) {
@@ -1616,6 +1682,7 @@ function jobOverview(j) {
 }
 
 function postingLink(j, compact = false) {
+  if (j.url && j.retiredPostingUrls?.includes(j.url)) return el("span", { text: "За посиланням уже інша посада" });
   return demoDescription(j, compact);
 }
 
@@ -1800,7 +1867,7 @@ function queueWorkspace(jobs, openJob) {
     else scoreCell.append(el("small", { text: "Ще не оцінено" }));
     const sortedValue = view.sort === "total" && j.scores ? `Загальна оцінка ${total(j)}%` : "";
     return jobTableRow(j, openJob, sortedValue, scoreCell,
-      el("td", { class: growth ? "growth-priority" : null }, mobileLabel("Пріоритет"), rankLabel),
+      el("td", { class: growth ? "growth-priority" : "queue-priority" }, mobileLabel("Пріоритет"), rankLabel),
       el("td", {}, mobileLabel("У мережі з"), since(j)), el("td", {}, el("div", { class: "queue-actions" },
         appliedButton(j), postingLink(j, true), choose)));
   }
@@ -1813,10 +1880,12 @@ function queueWorkspace(jobs, openJob) {
     if (!companyList.hidden) companyList.replaceChildren(...[...interests.companies].sort((a,b) => a.localeCompare(b,"uk")).map(key => {
       const roles = jobs.filter(j => companyKey(j) === key);
       const name = preferredNames.get(key) || roles[0]?.company || key;
+      const logo = companyLogos.get(key);
       const count = roles.filter(shown).length;
       const label = `${count} ${plural(count, "вакансія", "вакансії", "вакансій")} у цьому перегляді`;
       return el("li", { title: `${name} · ${label}` },
-        name,
+        logo ? el("span", { class: "brand-mark", "data-brand": key },
+          el("img", { src: "./company-logos/" + logo, alt: name, class: "mono-logo" })) : name,
         el("small", { text: count, "aria-label": label }));
     }));
     for (const [scope, count] of counts) {
@@ -1850,7 +1919,7 @@ function queueWorkspace(jobs, openJob) {
   }
   refresh();
   const workspace = el("div", { class: "queue-workspace" }, el("p", { id: "queue-feedback", role: "status", tabindex: "-1" }), el("div", { class: "queue-toolbar" }, scopes,
-    el("div", { class: "queue-controls" }, el("label", { class: "queue-sort" }, el("span", { text: "Сортування" }), sort), filters)),
+    el("div", { class: "queue-controls" }, el("label", { class: "queue-sort select-control" }, el("span", { text: "Сортування" }), sort), filters)),
     orderNote, active, companyList,
     el("div", { class: "queue-scroll" }, table, empty));
   workspace.addEventListener("interests-changed", refresh);
@@ -3115,6 +3184,7 @@ const setGardenProgress = dailyGarden();
 load();
 window.setInterval(() => {
   if (!document.hidden && !document.querySelector(".screening-dialog[open]") && kyivDay.format(new Date()) !== todayISO) location.reload();
+  else if (treeCanRefresh()) load(true);
 }, 60000);
 function refreshInterests() {
   document.querySelectorAll(".queue-workspace, .closed-table, .company-choice").forEach(node => node.dispatchEvent(new Event("interests-changed")));
@@ -3122,7 +3192,8 @@ function refreshInterests() {
 window.addEventListener("storage", e => {
   if (e.key === "tochka-demo-v1-day" || e.key === demoStore || e.key === null) {
     if (kyivDay.format(new Date()) !== todayISO) return;
-    ui.last = ""; load();
+    if (e.key !== demoStore) ui.last = "";
+    load();
   }
   if (e.key !== "tochka-demo-v1-interests" && e.key !== null) return;
   interests = loadInterests();

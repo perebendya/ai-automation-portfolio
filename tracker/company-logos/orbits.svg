@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="32" viewBox="0 0 122 32">
+  <g fill="none" stroke="#e4f6ed" stroke-width="1.7">
+    <circle cx="15" cy="16" r="7.8"/>
+    <ellipse cx="15" cy="16" rx="13" ry="4.6" transform="rotate(-32 15 16)"/>
+  </g>
+  <circle cx="24" cy="9" r="2" fill="#e4f6ed"/>
+  <text x="34" y="21" fill="#e4f6ed" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Коло Орбіт</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="113" height="32" viewBox="0 0 113 32">
+  <g fill="none" stroke="#e4f6ed" stroke-linecap="round" stroke-width="1.8">
+    <path d="M13 27V15C13 7 19 5 25 4c0 8-4 13-12 13M13 21C7 21 4 16 4 11c5 0 9 3 9 9"/>
+    <path d="m13 17 8-9M2 27h22"/>
+  </g>
+  <text x="32" y="21" fill="#e4f6ed" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Садометр</text>
+</svg>

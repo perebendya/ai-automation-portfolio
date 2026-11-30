@@ -1,7 +1,11 @@
 // Fictional application data. Progress is stored only in the visitor's browser.
 const demoStore = "tochka-demo-v1-state";
 const demoCatalogueVersion = 3;
+const demoEditFields = ["stage", "result", "applied", "updated", "next"];
+const demoResumeVariants = new Set(["automation", "builder", "data", "operations", "design"]);
+const demoISODate = /^\d{4}-\d{2}-\d{2}$/;
 let demoState;
+let demoStorageFallback = false;
 
 function demoDate(offset) {
   const date = new Date(today);
@@ -39,19 +43,25 @@ function buildDemoJob(listing) {
 
 function newDemo() {
   return {catalogueVersion: demoCatalogueVersion, jobs: demoVacancies.map(buildDemoJob), prep: demoPreparation(),
-    goal: {date: demoDate(7), target: 25, slots: []}};
+    goal: {date: demoDate((7 - today.getDay()) % 7), target: 25, slots: []}};
 }
 
-function saveDemoState(state) {
+function saveDemoState(state, previous) {
   demoState = state;
-  try { localStorage.setItem(demoStore, JSON.stringify(state)); } catch { /* In-memory progress remains available. */ }
+  const current = JSON.stringify(state);
+  if (current === previous || demoStorageFallback) return;
+  try { localStorage.setItem(demoStore, current); } catch { demoStorageFallback = true; }
 }
 
 function readDemoState() {
-  let state;
-  try { state = JSON.parse(localStorage.getItem(demoStore)); } catch {}
-  if (!Array.isArray(state?.jobs) || !Array.isArray(state.prep)) return demoState || newDemo();
-  if (state.catalogueVersion === demoCatalogueVersion) return state;
+  if (demoStorageFallback) return {state: demoState || newDemo(), previous: null};
+  let previous, state;
+  try {
+    previous = localStorage.getItem(demoStore);
+    state = JSON.parse(previous);
+  } catch {}
+  if (!Array.isArray(state?.jobs) || !Array.isArray(state.prep)) return {state: newDemo(), previous};
+  if (state.catalogueVersion === demoCatalogueVersion) return {state, previous};
   const fresh = newDemo();
   const savedJobs = new Map(state.jobs.map(job => [job.n, job]));
   for (const job of fresh.jobs) {
@@ -61,7 +71,7 @@ function readDemoState() {
     for (const key of ["stage","result","applied","updated","added","posted","firstSeen","next","history","screening"]) {
       if (Object.hasOwn(saved, key)) job[key] = saved[key];
     }
-    if (!saved.screening && saved.stage !== "скринінг") delete job.screening;
+    if (!Object.hasOwn(saved, "screening") && saved.stage !== "скринінг") delete job.screening;
     job.notes = [...new Set([...(saved.notes || []), ...job.notes])];
     savedJobs.delete(job.n);
   }
@@ -81,33 +91,66 @@ function readDemoState() {
     if (match) (match.items ||= []).push(...retained);
     else fresh.prep.push({...section, items: retained});
   }
-  return fresh;
+  if (Array.isArray(state.goal?.slots) && demoISODate.test(state.goal.date)) fresh.goal = state.goal;
+  return {state: fresh, previous};
 }
 
-function demoPlan() {
-  const goal = demoState.goal;
-  const picks = demoState.jobs.filter(job => job.recommendation &&
-    (job.applied || (job.stage === "у черзі" && !job.result && queuePlan(job).rank === 1)))
-    .map(job => ({n: job.n, why: job.recommendation}));
-  const submitted = demoState.jobs.filter(job => job.applied && job.applied <= goal.date)
-    .sort((a, b) => a.applied.localeCompare(b.applied) || a.n - b.n).map(job => job.n);
-  const waiting = picks.filter(p => !submitted.includes(p.n)).slice(0, Math.max(0, goal.target - submitted.length));
-  const visible = new Set([...submitted, ...waiting.map(p => p.n)]);
-  const slots = Array.from({length: goal.target}, (_, i) => visible.has(goal.slots[i]) ? goal.slots[i] : null);
-  function place(n, index) { if (index >= 0 && !slots.includes(n)) slots[index] = n; }
-  for (const {n} of picks) if (visible.has(n)) place(n, slots.indexOf(null));
-  for (const n of submitted) place(n, slots.lastIndexOf(null));
-  goal.slots = slots;
-  return {picks, goal};
+function demoPlan(state) {
+  const first = state.goal;
+  const second = kyivDay.format(new Date()) > first.date;
+  const secondDate = new Date(first.date + "T00:00:00Z");
+  secondDate.setUTCDate(secondDate.getUTCDate() + 7);
+  const date = second ? secondDate.toISOString().slice(0, 10) : first.date;
+  const target = second ? first.target * 2 : first.target;
+  const jobs = state.jobs.filter(job => !Object.hasOwn(job, "duplicateOf"));
+  const applied = jobs.filter(job => job.applied && job.applied <= date)
+    .sort((a, b) => a.applied.localeCompare(b.applied) || a.n - b.n);
+  const submitted = new Set(applied.map(job => job.n));
+  const ranked = jobs.filter(job => {
+    if (!job.recommendation?.trim() || job.focus !== true || !job.coverLetter?.trim()
+        || !demoResumeVariants.has(job.resumeVariant)) return false;
+    return submitted.has(job.n) || (job.stage === "у черзі" && !job.result
+      && ["A", "B"].includes(job.priority) && job.scores?.entry > 0
+      && !/^(пропустити|відкласти|не пода)/iu.test((job.next || "").trim()));
+  }).sort((a, b) => Number(b.kind === "технічна") - Number(a.kind === "технічна"));
+  const queued = ranked.filter(job => !submitted.has(job.n)).slice(0, Math.max(0, target - submitted.size));
+  const visible = new Set([...submitted, ...queued.map(job => job.n)]);
+  const placed = new Set();
+  const slots = Array.from({length: target}, (_, i) => {
+    const n = first.slots[i];
+    if (!visible.has(n) || placed.has(n)) return null;
+    placed.add(n);
+    return n;
+  });
+  const free = slots.flatMap((n, i) => n === null ? [i] : []);
+  for (const {n} of ranked) {
+    if (free.length && visible.has(n) && !placed.has(n)) {
+      slots[free.shift()] = n;
+      placed.add(n);
+    }
+  }
+  for (const {n} of applied) if (free.length && !placed.has(n)) slots[free.pop()] = n;
+  first.slots = slots;
+  return {picks: ranked.map(job => ({n: job.n, why: job.recommendation})), goal: {date, target, slots}};
 }
 
-function renderDemo() {
-  const tree = demoPlan();
-  saveDemoState(demoState);
+function renderDemo(state, previous, refresh = false) {
+  const tree = demoPlan(state);
+  saveDemoState(state, previous);
   const course = {title: "Системний дизайн", links: [{label: "Про приватний курс", url: "./architecture/"}]};
-  render(demoState.jobs, [], [...demoState.prep, course], tree);
+  const prep = [...state.prep, course];
+  const current = JSON.stringify([state.jobs, prep, tree]);
+  if (!refresh && current === ui.last) return;
+  ui.last = current;
+  render(state.jobs, [], prep, tree);
 }
-function load() {
+
+function withDemoState(action) {
+  // Keep the read, mutation and commit together when different tabs write at the same time.
+  return navigator.locks ? navigator.locks.request(demoStore, action) : action();
+}
+
+async function load(background = false, force = false) {
   if (typeof demoPreparation !== "function") {
     // A cached pre-v3 page did not request the new preparation catalogue.
     const url = new URL(location.href);
@@ -119,68 +162,156 @@ function load() {
     }
     return;
   }
-  demoState = readDemoState();
-  renderDemo();
+  const canRefresh = () => force || (background ? treeCanRefresh() : !document.querySelector(".screening-dialog[open], .task-picker[open]")
+    && !document.activeElement?.closest("textarea, input:not([type=checkbox]):not([type=button]), select, [contenteditable=true]"));
+  if (!canRefresh()) return;
+  return withDemoState(() => {
+    if (!canRefresh()) return;
+    const {state, previous} = readDemoState();
+    renderDemo(state, previous);
+  });
 }
 
-function completeDemoTask(items, text) {
-  const normalize = s => s.trim().replace(/\s+/g, " ").toLowerCase();
-  const matches = items.filter(item => normalize(item.text) === normalize(text));
-  let item = matches.find(i => i.doneOn === todayISO) || matches.find(i => !i.done && (!i.startOn || i.startOn <= todayISO));
+function completeDemoTask(prep, items, payload, day) {
+  if (typeof payload?.text !== "string") throw new Error("вкажи назву виконаної справи");
+  const normalize = text => text.trim().replace(/\s+/g, " ");
+  const text = normalize(payload.text);
+  if (!text || [...text].length > 300) throw new Error("назва справи має містити від 1 до 300 символів");
+  const name = text.toLowerCase();
+  const matches = items.filter(item => normalize(item.text).toLowerCase() === name);
+  if (matches.some(item => item.doneOn === day)) return;
+  let item = matches.find(i => !i.done && (!i.startOn || i.startOn <= day));
   if (!item) {
-    let section = demoState.prep.find(s => s.title === "Позапланові справи");
-    if (!section) { section = {title: "Позапланові справи", items: []}; demoState.prep.push(section); }
-    item = {id: "extra-" + crypto.randomUUID(), text, endOn: todayISO};
+    let section = prep.find(s => s.title === "Позапланові справи");
+    if (!section) { section = {title: "Позапланові справи", items: []}; prep.push(section); }
+    item = {id: "extra-" + crypto.randomUUID(), text, endOn: day};
     section.items.push(item);
   }
-  Object.assign(item, {done: true, doneOn: todayISO});
+  Object.assign(item, {done: true, doneOn: day});
 }
 
-function send(path, payload, focus = null, onError = null) {
-  demoState = readDemoState();
-  const items = demoState.prep.flatMap(s => s.items || []);
-  if (path === "/api/day-completions") {
-    completeDemoTask(items, payload.text.trim());
-  } else if (path.startsWith("/api/prep/")) {
-    const item = items.find(item => item.id === path.split("/").pop());
-    if (!item) return false;
-    if (item.done !== payload.done) {
-      item.done = payload.done;
-      if (item.done) item.doneOn = todayISO;
-      else delete item.doneOn;
-    }
-  } else {
-    const job = demoState.jobs.find(j => j.n === Number(path.split("/").pop()));
-    if (!job) return false;
-    const stale = Object.entries(payload.ifCurrent || {}).some(([k,v]) => (job[k] ?? "") !== v)
-      || (Object.hasOwn(payload, "ifScreening") && JSON.stringify(job.screening || null) !== JSON.stringify(payload.ifScreening));
-    if (stale) {
-      const message = "Картку змінили в іншій вкладці. Перевір наступний крок і спробуй ще раз.";
-      if (onError) onError(message, true); else alert(message);
-      renderDemo();
-      return false;
-    }
-    const changes = {};
-    for (const field of ["stage","result","applied","next","updated"]) {
-      if (field in payload && job[field] !== payload[field]) {
-        changes[field] = {from: job[field] || "", to: payload[field]};
-        job[field] = payload[field];
-      }
-    }
-    if (payload.screening && JSON.stringify(job.screening) !== JSON.stringify(payload.screening)) {
-      const label = s => s ? s.local.replace("T", " ") + " · " + s.minutes + " хв" : "";
-      changes.screeningTime = {from: label(job.screening), to: label(payload.screening)};
-      job.screening = payload.screening;
-    }
-    if (job.stage === "у черзі") delete job.screening;
-    if (Object.keys(changes).length) {
-      job.updated = todayISO;
-      job.history.push({at: new Date().toISOString(), changes});
-    }
+const demoKyivClock = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+
+function demoScreeningStart(local) {
+  if (typeof local !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local)) {
+    throw new Error("Вкажи дату та час у Києві.");
   }
-  ui.focus = focus;
-  renderDemo();
-  return true;
+  const wall = new Date(local + ":00Z");
+  if (!Number.isFinite(+wall) || wall.toISOString().slice(0, 16) !== local || local.startsWith("0000")) {
+    throw new Error("Перевір дату й час скринінгу.");
+  }
+  // Check the offsets on either side of the date to catch a repeated or skipped local hour.
+  const localTime = ms => {
+    const {year, month, day, hour, minute} = Object.fromEntries(demoKyivClock.formatToParts(ms).map(({type, value}) => [type, value]));
+    return `${year.padStart(4, "0")}-${month}-${day}T${hour}:${minute}`;
+  };
+  const nearby = [-86400000, 86400000].map(delta => +wall + delta);
+  const offsets = new Set(nearby.map(ms => Date.parse(localTime(ms) + ":00Z") - ms));
+  const matching = [...offsets].filter(offset => localTime(+wall - offset) === local);
+  if (matching.length !== 1) throw new Error("У Києві в цей час переводять годинник. Уточни годину зустрічі.");
+  return new Date(+wall - matching[0]);
+}
+
+function demoScreeningSlot(slot) {
+  if (typeof slot !== "object") throw new Error("Вкажи дату, час і тривалість скринінгу.");
+  const {local, minutes} = slot;
+  if (!Number.isInteger(minutes) || minutes < 5 || minutes > 240) throw new Error("Тривалість має бути від 5 до 240 хвилин.");
+  demoScreeningStart(local);
+  return {local, minutes};
+}
+
+class DemoConflict extends Error {}
+
+function editDemoJob(job, payload, at, day) {
+  const isRecord = value => !!value && typeof value === "object" && !Array.isArray(value);
+  if (!isRecord(payload)) throw new Error("потрібні дані картки");
+  const {ifCurrent = {}, ifScreening = null, screening = null, ...patch} = payload;
+  const fields = Object.entries(patch);
+  const validFields = entries => entries.every(([key, value]) => demoEditFields.includes(key) && typeof value === "string");
+  if (!fields.length || !validFields(fields) || fields.some(([, value]) => [...value].length > 500)) {
+    throw new Error("дозволені лише текстові поля: " + demoEditFields.slice().sort().join(", "));
+  }
+  if (!isRecord(ifCurrent) || !validFields(Object.entries(ifCurrent))) throw new Error("Некоректні попередні значення");
+  if (!job) throw new Error("немає запису");
+  if (Object.hasOwn(job, "duplicateOf")) throw new DemoConflict(`Цю публікацію об’єднано з карткою №${job.duplicateOf}.`);
+  const changes = Object.fromEntries(fields
+    .filter(([key, value]) => (key !== "updated" || fields.length === 1) && (job[key] ?? "") !== value)
+    .map(([key, value]) => [key, {from: job[key] ?? "", to: value}]));
+  const oldMeeting = job.screening;
+  let appointment;
+  if (screening !== null) {
+    if (patch.stage !== "скринінг") throw new Error("Час зустрічі можна вказати для етапу «скринінг».");
+    appointment = demoScreeningSlot(screening);
+  } else if (changes.stage?.to === "скринінг") {
+    throw new Error("Спочатку вкажи дату й час скринінгу.");
+  }
+  const sameSlot = oldMeeting && appointment && oldMeeting.local === appointment.local && oldMeeting.minutes === appointment.minutes;
+  if (!Object.keys(changes).length && (!appointment || sameSlot)) return;
+
+  const sameMeeting = !oldMeeting ? ifScreening === null : isRecord(ifScreening)
+    && Object.keys(ifScreening).length === Object.keys(oldMeeting).length
+    && Object.entries(oldMeeting).every(([key, value]) => ifScreening[key] === value);
+  if (Object.entries(ifCurrent).some(([key, value]) => (job[key] ?? "") !== value) || (appointment && !sameMeeting)) {
+    throw new DemoConflict("Картка вже змінилася. Перевір її поточний стан і повтори дію.");
+  }
+  const {stage, result, applied, updated} = {...job, updated: day, ...patch};
+  const results = ["", ...Object.keys(RESULT_KEY)];
+  if (!STAGES.includes(stage)) throw new Error("Невідомий етап.");
+  if (!results.includes(result)) throw new Error("Невідомий результат.");
+  if (!demoISODate.test(updated)) throw new Error("updated має бути датою РРРР-ММ-ДД");
+  if (stage === "у черзі" && (applied || !["", "закрита"].includes(result))) {
+    throw new Error("поки у черзі, applied порожнє, а result порожній або «закрита»");
+  }
+  if (stage !== "у черзі" && (!demoISODate.test(applied) || !result)) {
+    throw new Error("після подачі потрібні applied (РРРР-ММ-ДД) і result");
+  }
+  if (appointment && !sameSlot) {
+    const label = slot => slot ? slot.local.replace("T", " ") + " · " + slot.minutes + " хв" : "";
+    changes.screeningTime = {from: label(oldMeeting), to: label(appointment)};
+    job.screening = appointment;
+  }
+  Object.assign(job, {updated: day}, patch);
+  (job.history ||= []).push({at: at.toISOString(), changes});
+}
+
+async function send(path, payload, focus = null, onError = null) {
+  const error = await withDemoState(() => {
+    try {
+      const {state, previous} = readDemoState();
+      const at = new Date(), day = kyivDay.format(at);
+      if (path === "/api/day-completions" || path.startsWith("/api/prep/")) {
+        const items = state.prep.flatMap(s => s.items || []);
+        if (path === "/api/day-completions") {
+          completeDemoTask(state.prep, items, payload, day);
+        } else {
+          const item = items.find(item => item.id === path.slice("/api/prep/".length));
+          if (!item || typeof payload?.done !== "boolean") throw new Error("потрібен наявний пункт і done: true або false");
+          if (item.done !== payload.done) {
+            item.done = payload.done;
+            if (item.done) item.doneOn = day;
+            else delete item.doneOn;
+          }
+        }
+      } else {
+        const match = path.match(/^\/api\/jobs\/(\d+)$/);
+        if (!match) throw new Error("невідома дія");
+        editDemoJob(state.jobs.find(job => job.n === Number(match[1])), payload, at, day);
+      }
+      ui.focus = focus;
+      renderDemo(state, previous, true);
+      return null;
+    } catch (error) {
+      return error;
+    }
+  });
+  if (!error) return true;
+  const stale = error instanceof DemoConflict;
+  if (stale) await load(false, true);
+  if (onError) onError(error.message, stale);
+  else alert(stale ? error.message : "Не збережено: " + error.message);
+  return false;
 }
 
 function demoContact(job) {
