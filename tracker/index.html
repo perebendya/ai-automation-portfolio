@@ -847,6 +847,21 @@ main { max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .garden-world { position: relative; }
 .garden-terrain { filter: brightness(var(--terrain-light, 1)); }
 .garden-feeding { filter: brightness(calc(.36 + .64 * var(--terrain-light, 1))); }
+.bird-legs, .bird-flight-wing { transform-origin: 0 -9px; }
+.bird-head { transform-origin: 5px -12px; }
+.bird-tail { transform-origin: -6px -9px; }
+.bird-flight-wing { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-bird-pose="flight"] .bird-flight-wing { display: inline; animation: bird-wingbeat .16s ease-in-out infinite alternate; }
+  [data-bird-pose="flight"] .bird-legs { transform: rotate(48deg) scaleY(.65); }
+  [data-bird-pose="look"] .bird-head { animation: bird-look 3.8s ease-in-out infinite; }
+  [data-bird-pose="preen"] .bird-head { animation: bird-preen 3.2s ease-in-out infinite; }
+  :is([data-bird-pose="look"], [data-bird-pose="preen"]) .bird-tail { animation: bird-tail-flick 2.7s ease-in-out infinite; }
+  @keyframes bird-wingbeat { from { transform: scaleY(1) rotate(-9deg); } to { transform: scaleY(-.55) rotate(10deg); } }
+  @keyframes bird-look { 0%, 33%, 65%, 100% { transform: rotate(0); } 12%, 25% { transform: rotate(-17deg); } 74%, 88% { transform: rotate(15deg); } }
+  @keyframes bird-preen { 0%, 26%, 82%, 100% { transform: rotate(0); } 46%, 66% { transform: rotate(54deg); } 56% { transform: rotate(36deg); } }
+  @keyframes bird-tail-flick { 0%, 44%, 62%, 100% { transform: rotate(0); } 52% { transform: rotate(12deg); } }
+}
 
 
 /* One of the birches on the middle slope opens the course. */
@@ -1040,6 +1055,28 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
       <path d="M0 0Q19-29 72-52M18-20Q19-36 14-45M38-34Q50-32 58-28" fill="none" stroke="var(--garden-wood)" stroke-width="1.8" stroke-linecap="round"/>
       <g color="var(--garden-sage)"><use href="#garden-leaf" transform="translate(13 -14) rotate(-23) scale(.67)"/><use href="#garden-leaf" transform="translate(16 -40) rotate(-19) scale(.6)"/><use href="#garden-leaf" transform="translate(33 -31) rotate(96) scale(.81)"/><use href="#garden-leaf" transform="translate(51 -41) rotate(14) scale(.8)"/><use href="#garden-leaf" transform="translate(66 -49) rotate(61) scale(.74)"/></g>
       <g color="var(--garden-willow)"><use href="#garden-leaf" transform="translate(20 -22) rotate(100) scale(.62)"/><use href="#garden-leaf" transform="translate(39 -34) rotate(-16) scale(.69)"/><use href="#garden-leaf" transform="translate(55 -30) rotate(118) scale(.63)"/><use href="#garden-leaf" transform="translate(62 -47) rotate(102) scale(.58)"/></g>
+    </g>
+    <!-- Magpie in profile. Its feet meet the branch at the local origin. -->
+    <g id="garden-magpie">
+      <path class="bird-legs" fill="none" stroke="#413d38" stroke-width="1.2" stroke-linecap="round" d="M-3-6-2-.8-5 0m3-.8L0 .6M3-6 2.5-.6 6 0m-3.5-.6L1 .9"/>
+      <g class="bird-tail">
+        <path fill="#16303c" d="M-8-13-37-25q-3-.9-2 1.3l25 15.5 7-1.8Z"/>
+        <path fill="none" stroke="#437177" stroke-width="1.2" d="m-34-22 23 11"/>
+      </g>
+      <path fill="#111a22" d="M-17-12Q-8-19 1-18Q7-20 12-16L14-11Q11-6 7-5Q-2-2-8-7Z"/>
+      <path fill="#fbf6e9" d="M-12-12Q-5-7 6-9L8-6Q0-1-8-6Z"/>
+      <path fill="#223b4b" d="M-17-12Q-11-17-2-17Q2-17 4-15Q0-10-9-10L-18-10Z"/>
+      <path fill="#fcfcf2" d="M-8-15.8Q-2-19 1-17.2Q2-16 1-14.8Q-2-12-6-12.7Q-7.5-13.1-8-15.8Z"/>
+      <g class="bird-head">
+        <path fill="#111a22" d="M1-18Q3-20 4-22Q7-26 12-24Q17-23 17-18L18-13Q14-7 7-5Q9-11 4-13Z"/>
+        <path fill="#28333b" d="m15-20 9 2q-3 1.4-8.5 1.4Z"/>
+        <circle cx="12.4" cy="-20.6" r="1.15" fill="#050e14"/><circle cx="12.7" cy="-20.9" r=".53" fill="#f5f2df"/>
+      </g>
+      <g class="bird-flight-wing">
+        <path fill="#172935" d="M3-11Q-4-10-12-19Q-19-27-23-36Q-23-38-21-36L-15-30Q-19-38-16-37L-9-30Q-12-36-9-34Q2-26 4-17Q5-13 3-11Z"/>
+        <path fill="#f6f5e9" d="M-15-28Q-6-25 0-19L3-14Q-2-16-7-20Z"/>
+        <path fill="none" stroke="#486c74" stroke-width="1.1" stroke-linecap="round" d="m-20-32 7 8"/>
+      </g>
     </g>
     <g id="garden-birch">
       <path d="M-9 0Q6-43-3-85Q-11-124 4-172Q-5-121 2-90Q13-53 5 0Z" fill="var(--garden-bark)"/>
@@ -2236,7 +2273,98 @@ function gardenInBreeze(parent, species, x, y, scale, turn = 0, flip = 1) {
   const sway = svg("g", { class: "garden-sway",
     style: `transform-origin: ${x}px ${y}px; --breeze-period: ${period}s; --breeze-delay: -${delay}s` });
   parent.append(sway);
-  gardenUse(sway, species, x, y, scale, turn, "sage", flip);
+  return gardenUse(sway, species, x, y, scale, turn, "sage", flip);
+}
+
+// Each perch follows the same transform and wind as its painted birch.
+function visitGardenTrees(trees, compactGrove) {
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const app = document.getElementById("app");
+  const anchor = svg("g", { class: "garden-bird", "aria-hidden": "true", "pointer-events": "none" });
+  const bird = document.getElementById("garden-magpie").cloneNode(true);
+  bird.removeAttribute("id");
+  anchor.append(bird);
+  let timer, frame, visits = 0;
+
+  function pickPerch() {
+    const bounds = app.getBoundingClientRect();
+    const style = getComputedStyle(app);
+    const left = bounds.left + parseFloat(style.paddingLeft);
+    const right = bounds.right - parseFloat(style.paddingRight);
+    const visible = trees.filter(({ tree, foot }) => {
+      const p = foot.matrixTransform(tree.getScreenCTM());
+      if (p.x < 22 || p.x > innerWidth - 22 || p.y < 30 || p.y > innerHeight - 5) return false;
+      return compactGrove.matches ? p.y > bounds.bottom + 17 : p.x < left - 19 || p.x > right + 19;
+    });
+    if (!visible.length) return null;
+    if (!visits) return visible[0];
+    const oldest = Math.min(...visible.map(p => p.lastVisit));
+    const choices = visible.filter(p => p.lastVisit === oldest);
+    return choices[Math.floor(Math.random() * choices.length)];
+  }
+
+  function visit() {
+    const perch = pickPerch();
+    if (!perch) {
+      if (!motion.matches) timer = setTimeout(visit, 5000);
+      return;
+    }
+    perch.lastVisit = ++visits;
+    const { tree, foot } = perch;
+    anchor.setAttribute("transform", tree.getAttribute("transform") + " translate(" + foot.x + " " + foot.y + ")");
+    tree.after(anchor);
+    const matrix = anchor.getScreenCTM();
+    // Keep the silhouette legible on distant trees, while the nearest birds appear larger.
+    const treeScale = Math.hypot(matrix.a, matrix.b);
+    const size = .5 / treeScale + .32;
+    const inward = matrix.e < innerWidth / 2 ? 1 : -1;
+    function pose(x, y, facing, pitch) {
+      bird.setAttribute("transform", `translate(${x} ${y}) scale(${facing * size} ${size}) rotate(${pitch})`);
+    }
+    function rest() {
+      pose(0, 0, inward, 0);
+      anchor.dataset.birdPose = Math.random() < .5 ? "look" : "preen";
+      if (!motion.matches) timer = setTimeout(() => fly(false), 5200 + Math.random() * 3400);
+    }
+    function fly(arriving) {
+      const now = anchor.getScreenCTM();
+      const clearance = Math.max(36, 44 * size * treeScale);
+      const edgeX = inward === 1 ? -clearance : innerWidth + clearance;
+      const rise = compactGrove.matches ? 30 : 85;
+      const edgeY = Math.max(12, now.f - rise * (1 + Math.random()));
+      const edge = new DOMPoint(edgeX, edgeY).matrixTransform(now.inverse());
+      const arc = Math.min(48, Math.hypot(edge.x, edge.y) * .2);
+      const duration = (arriving ? 1250 : 950) + Math.min(450, Math.abs(edgeX - now.e));
+      const start = performance.now();
+      anchor.dataset.birdPose = "flight";
+      function move(time) {
+        const t = Math.max(0, Math.min(1, (time - start) / duration));
+        const distance = arriving ? (1 - t) ** 1.65 : t * (.32 + .68 * t);
+        const arch = Math.sin(Math.PI * distance);
+        pose(edge.x * distance, edge.y * distance - arc * arch, arriving ? inward : -inward,
+          arriving ? 13 * arch : -24 * (1 - distance));
+        if (t < 1) frame = requestAnimationFrame(move);
+        else if (arriving) rest();
+        else {
+          anchor.remove();
+          timer = setTimeout(visit, 18000 + Math.random() * 16000);
+        }
+      }
+      move(start);
+    }
+    if (motion.matches) rest();
+    else fly(true);
+  }
+  function restart() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    anchor.remove();
+    if (!document.hidden) timer = setTimeout(visit, motion.matches ? 0 : 1400);
+  }
+  document.addEventListener("visibilitychange", restart);
+  window.addEventListener("resize", restart);
+  motion.addEventListener("change", restart);
+  restart();
 }
 
 // Solar coordinates from the USNO approximation. Lunar coordinates use the largest periodic
@@ -2399,9 +2527,18 @@ function dailyGarden() {
   }
   const middle = svg("g", { class: "garden-middle" });
   const copse = svg("g", { class: "garden-near-trees" });
+  // Three quarters of the way along the curved stem in #garden-bough.
+  const boughPoint = new DOMPoint(47.625, -40.125);
+  const feet = [...document.querySelectorAll("#garden-birch-detail > use")].slice(0, 2)
+    .map(twig => {
+      const basis = Array.from(twig.transform.baseVal).reduce((matrix, part) => matrix.multiply(part.matrix), new DOMMatrix());
+      return boughPoint.matrixTransform(basis);
+    });
+  const perches = [];
   middle.append(svg("path", { d: "M-60 655C190 573 358 676 609 625S963 504 1194 540S1460 571 1660 481V990H-60Z", fill: "var(--garden-hill)" }), copse);
   for (const [x,y,s,r] of [[30,723,1.08,-6],[172,735,.56,8],[551,696,.39,-4],[595,685,.32,5],[679,669,.22,0],[1069,657,.45,3],[1154,655,.58,-3],[1220,665,.66,4],[1498,654,.84,-6],[1575,638,1.24,2]]) {
-    gardenInBreeze(copse, "birch", x, y, s, r);
+    const tree = gardenInBreeze(copse, "birch", x, y, s, r);
+    if (s >= .39) perches.push({ tree, foot: feet[x < 100 || x === 1498 ? 1 : 0], lastVisit: 0 });
   }
   const birchX = 116;
   const birchY = 722;
@@ -2420,7 +2557,8 @@ function dailyGarden() {
   const courseBirch = svg("g", { class: "course-birch" });
   const roots = svg("g", { class: "birch-roots" });
   roots.append(svg("use", { href: "#garden-fibrous-roots" }), svg("use", { href: "#garden-bitten-root" }));
-  gardenInBreeze(courseBirch, "clearing-birch", 0, 0, 1);
+  const clearingTree = gardenInBreeze(courseBirch, "clearing-birch", 0, 0, 1);
+  perches.unshift({ tree: clearingTree, foot: feet[0], lastVisit: 0 });
   const worm = svg("use", { href: "#garden-root-worm", transform: "translate(-67.5 19.8) rotate(20) scale(-1.15 1.15)" });
   const feeding = svg("g", { class: "garden-feeding", transform: birchTransform });
   feeding.append(svg("use", { href: "#garden-gnaw-mark" }), worm);
@@ -2482,7 +2620,7 @@ function dailyGarden() {
 
     // The link follows the painted crown and the roots without covering the app.
     const root = document.documentElement.style;
-    const branches = courseBirch.getBoundingClientRect();
+    const branches = clearingTree.getBoundingClientRect();
     const rootBounds = roots.getBoundingClientRect();
     const crownTop = Math.max(2, branches.top - 3, compact ? appBox.bottom : 0);
     const treeBottom = Math.min(top + height - 1, rootBounds.bottom + 3);
@@ -2527,6 +2665,7 @@ function dailyGarden() {
   new ResizeObserver(frameGarden).observe(world);
   compactGrove.addEventListener("change", frameGarden);
   lightKyivGarden(landscape, world, ridgeCurve);
+  visitGardenTrees(perches, compactGrove);
   // The first sixteen keep the silhouette the user has already grown.
   const directions = [-8, -48, 29, -28, 53, -68, 9];
   const lengths = [1.30, 1.07, 1.19, 1.50, .92, .76, 1.04];
