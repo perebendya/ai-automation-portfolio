@@ -5,7 +5,8 @@
   const choose = value => ["uk", "en"].includes(value) ? value : null;
   let saved;
   try { saved = localStorage.getItem("dariia-portfolio-language"); } catch {}
-  let language = choose(requested) || choose(saved) || (navigator.language.startsWith("uk") ? "uk" : "en");
+  const pageDefault = choose(languageRoot.dataset.defaultLang);
+  let language = choose(requested) || pageDefault || choose(saved) || (navigator.language.startsWith("uk") ? "uk" : "en");
   const localizedImages = Array.from(languageRoot.querySelectorAll("img[data-uk-src]"), image => ({
     image, en: [image.getAttribute("src"), image.alt], uk: [image.dataset.ukSrc, image.dataset.ukAlt]
   }));
