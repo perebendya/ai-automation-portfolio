@@ -4,7 +4,7 @@ I build tools for people doing repetitive work. At OBRIO, that meant helping the
 
 OBRIO’s policy prevents me from sharing live demos of its internal tools. I use fictional data to show how they work.
 
-[Українською](CASES.md) · [Interactive portfolio](https://perebendya.github.io/ai-automation-portfolio/?lang=en) · [LinkedIn](https://www.linkedin.com/in/dariia-kukla)
+[Українською](CASES.md) · [Interactive portfolio](https://perebendya.github.io/ai-automation-portfolio/?lang=en) · [Job tracker demo (UA)](https://perebendya.github.io/ai-automation-portfolio/tracker/) · [LinkedIn](https://www.linkedin.com/in/dariia-kukla)
 
 ## From a Figma design to a live subscription funnel
 
@@ -52,6 +52,12 @@ I built a Telegram bot that checks rental listings against a request in the rent
 [Try the photo demo](https://perebendya.github.io/ai-automation-portfolio/rental.html?lang=en) · [Bot source and screenshots](https://github.com/perebendya/ai-rental-assistant) · [Python ranking example](rental_demo.py)
 
 The demo uses generated apartment photos to avoid republishing real listings. It uses prepared observations and includes two extra preferences you can try — kitchen colours and wall rugs.
+
+## Tochka Rostu · Job application tracker
+
+I built this app for my own job search. I compare openings by their requirements and working conditions. After I apply, I can see how far I got and how each application ended.
+
+[Open the tracker demo (in Ukrainian)](https://perebendya.github.io/ai-automation-portfolio/tracker/). Pick a fictional opening from the queue, mark it as applied, and see how the application tree changes on the Today tab.
 
 <a id="projects"></a>
 
@@ -103,7 +109,6 @@ The demo uses generated apartment photos to avoid republishing real listings. It
 
 - **Math tutor** — used lesson history to generate worksheets and answer keys. Prototyped interactive homework and skill tracking.
 - **Chrome extension** — grouped tabs by tool and tested the classification rules.
-- **Job-search tracker** — built a local app that tracks the furthest interview stage separately from the outcome.
 - **Grocery search** — built a ChatGPT plugin on an existing grocery MCP service to compare prices and promotions.
 - **Client website** — delivered a commissioned two-page portfolio.
 
