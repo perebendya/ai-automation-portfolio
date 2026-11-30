@@ -58,6 +58,8 @@ I built a Telegram bot for finding flats across OLX, DIM.RIA and Telegram. A ren
 
 Try the same request on nine Kyiv flats. The browser demo uses generated interiors and prepared photo observations so you can check the evidence behind each match. [Compare the flats](https://perebendya.github.io/ai-automation-portfolio/rental.html?lang=en) · [Bot source and screenshots](https://github.com/perebendya/ai-rental-assistant) · [Python ranking example](rental_demo.py)
 
+![Three Kyiv flats ranked for a double bed and a desk by the window. The photo evidence shows the desk in all three and a visible bed in Solomianka.](assets/rental-shortlist-en.jpg)
+
 <a id="projects"></a>
 
 ## Other work
