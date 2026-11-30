@@ -1,0 +1,35 @@
+.wrap { width: min(1248px, calc(100% - clamp(2rem, 8vw, 8rem))); margin-inline: auto; }
+.portfolio-masthead { border-bottom: 1px solid var(--line); color: #20372d; font-family: var(--sans, Inter, system-ui, sans-serif); }
+.portfolio-masthead .wrap, .portfolio-masthead nav, .signature { display: flex; align-items: center; }
+.portfolio-masthead .wrap { min-height: 64px; flex-wrap:wrap; gap: clamp(1rem, 3vw, 2.5rem); }
+.portfolio-masthead[data-portfolio-nav] { color: var(--ink); background: var(--surface); }
+.portfolio-masthead .signature, .portfolio-masthead nav a { color: inherit; }
+.portfolio-masthead nav { align-self:stretch; gap:clamp(.85rem,2.5vw,2rem); margin-inline-start:auto; }
+.portfolio-masthead nav a { display:grid; align-items:center; align-self:stretch; position:relative; }
+.portfolio-masthead nav a[aria-current="page"]::after { content:""; position:absolute; inset:auto 0 0; height:3px; background:currentColor; }
+.portfolio-masthead nav a[aria-current="page"] { font-weight:700; }
+.portfolio-masthead .language { min-width:7.5em; }
+.signature { gap: .6rem; font-weight: 650; color: var(--ink); text-decoration: none; }
+.monogram { display: inline-grid; place-items: center; flex: none; width: 33px; height: 33px; border-radius: 50%; background: #214334; color: #fffced; font: italic 1rem var(--serif, Georgia, "Times New Roman", serif); }
+.portfolio-masthead nav a, .language { font-size: .875rem; font-weight: 550; }
+.portfolio-masthead nav a { text-decoration: none; }
+.portfolio-masthead nav a:hover, .signature:hover span:last-child { text-decoration: underline; }
+.language { display: inline-flex; align-items: center; justify-content:center; min-height: 40px; padding: 0 .85rem; background: color-mix(in srgb, currentColor 7%, transparent); border: 0; border-radius: 25px; }
+@media(max-width:960px) {
+  .portfolio-masthead .wrap { display:grid; grid-template-columns:minmax(0, 1fr) auto; grid-template-areas:"identity language" "pages pages"; padding-top:.65rem; row-gap:.25rem; }
+  .portfolio-masthead .signature { grid-area:identity; min-width:0; overflow-wrap:anywhere; }
+  .portfolio-masthead .language { grid-area:language; justify-self:end; min-width:0; }
+  .portfolio-masthead nav { grid-area:pages; display:flex; gap:clamp(.85rem,5vw,1.65rem); flex-wrap:wrap; margin:0; min-height:2.8rem; }
+  .portfolio-masthead nav a { padding:.45rem 0; }
+}
+@media(max-width:600px) {
+  .signature { gap:.4rem; font-size:.9rem; }
+  .monogram { width:28px; height:28px; font-size:.875rem; }
+}
+@media (max-width:480px) {
+  .portfolio-masthead nav { gap:.15rem clamp(.4rem,2.3vw,.7rem); }
+  .portfolio-masthead nav a { font-size:.8rem; }
+}
+@media (max-width:420px) {
+  .portfolio-masthead nav { display:grid; grid-template-columns:repeat(3,max-content); column-gap:.8rem; }
+}

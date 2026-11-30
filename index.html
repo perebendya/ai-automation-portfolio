@@ -4,13 +4,15 @@
   <title data-uk="Проєкти · Дарія Кукла">Projects · Dariia Kukla</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
   <meta name="description" content="Explore Dariia Kukla’s job tracker, board game recommender, rental assistant and automation projects at OBRIO." data-uk-description="Трекер вакансій «Точка росту», підбір настільних ігор та квартир і кейси Дарії Кукли з автоматизації в OBRIO.">
-  <link rel="stylesheet" href="demo.css?v=soft-surfaces"><link rel="stylesheet" href="projects.css?v=finder-opening">
+  <link rel="stylesheet" href="portfolio-nav.css">
+  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="projects.css?v=meeple-pyramid">
 </head><body>
 <a class="skip" href="#projects" data-uk="До проєктів">Skip to projects</a>
-<header class="masthead"><div class="wrap">
+<header class="portfolio-masthead"><div class="wrap">
   <a class="signature" data-site-link href="index.html"><span class="monogram" aria-hidden="true">dk</span><span data-uk="Дарія Кукла">Dariia Kukla</span></a>
   <nav aria-label="Portfolio navigation">
     <a data-site-link href="index.html" aria-current="page" data-uk="Проєкти">Projects</a>
+    <a data-site-link href="tracker/" data-uk="Точка росту">Tochka Rostu</a>
     <a data-site-link href="rental.html" data-uk="Пошук житла">Rental assistant</a>
     <a data-site-link href="report.html" data-uk="Звіт n8n">n8n report</a>
     <a data-site-link href="boardgames.html" data-uk="Настільні ігри">Board games</a>
@@ -29,7 +31,7 @@
   <section id="projects" aria-labelledby="demo-heading">
     <h2 id="demo-heading" data-uk="Основні проєкти">Featured projects</h2>
     <div class="project-grid">
-      <a class="project-card" id="tracker" href="tracker/">
+      <a class="project-card" id="tracker" href="tracker/" data-site-link>
         <div class="card-art tracker-art"><img src="assets/tracker-demo-uk.png" alt="" width="1280" height="558" fetchpriority="high"></div>
         <div class="card-copy"><h3 data-uk="Точка росту">Tochka Rostu · Job tracker</h3>
           <p data-uk="Я веду тут свій пошук роботи. У демо золотий листочок відкриває рекомендовану вакансію. Познач, що відгукнулася, і він стане зеленим.">I use this app for my job search. In the demo, a golden leaf opens a recommended role. Mark it as applied and watch the leaf turn green.</p>
@@ -37,10 +39,7 @@
         </div>
       </a>
       <a class="project-card" href="boardgames.html" data-site-link>
-        <div class="card-art game-art" aria-hidden="true">
-          <img src="assets/boardgame-finder-opening-en.jpg" data-only="en" alt="" width="1747" height="822">
-          <img src="assets/boardgame-finder-opening-uk.jpg" data-only="uk" alt="" width="1747" height="862" hidden>
-        </div>
+        <div class="card-art game-art"><img src="assets/game-night.webp?v=meeple-pyramid" alt="" width="1023" height="682"></div>
         <div class="card-copy"><h3 data-uk="Підбір настільної гри">Board Game Finder</h3>
           <p data-uk="Вас четверо й маєте 45 хвилин? Для дипломної я зібрала систему, що підбирає ігри з каталогу на 30 224 назви. Вкажи, які правила тобі подобаються, і подивись, як зміниться добірка.">Four players and 45 minutes? My thesis recommender finds games in a catalogue of 30,224. Tell it how you like to play and see which game moves to the top.</p>
           <span class="card-action" data-uk="Підібрати гру">Find a board game</span>
@@ -120,7 +119,7 @@
   </section>
 </main>
 <footer class="footer"><div class="wrap"><p data-uk="Дарія Кукла · Київ">Dariia Kukla · Kyiv</p><div class="profile-links"><a href="https://github.com/perebendya/ai-automation-portfolio">GitHub</a><a href="https://www.linkedin.com/in/dariia-kukla">LinkedIn</a></div></div></footer>
-<script src="portfolio.js?v=3"></script>
+<script src="portfolio.js?v=tracker-tab"></script>
 <script>
   const searchExample = document.querySelector(".search-example");
   function showSearchResults() {

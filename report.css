@@ -14,8 +14,8 @@
   --focus: var(--accent);
   --glow-rgb: 210 117 144;
 }
-.masthead { color: var(--ink); }
-.masthead nav a[aria-current="page"] { color: var(--accent); }
+.portfolio-masthead { color: var(--ink); }
+.portfolio-masthead nav a[aria-current="page"] { color: var(--accent); }
 h1 em { color: var(--accent); font-weight: 400; }
 .hero {
   display: grid;
@@ -161,7 +161,7 @@ details summary { cursor: pointer; font-weight: 600; text-wrap: pretty; }
 @media (forced-colors: active) {
   .select-control::after { color: ButtonText; }
   .impact, .review { border: 1px solid CanvasText; }
-  .masthead nav a[aria-current="page"]::after { background: Highlight; forced-color-adjust: none; }
+  .portfolio-masthead nav a[aria-current="page"]::after { background: Highlight; forced-color-adjust: none; }
 }
 .review blockquote::before { content: "“"; }
 .review blockquote::after { content: "”"; }

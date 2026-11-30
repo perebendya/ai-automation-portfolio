@@ -17,10 +17,10 @@
 }
 .card-art { height:clamp(10rem,17vw,14.5rem); overflow:hidden; }
 .card-art > img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 55%; }
-.card-art > img[hidden] { display:none; }
-.tracker-art, .game-art { height:auto; aspect-ratio:1280 / 558; }
-.game-art { background:#faf6ed; }
-.game-art > img { object-fit:contain; }
+.tracker-art, .game-art { height:auto; }
+.tracker-art { aspect-ratio:1280 / 558; }
+.game-art { aspect-ratio:16 / 9; }
+.game-art > img { object-position:50% 52%; }
 .rental-art > img { object-position:50% 72%; }
 /* A small view of the moderation workflow, from the Slack channels to the report. */
 .report-art {

@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="../portfolio-nav.css">
 <style>
 :root {
   --canvas: #ECF3F4; --surface: #F8FBFB; --band: #E7EFF2; --ink: #202D38; --muted: #536573; --line: #CCD9DD;
@@ -978,8 +979,10 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
 }
 @media (max-width: 63.999rem) {
   :root { --course-ledge: calc(max(7rem, 16.2vw) + env(safe-area-inset-bottom)); }
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding-bottom: var(--course-ledge); }
+  .portfolio-masthead { flex-shrink: 0; }
   main#app {
-    width: 100%; height: calc(100vh - var(--course-ledge)); height: calc(100dvh - var(--course-ledge));
+    flex: 1; min-height: 0; width: 100%;
     overflow-y: auto;
     mask-image: linear-gradient(to bottom, black calc(100% - .65rem), transparent);
   }
@@ -1136,6 +1139,16 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
 </style>
 </head>
 <body>
+<header class="portfolio-masthead" data-portfolio-nav lang="en"><div class="wrap">
+  <a class="signature" data-site-link href="../index.html"><span class="monogram" aria-hidden="true">dk</span><span data-uk="Дарія Кукла">Dariia Kukla</span></a>
+  <nav aria-label="Portfolio navigation">
+    <a data-site-link href="../index.html" data-uk="Проєкти">Projects</a>
+    <a data-site-link href="./" aria-current="page" data-uk="Точка росту">Tochka Rostu</a>
+    <a data-site-link href="../rental.html" data-uk="Пошук житла">Rental assistant</a>
+    <a data-site-link href="../report.html" data-uk="Звіт n8n">n8n report</a>
+    <a data-site-link href="../boardgames.html" data-uk="Настільні ігри">Board games</a>
+  </nav>
+</div></header>
 <main id="app"></main>
 <a class="course-entrance" href="./architecture/" target="_blank" rel="noopener" aria-label="Про приватний курс системного дизайну у новій вкладці"></a>
 <a class="worm-entrance" href="./architecture/" target="_blank" rel="noopener" aria-label="Про приватний курс у новій вкладці"><span class="worm-speech" aria-hidden="true">Врятувати корінці</span></a>
@@ -1380,6 +1393,7 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
   </g>
 </svg>
 
+<script src="../portfolio.js?v=tracker-tab"></script>
 <script src="./vacancies.js?v=3"></script>
 <script src="./preparation.js?v=3"></script>
 <script src="./demo.js?v=4"></script>
