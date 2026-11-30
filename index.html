@@ -3,8 +3,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-uk="Проєкти · Дарія Кукла">Projects · Dariia Kukla</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
-  <meta name="description" content="Explore Dariia Kukla’s AI automation projects, interactive demos and work at OBRIO." data-uk-description="Проєкти Дарії Кукли з AI-автоматизації, інтерактивні демо й робочі кейси з OBRIO.">
-  <link rel="stylesheet" href="demo.css?v=soft-surfaces"><link rel="stylesheet" href="projects.css?v=search-example">
+  <meta name="description" content="Explore Dariia Kukla’s job tracker, board game recommender, rental assistant and automation projects at OBRIO." data-uk-description="Трекер вакансій «Точка росту», підбір настільних ігор та квартир і кейси Дарії Кукли з автоматизації в OBRIO.">
+  <link rel="stylesheet" href="demo.css?v=soft-surfaces"><link rel="stylesheet" href="projects.css?v=featured-tracker">
 </head><body>
 <a class="skip" href="#projects" data-uk="До проєктів">Skip to projects</a>
 <header class="masthead"><div class="wrap">
@@ -19,10 +19,9 @@
 </div></header>
 <main class="wrap">
   <header class="portfolio-intro">
-    <h1 data-uk="Проєкти з AI-автоматизації">AI automation projects</h1>
-    <p class="intro" data-uk="В OBRIO я зібрала пошук кандидатів для рекрутерів, автоматизувала щотижневий звіт у n8n і зробила більшу частину платформи, через яку growth-команда запускала воронки підписки.">At OBRIO I built a search tool for recruiters, automated weekly reporting in n8n and built most of the platform the growth team used to launch subscription funnels.</p>
+    <h1 data-uk="AI-автоматизації та застосунки">AI automation and apps</h1>
+    <p class="intro" data-uk="В OBRIO я зібрала пошук для рекрутерів та автоматизувала звіт про модерацію. Тут можна спробувати й мої власні проєкти — від трекера вакансій до підбору настільної гри на вечір.">At OBRIO I built a search tool for recruiters and automated a weekly moderation report. You can also try my own projects here, from the tracker I use for my job search to a board game finder for game night.</p>
     <div class="intro-links">
-      <a href="report.html#demo-title" data-site-link data-uk="Спробувати звіт у n8n">Try the n8n report</a>
       <a href="#search" data-uk="Перевірити пошук кандидатів">Explore candidate search</a>
       <a href="#funnels" data-uk="Переглянути перевірку воронки">See a funnel review</a>
     </div>
@@ -30,8 +29,25 @@
   <section id="projects" aria-labelledby="demo-heading">
     <h2 id="demo-heading" data-uk="Основні проєкти">Featured projects</h2>
     <div class="project-grid">
+      <a class="project-card" id="tracker" href="tracker/">
+        <div class="card-art tracker-art"><img src="assets/tracker-demo-uk.png" alt="" width="1280" height="558" fetchpriority="high"></div>
+        <div class="card-copy"><h3 data-uk="Точка росту">Tochka Rostu · Job tracker</h3>
+          <p data-uk="Я веду тут свій пошук роботи. У демо золотий листочок відкриває рекомендовану вакансію. Познач, що відгукнулася, і він стане зеленим.">I use this app for my job search. In the demo, a golden leaf opens a recommended role. Mark it as applied and watch the leaf turn green.</p>
+          <span class="card-action" data-uk="Спробувати трекер вакансій">Try the tracker in Ukrainian</span>
+        </div>
+      </a>
+      <a class="project-card" href="boardgames.html" data-site-link>
+        <div class="card-art game-art" aria-hidden="true">
+          <img src="assets/boardgames-en.png" data-only="en" alt="" width="1226" height="825">
+          <img src="assets/boardgames-uk.png" data-only="uk" alt="" width="1226" height="825" hidden>
+        </div>
+        <div class="card-copy"><h3 data-uk="Підбір настільної гри">Board Game Finder</h3>
+          <p data-uk="Вас четверо й маєте 45 хвилин? Для дипломної я зібрала систему, що підбирає ігри з каталогу на 30 224 назви. Вкажи, які правила тобі подобаються, і подивись, як зміниться добірка.">Four players and 45 minutes? My thesis recommender finds games in a catalogue of 30,224. Tell it how you like to play and see which game moves to the top.</p>
+          <span class="card-action" data-uk="Підібрати гру">Find a board game</span>
+        </div>
+      </a>
       <a class="project-card" href="rental.html" data-site-link>
-        <div class="card-art rental-art"><img src="assets/rental-living-room.webp" alt="" width="1280" height="850" fetchpriority="high"></div>
+        <div class="card-art rental-art"><img src="assets/rental-living-room.webp" alt="" width="1280" height="850"></div>
         <div class="card-copy"><h3 data-uk="Помічник із пошуку житла">AI Rental Assistant</h3>
           <p data-uk="Опиши квартиру, яку шукаєш. Порівняй дев’ять варіантів й перевір на фото, звідки взялася кожна оцінка.">Describe the flat you want. Compare nine listings and check the photos behind each score.</p>
           <span class="card-action" data-uk="Підібрати квартиру">Find a flat</span>
@@ -48,13 +64,6 @@
         <div class="card-copy"><h3 data-uk="Тижневий звіт про модерацію">Weekly moderation report</h3>
           <p data-uk="Раніше менеджер щоп’ятниці перечитував кілька каналів Slack. Я зібрала в n8n звіт, який рахує випадки без повторів і підсумовує коментарі модераторів. За моєю оцінкою, це заощаджувало менеджеру близько 4 годин на тиждень.">Every Friday, the manager used to read through several Slack channels. I built an n8n report that counts each case once and summarizes the moderators’ notes. I estimate this saved the manager about 4 hours a week.</p>
           <span class="card-action" data-uk="Переглянути звіт">View the report</span>
-        </div>
-      </a>
-      <a class="project-card" href="boardgames.html" data-site-link>
-        <div class="card-art game-art"><img src="assets/game-night.webp?v=meeple-pyramid" alt="" width="1023" height="682"></div>
-        <div class="card-copy"><h3 data-uk="Підбір настільної гри">Board Game Finder</h3>
-          <p data-uk="Для дипломної я побудувала систему рекомендацій на 30 224 настільних іграх. Вкажи, скільки вас і скільки є часу, щоб отримати добірку.">I built a recommender for my thesis using 30,224 board games. Choose your group size and time budget to get a shortlist.</p>
-          <span class="card-action" data-uk="Підібрати гру">Find a board game</span>
         </div>
       </a>
     </div>

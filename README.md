@@ -1,63 +1,60 @@
-# Dariia Kukla · AI automation engineer
+# Dariia Kukla · AI automation and product engineering
 
-I build tools for people doing repetitive work. At OBRIO, that meant helping the growth team ship subscription funnels and helping recruiters search profiles in their own words.
+[Українською](CASES.md) · [Interactive portfolio](https://perebendya.github.io/ai-automation-portfolio/?lang=en) · [LinkedIn](https://www.linkedin.com/in/dariia-kukla)
 
-OBRIO’s policy prevents me from sharing live demos of its internal tools. I use fictional data to show how they work.
+I build tools for decisions people make every week. At OBRIO, I helped recruiters find candidates and the growth team publish subscription funnels. My own projects include a job tracker I use and a board game finder that learns what a group wants to play.
 
-[Українською](CASES.md) · [Interactive portfolio](https://perebendya.github.io/ai-automation-portfolio/?lang=en) · [Job tracker demo (UA)](https://perebendya.github.io/ai-automation-portfolio/tracker/) · [LinkedIn](https://www.linkedin.com/in/dariia-kukla)
-
-## From a Figma design to a live subscription funnel
-
-I built most of the MCP platform our growth team used to turn Figma designs into subscription funnels. I developed the localization tools and changed how the platform retried a timed-out write so it would not create a duplicate funnel. An AI agent turned a Figma design into a working funnel, including the quiz, navigation and paywall.
-
-- **Before release** — automated checks caught broken screen links and missing translation mappings.
-- **In production** — the team walked through the tested funnel, approved it and published it. They could use the same platform to update it later.
-
-![Funnel approval screen showing the old and new destinations after the reading-goal question, both button translations, and the separate control for authorizing a production write.](assets/funnel-review-en.png)
-
-*Recreated approval screen for a fictional reading quiz. After choosing a goal, readers will now see book picks before the paywall. The team can check the new route and button copy before publishing.*
-
-## Candidate search in plain language
-
-I built the recruiter tool end to end, from importing and updating profiles to the search interface. A recruiter could ask for people who recently changed jobs and had worked on onboarding.
-
-- **Eligibility** — exact filters narrowed the pool by criteria such as when someone changed jobs.
-- **Ranking** — pgvector ranked the remaining profiles by the meaning of their experience. I checked search results with recruiters using their own queries.
-
-![Recruiter search for people who changed jobs in the last 90 days and have onboarding experience. Marta Lisova is selected in the results. Her profile on the right shows her work with new hires and a recent company move.](assets/candidate-search-en.png)
-
-*Recreated search screen. All profiles and companies in this example are fictional.*
-
-[Compare keyword search with the date and experience checks](https://perebendya.github.io/ai-automation-portfolio/?lang=en#search)
-
-## Weekly moderation report in n8n
-
-I automated the weekly review of Slack alerts. JavaScript merged duplicates and counted cases. Claude summarized moderator comments and reviewed unmarked text and audio alerts for possible false positives.
-
-**What the manager received.** A Friday–Thursday report with four sections. Here is a shortened first-week example from the runnable demo, using fictional messages.
-
-- **Text** — two alerts triggered on possible contact details. One was a paint colour marked as a false positive. One duplicate was excluded.
-- **Audio** — a moderator reported repeated words in a transcript. The report counted one technical issue.
-- **Photo** — a handwritten colour code looked like a contact number. The moderator logged an edge case.
-- **Expert blocks** — one user blocked an expert. The alert gave no reason.
-
-[Run the report and change a moderator reaction](https://perebendya.github.io/ai-automation-portfolio/report.html) · [Download the n8n workflow](https://perebendya.github.io/ai-automation-portfolio/weekly-report.json)
-
-## AI Rental Assistant
-
-I built a Telegram bot that checks rental listings against a request in the renter’s own words. It collects listings from three sources and uses Gemini to inspect the photos.
-
-**“I need a double bed.”** A sofa-only flat can drop out of the shortlist. If the bed is out of frame and the description says nothing, the bot drafts a question for the owner.
-
-[Try the photo demo](https://perebendya.github.io/ai-automation-portfolio/rental.html?lang=en) · [Bot source and screenshots](https://github.com/perebendya/ai-rental-assistant) · [Python ranking example](rental_demo.py)
-
-The demo uses generated apartment photos to avoid republishing real listings. It uses prepared observations and includes two extra preferences you can try — kitchen colours and wall rugs.
+<a id="tracker"></a>
 
 ## Tochka Rostu · Job application tracker
 
-I built this app for my own job search. I compare openings by their requirements and working conditions. After I apply, I can see how far I got and how each application ended.
+I built Tochka Rostu for my own job search. I wanted to see which openings to apply for today, what to prepare for each interview, and how far each application got. The tracker keeps the furthest interview stage and the outcome separately, so I can still see which applications reached a technical interview after they close.
 
-[Open the tracker demo (in Ukrainian)](https://perebendya.github.io/ai-automation-portfolio/tracker/). Pick a fictional opening from the queue, mark it as applied, and see how the application tree changes on the Today tab.
+On the Today tab, each golden leaf opens a recommended role. Mark it as applied and the leaf turns green. The public demo uses fictional openings and saves your changes in your browser. [Try the tracker in Ukrainian](https://perebendya.github.io/ai-automation-portfolio/tracker/)
+
+![The Today tab in Ukrainian, with three recommended roles, one application sent today and a tree showing 18 of 25 applications.](assets/tracker-demo-uk.png)
+
+## Board Game Finder
+
+Four people, 45 minutes before dinner. Which game fits? For my System Analysis thesis, I built a recommender for 30,224 board games. Group size and time narrow the catalogue. Each answer reorders the shortlist and helps the finder choose its next question.
+
+In this example, choosing light rules moves Codenames ahead of 7 Wonders. You can open a game to see why it fits, or turn off the model to compare the ranking. I tested the model on seven held-out synthetic preference scenarios. It scored 0.8262 on NDCG@10, compared with 0.5359 for popularity alone. [Try the finder](https://perebendya.github.io/ai-automation-portfolio/boardgames.html?lang=en) · [Python implementation and model evaluation](board-game-finder/README.md#training-and-verification)
+
+![Board Game Finder after choosing light rules for four players and 45 minutes. Codenames is first on the right. The next question on the left asks about family play.](assets/boardgames-en.png)
+
+<a id="funnels"></a>
+
+## From a Figma design to a live subscription funnel
+
+I built most of the MCP platform OBRIO’s growth team used to turn a Figma design into a quiz, screen transitions and a paywall. I developed the localization tools and fixed a retry that could create a second funnel after a timeout. Before publishing, the team could check where a button would lead and how its label read in each language.
+
+I recreated this approval screen with a fictional reading quiz. The editor is checking a new stop before the paywall. [See the funnel review](https://perebendya.github.io/ai-automation-portfolio/?lang=en#funnels)
+
+![Approval screen with the old and new destinations after a reading-goal question, plus both translations of the button.](assets/funnel-review-en.png)
+
+<a id="search"></a>
+
+## Candidate search in plain language
+
+I built OBRIO’s recruiter search tool end to end, from importing and updating profiles to the search interface. A recruiter could ask for someone who had changed jobs in the past 90 days and had helped onboard new hires. A date filter checked the move. A pgvector search ranked relevant experience even when a profile used different words. I checked the results with recruiters using their own queries.
+
+In the example below, Marta describes helping new teammates get started. Try both search methods to see why she appears in one set of results. [Compare the searches on fictional profiles](https://perebendya.github.io/ai-automation-portfolio/?lang=en#search)
+
+![Candidate search with Marta Lisova selected. Her profile shows when she changed jobs and how she helped new teammates.](assets/candidate-search-en.png)
+
+<a id="report"></a>
+
+## Weekly moderation report in n8n
+
+Every Friday, a manager at OBRIO reviewed Slack alerts and moderator replies across several channels. I built an n8n workflow that merges duplicate alerts and counts cases in JavaScript. Claude summarizes moderators’ comments and flags cases that need a second look. I estimate it saved the manager about four hours a week.
+
+The demo has two weeks of fictional messages. Change a moderator’s decision and see which counts and notes change in the report. [Run the weekly report](https://perebendya.github.io/ai-automation-portfolio/report.html?lang=en#demo-title) · [Download the n8n workflow](https://perebendya.github.io/ai-automation-portfolio/weekly-report.json)
+
+## AI Rental Assistant
+
+I built a Telegram bot for finding flats across OLX, DIM.RIA and Telegram. A renter can ask for a double bed in their own words. The bot checks the listing and uses Gemini to inspect its photos. If the bed is out of frame and the listing gives no answer, it drafts a question for the owner.
+
+Try the same request on nine Kyiv flats. The browser demo uses generated interiors and prepared photo observations so you can check the evidence behind each match. [Compare the flats](https://perebendya.github.io/ai-automation-portfolio/rental.html?lang=en) · [Bot source and screenshots](https://github.com/perebendya/ai-rental-assistant) · [Python ranking example](rental_demo.py)
 
 <a id="projects"></a>
 
@@ -119,7 +116,6 @@ I built this app for my own job search. I compare openings by their requirements
 <details>
 <summary><strong>University projects</strong> · recommendations and data analysis</summary>
 
-- **Board Game Finder** — my System Analysis thesis. I used adaptive questions to narrow a board-game catalogue and tested a gradient boosting model on synthetic preference scenarios. [Try the quiz](https://perebendya.github.io/ai-automation-portfolio/boardgames.html?lang=en) · [Python source and evaluation](board-game-finder/)
 - **Board-game catalogue** — designed a PostgreSQL database, indexes and analytical queries. Modelled game localization as an ontology in separate coursework.
 - **Marketing spend** — compared acquisition costs, revenue and return in Python and proposed a budget shift.
 - **Graph analysis** — compared centrality measures and identified communities in a generated network.
