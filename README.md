@@ -10,9 +10,9 @@ I build tools for decisions people make every week. At OBRIO, I helped recruiter
 
 I built Tochka Rostu for my own job search. I wanted to see which openings to apply for today, what to prepare for each interview, and how far each application got. The tracker keeps the furthest interview stage and the outcome separately, so I can still see which applications reached a technical interview after they close.
 
-On the Today tab, each golden leaf opens a recommended role. Mark it as applied and the leaf turns green. The public demo uses fictional openings and saves your changes in your browser. [Try the tracker in Ukrainian](https://perebendya.github.io/ai-automation-portfolio/tracker/)
+On the Today tab, each golden leaf opens a recommended role. Mark it as applied and the leaf turns green. The public demo uses fictional openings and saves your changes in your browser. [Try the job tracker](https://perebendya.github.io/ai-automation-portfolio/tracker/?lang=en)
 
-![The Today tab in Ukrainian, with three recommended roles, one application sent today and a tree showing 18 of 25 applications.](assets/tracker-demo-uk.png)
+![The Today tab with three recommended roles, one application sent today and a tree showing 18 of 25 applications.](assets/tracker-cover-en.jpg)
 
 ## Board Game Finder
 

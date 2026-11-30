@@ -111,7 +111,7 @@ function demoPlan(state) {
         || !demoResumeVariants.has(job.resumeVariant)) return false;
     return submitted.has(job.n) || (job.stage === "у черзі" && !job.result
       && ["A", "B"].includes(job.priority) && job.scores?.entry > 0
-      && !/^(пропустити|відкласти|не пода)/iu.test((job.next || "").trim()));
+      && !/^(пропустити|відкласти|не пода|skip|defer|do not apply)/iu.test((job.next || "").trim()));
   }).sort((a, b) => Number(b.kind === "технічна") - Number(a.kind === "технічна"));
   const queued = ranked.filter(job => !submitted.has(job.n)).slice(0, Math.max(0, target - submitted.size));
   const visible = new Set([...submitted, ...queued.map(job => job.n)]);
@@ -158,7 +158,7 @@ async function load(background = false, force = false) {
       url.searchParams.set("demoVersion", String(demoCatalogueVersion));
       location.replace(url);
     } else {
-      document.getElementById("app").textContent = "Не вдалося завантажити матеріали демо. Онови сторінку.";
+      document.getElementById("app").textContent = demoText("Не вдалося завантажити матеріали демо. Онови сторінку.");
     }
     return;
   }
@@ -178,7 +178,7 @@ function completeDemoTask(prep, items, payload, day) {
   const text = normalize(payload.text);
   if (!text || [...text].length > 300) throw new Error("назва справи має містити від 1 до 300 символів");
   const name = text.toLowerCase();
-  const matches = items.filter(item => normalize(item.text).toLowerCase() === name);
+  const matches = items.filter(item => [item.text, demoText(item.text)].some(value => normalize(value).toLowerCase() === name));
   if (matches.some(item => item.doneOn === day)) return;
   let item = matches.find(i => !i.done && (!i.startOn || i.startOn <= day));
   if (!item) {
@@ -231,11 +231,11 @@ function editDemoJob(job, payload, at, day) {
   const fields = Object.entries(patch);
   const validFields = entries => entries.every(([key, value]) => demoEditFields.includes(key) && typeof value === "string");
   if (!fields.length || !validFields(fields) || fields.some(([, value]) => [...value].length > 500)) {
-    throw new Error("дозволені лише текстові поля: " + demoEditFields.slice().sort().join(", "));
+    throw new Error(demoText("дозволені лише текстові поля: ") + demoEditFields.slice().sort().join(", "));
   }
   if (!isRecord(ifCurrent) || !validFields(Object.entries(ifCurrent))) throw new Error("Некоректні попередні значення");
   if (!job) throw new Error("немає запису");
-  if (Object.hasOwn(job, "duplicateOf")) throw new DemoConflict(`Цю публікацію об’єднано з карткою №${job.duplicateOf}.`);
+  if (Object.hasOwn(job, "duplicateOf")) throw new DemoConflict(demoMessage("Цю публікацію об’єднано з карткою №{0}.", "This posting was merged into card #{0}.", job.duplicateOf));
   const changes = Object.fromEntries(fields
     .filter(([key, value]) => (key !== "updated" || fields.length === 1) && (job[key] ?? "") !== value)
     .map(([key, value]) => [key, {from: job[key] ?? "", to: value}]));
@@ -309,14 +309,15 @@ async function send(path, payload, focus = null, onError = null) {
   if (!error) return true;
   const stale = error instanceof DemoConflict;
   if (stale) await load(false, true);
-  if (onError) onError(error.message, stale);
-  else alert(stale ? error.message : "Не збережено: " + error.message);
+  const message = demoText(error.message);
+  if (onError) onError(message, stale);
+  else alert(stale ? message : demoText("Не збережено: ") + message);
   return false;
 }
 
 function demoContact(job) {
   if (!job.inbound) return null;
-  return el("section", {}, el("h3", {text: "Перше звернення · " + job.inbound.channel}), el("p", {text: job.inbound.message}));
+  return el("section", {}, el("h3", {text: demoText("Перше звернення · ") + demoText(job.inbound.channel)}), el("p", {text: job.inbound.message}));
 }
 
 function demoInterviewPrep(job) {
@@ -336,13 +337,13 @@ function demoDescription(job, compact = false) {
   const button = el("button", { class:compact ? "posting-action" : "pill", type:"button", text:compact ? "Оголошення" : "Опис вакансії" });
   button.onclick = () => {
     const close = el("button", {class:"pill", type:"button", autofocus:"", text:"Закрити"});
-    const dialog = el("dialog", {class:"screening-dialog demo-description", "aria-label":job.company + " · " + job.role},
-      el("header", {}, el("small", {text:"Демовакансія · " + job.company}), close), el("h2", {text:job.role}), el("p", {text:job.about}),
+    const dialog = el("dialog", {class:"screening-dialog demo-description", "aria-label":demoText(job.company) + " · " + demoText(job.role)},
+      el("header", {}, el("small", {text:demoText("Демовакансія · ") + demoText(job.company)}), close), el("h2", {text:job.role}), el("p", {text:job.about}),
       el("h3", {text:"Перша задача"}), el("p", {text:job.task}),
       el("h3", {text:"Як перевірять результат"}), el("p", {text:job.deliverable}),
       el("h3", {text:"На співбесіді"}), el("p", {text:job.interview}),
       el("h3", {text:"Що знадобиться"}), el("p", {text:job.requirement}),
-      el("h3", {text:"Умови"}), el("p", {text:[job.terms, job.pay ? job.pay + " на місяць." : "Розмір оплати уточнюють.", job.benefits].filter(Boolean).join(" ")}));
+      el("h3", {text:"Умови"}), el("p", {text:[demoText(job.terms), job.pay ? job.pay + demoText(" на місяць.") : demoText("Розмір оплати уточнюють."), demoText(job.benefits)].filter(Boolean).join(" ")}));
     close.onclick = () => dialog.close();
     dialog.onclose = () => { dialog.remove(); if (button.isConnected) button.focus(); };
     document.body.append(dialog);
