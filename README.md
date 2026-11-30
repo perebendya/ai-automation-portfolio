@@ -18,9 +18,11 @@ On the Today tab, each golden leaf opens a recommended role. Mark it as applied 
 
 Four people, 45 minutes before dinner. Which game fits? For my System Analysis thesis, I built a recommender for 30,224 board games. Group size and time narrow the catalogue. Each answer reorders the shortlist and helps the finder choose its next question.
 
-In this example, choosing light rules moves Codenames ahead of 7 Wonders. You can open a game to see why it fits, or turn off the model to compare the ranking. I tested the model on seven held-out synthetic preference scenarios. It scored 0.8262 on NDCG@10, compared with 0.5359 for popularity alone. [Try the finder](https://perebendya.github.io/ai-automation-portfolio/boardgames.html?lang=en) · [Python implementation and model evaluation](board-game-finder/README.md#training-and-verification)
+To try it, choose four players and a 45-minute limit. Say yes to light rules and Codenames moves ahead of 7 Wonders. You can open a game to see why it fits, or turn off the model to compare the ranking. I tested the model on seven held-out synthetic preference scenarios. It scored 0.8262 on NDCG@10, compared with 0.5359 for popularity alone. [Try the finder](https://perebendya.github.io/ai-automation-portfolio/boardgames.html?lang=en) · [Python implementation and model evaluation](board-game-finder/README.md#training-and-verification)
 
-![Board Game Finder after choosing light rules for four players and 45 minutes. Codenames is first on the right. The next question on the left asks about family play.](assets/boardgames-en.png)
+![Board Game Finder’s opening screen with the heading “What should we play tonight?”, the Find my game button and a pyramid of wooden Carcassonne pieces.](assets/boardgame-finder-opening-en.jpg)
+
+Photo in the app by Mark Longair. [Original photograph](https://www.flickr.com/photos/mhl20/4269041592/) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 
 <a id="funnels"></a>
 
