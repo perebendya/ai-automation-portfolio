@@ -2966,11 +2966,11 @@ function gardenInBreeze(parent, species, x, y, scale, turn = 0, flip = 1) {
 }
 
 const COMPANION_PRAISE = [
-  "ти сьогодні молодець!",
-  "три відгуки полетіли. гарно попрацювала!",
-  "є три! я аж крилами заплескала",
-  "три з трьох. можеш собою пишатися!",
-  "денна ціль є. можна видихнути!"
+  "План виконано. З мене насінина!",
+  "Усі три полетіли. Я махала їм із гілки.",
+  "Три відгуки! Урочисто дзьобаю насінину.",
+  "Записую тебе до почесних пташок саду.",
+  "Гілка аплодує. Вона просто робить це пошепки."
 ];
 
 const personalBirdOptions = typeof gardenBirdOptions === "undefined" ? [] : gardenBirdOptions.options;
@@ -3131,8 +3131,8 @@ function visitGardenTrees(trees, compactGrove, occupied, { side, magpie = false,
       const now = new Date();
       const night = Number(kyivHour.format(now)) < 8;
       const praising = !night && kyivDay.format(now) === todayISO && sentToday >= DAILY_APPLICATION_TARGET;
-      const message = night ? "тіх тіх, зачілься. пора відпочити"
-        : praising ? praise : "не забудь податися сьогодні!";
+      const message = night ? "Тихо, резюме спить. І я на одне око."
+        : praising ? praise : "Є цікава вакансія? Відгук сам із гнізда не вилетить.";
       const copy = demoText(message);
       if (speechText.textContent !== copy) speechText.textContent = copy;
     }
