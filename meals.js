@@ -323,25 +323,19 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     const stockText = covered.length ? tr('Удома вже є ','Already at home: ')+names(covered)+'.'
       : tr('Рахую кошик без домашніх запасів.','The cart includes all ingredients regardless of pantry stock.');
     get('explain').innerHTML='<p>'+stockText+'</p><p>'+offerText(data)+'</p><p>'+dealsText(data)+'</p>'+
-      (approved?'':'<p class="next-order">'+tr('Тепер ваша черга. Перевірте товари й натисніть «Замовити» в демоверсії кошика.','Your turn. Review the items and tap “Place order” in the demo cart.')+'</p>');
+      '<p class="next-order">'+tr('Тепер ваша черга. Перевірте товари й натисніть «Замовити» в демоверсії кошика.','Your turn. Review the items and tap “Place order” in the demo cart.')+'</p>';
     get('history').innerHTML=log.map(([label,copy])=>'<li><strong>'+label+'</strong> '+copy+'</li>').join('');
     get('count').textContent=tr('Товарів у кошику — ','Items in cart — ')+lines.length;
     get('receipt').innerHTML=lines.map(lineHTML).join('');
     get('totals').innerHTML='<p>'+tr('Знижка','Discount')+'<span>−'+money(saving)+'</span></p><p><strong>'+tr('Разом','Total')+'</strong><strong>'+money(total)+'</strong></p>';
-    renderApproval();
-  }
-  function renderApproval() {
-    get('verdict').textContent=approved ? tr('Демо завершено','Demo complete') :
-      tr('Кошик готовий. Перевірите?','Your cart is ready to review');
-    get('approve').disabled=approved;
-    get('approve').textContent=approved?tr('Готово ✓','Done ✓'):tr('Замовити','Place order');
-    get('handoff').textContent=approved?tr('Демо завершено. Замовлення не надіслано, гроші не списано.','Demo complete. No order was sent and no payment was taken.'):
-      tr('Демо без оплати й доставки','Demo only · No payment or delivery');
+    get('verdict').textContent=tr('Кошик готовий. Перевірите?','Your cart is ready to review');
+    get('approve').textContent=tr('Замовити','Place order');
+    get('handoff').textContent=tr('Демо без оплати й реальної доставки','Simulation only · No payment or real delivery');
   }
 
   // Pause after the menu so visitors can adjust it before the shopping phase.
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let view, step, timer, approved=false;
+  let view, step, timer;
   const shopping=()=>step>=2;
   function renderRun() {
     const data=basket(), log=trace(data);
@@ -370,17 +364,23 @@ document.querySelector('#open-screen').addEventListener('click', () => {
       preferences:tr('Меню на тиждень для двох','A week of meals for two'),
       run:shopping()?tr('Збираю кошик у «Сільпо»','Filling the Silpo cart'):tr('Складаю меню на тиждень','Planning your week'),
       result:tr('Ваше меню на тиждень','Your weekly menu'),
+      journey:tr('Покупки їдуть додому','Groceries on the way'),
+      kitchen:tr('План на тиждень','Your weekly plan'),
       checkout:tr('Покупки на тиждень','Groceries for the week')
     };
     get('menu-title').textContent=titles[view];
     if(view==='run') renderRun();
     if(view==='result') renderPlan();
     if(view==='checkout') renderCart();
+    if(view==='journey') renderJourney();
+    if(view==='kitchen') renderKitchen();
   }
   function show(name) {
     clearTimeout(timer);
+    cancelFlights();
     view=name;
-    for(const id of ['preferences','run','result','checkout']) get(id).hidden=name!==id;
+    get('skip-delivery').hidden=!(name==='journey'||(name==='kitchen'&&introducing));
+    for(const id of ['preferences','run','result','checkout','journey','kitchen']) get(id).hidden=name!==id;
     get('menu').hidden=false;
     get('change').hidden=name==='preferences';
     get('skip-run').hidden=name!=='run';
@@ -403,7 +403,6 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     timer=setTimeout(advance,1700);
   }
   function start(first) {
-    approved=false;
     step=first;
     if(reduced.matches) return finish();
     show('run');
@@ -435,12 +434,278 @@ document.querySelector('#open-screen').addEventListener('click', () => {
   });
   get('search').addEventListener('click',()=>start(2));
   get('back-plan').addEventListener('click',()=>show('result'));
-  get('approve').addEventListener('click',()=>{
-    approved=true;
-    renderApproval();
-    get('week-status').textContent=get('handoff').textContent;
-    get('explain').querySelector('.next-order')?.remove();
+  // Quantities in the delivered order include surplus from whole packs.
+  const dayNames=[['Понеділок','Monday'],['Вівторок','Tuesday'],['Середа','Wednesday'],
+    ['Четвер','Thursday'],['Пʼятниця','Friday'],['Субота','Saturday'],['Неділя','Sunday']];
+  const dayOf=slot=>Math.floor(slot/3);
+  const slotLabel=slot=>tr(...days[dayOf(slot)])+' · '+tr(...headings[slot%3]);
+  const dishIcons={
+    curd:'🍌',fruit:'🍎',omelet:'🍳',scramble:'🍳',beanToast:'🍞',beanStew:'🥘',
+    fastSoup:'🍲',skillet:'🥘',chickenSalad:'🥗',fishSalad:'🥗',tofuSalad:'🥗',
+    fishPasta:'🍝',vegPasta:'🍝',tray:'🍗',vegTray:'🥔',fishBowl:'🥗',cheeseWrap:'🌯',
+    oats:'🥣',egg:'🍳',yogurt:'🥣',soup:'🍲',stew:'🥘',pasta:'🍝',rice:'🍚',
+    tuna:'🌯',hummus:'🌯',salad:'🥗',toast:'🍞',bowl:'🥗'
+  };
+  let kitchen, introducing=false, cooking=false, inPantry=false, arrived=false;
+  const flights=new Set();
+  function cancelFlights() {
+    for(const flight of flights) flight.cancel();
+    flights.clear();
+    get('kitchen').querySelectorAll('.unpacking').forEach(node=>node.remove());
+  }
+  function fly(from,to,delay) {
+    if(reduced.matches) return;
+    const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
+    const dx=b.left+b.width/2-a.left-a.width/2, dy=b.top+b.height/2-a.top-a.height/2;
+    const flight=from.animate([
+      {transform:'translate(0,0) scale(1)',opacity:1},
+      {transform:'translate('+dx*.48+'px,'+(dy*.45-48)+'px) rotate(14deg) scale(1.35)',opacity:1,offset:.5},
+      {transform:'translate('+dx+'px,'+dy+'px) scale(.4)',opacity:0}
+    ],{duration:760,delay,easing:'ease-in-out',fill:'forwards'});
+    flights.add(flight);
+  }
+  function newKitchen() {
+    const order=basket();
+    const stock={};
+    for(const id of [...order.lines.map(line=>line.id),...order.covered]) {
+      const line=order.lines.find(item=>item.id===id);
+      const delivery=line ? line.packs.reduce((n,[size,count])=>n+size*count,0) : 0;
+      const home=get('stock').checked ? pantry[id]||0 : 0;
+      stock[id]={home,delivery,used:0};
+    }
+    const slots=week().flat().map((key,i)=>({key,group:[i],used:null}));
+    // Cook dinner and the following lunch together only for a planned batch.
+    if(!quick()) for(let i=2;i+2<slots.length;i+=3) {
+      if(slots[i].key===slots[i+2].key) slots[i].group=slots[i+2].group=[i,i+2];
+    }
+    return {order,stock,slots,active:1};
+  }
+  function ingredients(slot) {
+    if(slot.used) return slot.used;
+    return Object.entries(meals[slot.key][2]).map(([id,portion])=>{
+      const n=portion*slot.group.length;
+      const item=kitchen.stock[id];
+      const home=Math.min(n,Math.max(0,item.home-item.used));
+      return {id,home,delivery:n-home};
+    });
+  }
+  function cookBatch() {
+    const slot=kitchen.slots[kitchen.active];
+    if(slot.used) return;
+    const used=ingredients(slot);
+    for(const item of used) kitchen.stock[item.id].used+=item.home+item.delivery;
+    for(const i of slot.group) kitchen.slots[i].used=used;
+  }
+  function renderJourney() {
+    get('van-state').textContent=arrived ? tr('Доставлено ✓','Delivered ✓') : tr('У дорозі','On the way');
+    const {lines,total}=kitchen.order;
+    const sample=lines.filter(line=>Object.hasOwn(meals[kitchen.slots[1].key][2],line.id));
+    const contents=sample.concat(lines.filter(line=>!sample.includes(line))).slice(0,5);
+    get('parcel').innerHTML='<div class="parcel-items">'+contents.map(line=>icon(line.id)).join('')+
+      '<span>+'+(lines.length-contents.length)+'</span></div><b>'+
+      tr('Товарів у доставці — ','Items in delivery — ')+lines.length+' · '+money(total)+'</b>';
+  }
+  function deliver() {
+    get('meal-grid').classList.remove('filling');
+    get('recipe-view').classList.remove('is-cooking');
+    kitchen=newKitchen();
+    inPantry=arrived=cooking=false;
+    introducing=true;
+    if(reduced.matches) return skipDelivery();
+    show('journey');
+    timer=setTimeout(()=>{
+      arrived=true;
+      renderJourney();
+      timer=setTimeout(()=>{
+        const parcel=[...get('parcel').querySelectorAll('.food-icon')].map(node=>({
+          icon:node.textContent, rect:node.getBoundingClientRect()
+        }));
+        show('kitchen');
+        const frame=get('kitchen').getBoundingClientRect();
+        parcel.forEach(({icon,rect},index)=>{
+          const token=document.createElement('span');
+          token.textContent=icon;
+          token.className='unpacking';
+          token.setAttribute('aria-hidden','true');
+          token.style.left=rect.left-frame.left+'px';
+          token.style.top=rect.top-frame.top+'px';
+          get('kitchen').append(token);
+          fly(token,get('pantry-tab'),90*index);
+        });
+        timer=setTimeout(()=>{
+          cancelFlights();
+          startCooking();
+        },1170);
+      },650);
+    },3350);
+  }
+  function skipDelivery() {
+    clearTimeout(timer);
+    cancelFlights();
+    introducing=cooking=inPantry=false;
+    get('recipe-view').classList.remove('is-cooking');
+    cookBatch();
+    show('kitchen');
+  }
+  function renderGrid() {
+    const {slots,active}=kitchen;
+    const grid=get('meal-grid');
+    grid.innerHTML=days.map((day,i)=>{
+      const isDay=i===dayOf(active);
+      return '<div class="meal-day'+(isDay?' chosen-day':'')+'" style="--day:'+i+'">'+
+        '<button class="day-label" data-day="'+i+'" aria-label="'+tr(...dayNames[i])+'" aria-pressed="'+isDay+'">'+tr(...day)+'</button>'+
+        slots.slice(i*3,i*3+3).map((slot,j)=>{
+          const n=i*3+j,title=tr(...meals[slot.key]);
+          const description=slotLabel(n)+' · '+title+(slot.used?tr(' · Готово',' · Ready'):'');
+          return '<button class="dish-cell'+(slot.used?' cooked':'')+'" data-slot="'+n+
+            '" aria-label="'+description+'" aria-pressed="'+(active===n)+'"><small>'+
+            tr(...headings[j])+'</small><span class="meal-name">'+title+'</span>'+
+            (slot.used?'<span class="tick" aria-hidden="true">✓</span>':'')+'</button>';
+        }).join('')+'</div>';
+    }).join('');
+    grid.classList.toggle('waiting',introducing);
+  }
+  function renderStock() {
+    const quantity=(id,n)=>n ? amount(id,n) : '—';
+    get('inventory').innerHTML='<table><thead><tr>'+[
+      tr('Продукт','Item'),tr('Було','At home'),tr('Доставлено','Delivered'),
+      tr('Використано','Used'),tr('Залишок','Left')
+    ].map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+
+      Object.entries(kitchen.stock).map(([id,{home,delivery,used}])=>
+        '<tr data-item="'+id+'"><th scope="row">'+icon(id)+product(id)+'</th><td>'+quantity(id,home)+
+        '</td><td>'+quantity(id,delivery)+'</td><td>'+quantity(id,used)+'</td><td><b>'+
+        amount(id,home+delivery-used)+'</b></td></tr>').join('')+'</tbody></table>';
+    const labels=get('inventory').querySelectorAll('thead th');
+    get('inventory').querySelectorAll('td').forEach(cell=>{
+      cell.dataset.title=labels[cell.cellIndex].textContent;
+    });
+  }
+  const pot='<svg class="pot" viewBox="0 0 200 150" aria-hidden="true">'+
+    '<ellipse cx="100" cy="134" rx="83" ry="9" fill="#4d201a" opacity=".15"/>'+
+    '<g fill="none" stroke="white" stroke-width="6" stroke-linecap="round">'+
+    '<path d="M72 47q-12-9 0-21t0-19"/><path d="M100 44q-12-9 0-21t0-19"/><path d="M128 47q-12-9 0-21t0-19"/></g>'+
+    '<path d="M42 73H9Q2 92 42 92M158 73h33q7 19-33 19" fill="none" stroke="#653a2b" stroke-width="9"/>'+
+    '<path d="M29 56h142l-7 59q-2 19-27 20H63q-25-1-27-20Z" fill="#bf502a"/>'+
+    '<path d="M44 76l4 34q1 13 15 13" stroke="#ef9664" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="100" cy="58" rx="71" ry="15" stroke="#ffce91" stroke-width="5" fill="#6b301d"/>'+
+    '<ellipse cx="100" cy="62" rx="59" ry="8" fill="#ea8b35"/></svg>';
+  function renderRecipe() {
+    const {slots,active}=kitchen;
+    const slot=slots[active],ready=!!slot.used,group=slot.group;
+    const title=tr(...meals[slot.key]);
+    const source=(id,n,label)=>n?'<span>'+label+' · '+amount(id,n)+'</span>':'';
+    const rows=ingredients(slot).map(({id,home,delivery})=>'<li data-ingredient="'+id+'">'+icon(id)+
+      '<div><b>'+product(id)+'</b><div class="sources">'+source(id,delivery,tr('Із «Сільпо»','From Silpo'))+
+      source(id,home,tr('Удома','At home'))+'</div></div></li>').join('');
+    const picture={soup:'chickpea-tomato-soup',fastSoup:'chickpea-tomato-soup',stew:'beans-cabbage'}[slot.key];
+    const plate=picture?'<img src="assets/meal-'+picture+'.jpg" alt="">':
+      '<div class="plate" aria-hidden="true">'+dishIcons[slot.key]+'</div>';
+    const portions=group.length===2?tr('4 порції','4 servings'):tr('2 порції','2 servings');
+    const when=group.map(i=>slotLabel(i)).join(' / ');
+    const action=introducing&&!cooking?tr('Розкладаємо покупки…','Unpacking…'):ready?tr('Готово ✓','Ready ✓'):cooking||introducing?tr('Готуємо…','Cooking…'):
+      tr('Приготувати','Cook')+' · '+portions;
+    get('recipe-view').innerHTML='<div class="recipe-info"><div class="recipe-when">'+when+
+      (ready?' · '+portions:'')+'</div><h3>'+title+'</h3><ul id="food-sources">'+rows+'</ul></div>'+
+      '<div class="recipe-output"><div id="dish-art">'+(ready?plate:pot)+'</div>'+
+      '<button id="cook" '+(ready||cooking||introducing?'disabled':'')+'>'+action+'</button></div>';
+  }
+  function renderKitchen() {
+    cancelFlights();
+    get('plan-tab').setAttribute('aria-pressed',String(!inPantry));
+    get('pantry-tab').setAttribute('aria-pressed',String(inPantry));
+    get('week-view').hidden=inPantry;
+    get('inventory').hidden=!inPantry;
+    const busy=introducing||cooking;
+    get('plan-tab').disabled=get('pantry-tab').disabled=busy;
+    get('meal-grid').inert=busy;
+    get('kitchen-info').textContent=introducing?
+      (cooking ? cookingMessage() : tr('Додаємо покупки до запасів…','Unpacking your delivery…')):
+      inPantry?tr('Залишки після готування','Stock after cooking'):
+      tr('Виберіть страву в календарі','Pick a meal in the calendar');
+    if(inPantry) return renderStock();
+    renderGrid();
+    renderRecipe();
+    if(cooking) animateIngredients();
+  }
+  function animateIngredients() {
+    const target=get('dish-art');
+    get('recipe-view').classList.add('is-cooking');
+    get('food-sources').querySelectorAll('.food-icon').forEach((node,i)=>fly(node,target,100*i));
+  }
+  const cookingMessage=()=>tr('Готуємо обід на понеділок…','Cooking Monday’s lunch…');
+  function startCooking() {
+    const slot=kitchen.slots[kitchen.active];
+    if(cooking||slot.used) return;
+    cooking=true;
+    if(introducing) get('kitchen-info').textContent=cookingMessage();
+    get('meal-grid').inert=true;
+    get('plan-tab').disabled=get('pantry-tab').disabled=true;
+    get('cook').disabled=true;
+    get('cook').textContent=tr('Готуємо…','Cooking…');
+    if(reduced.matches) return serve();
+    animateIngredients();
+    timer=setTimeout(serve,1450);
+  }
+  function serve() {
+    const first=introducing;
+    cookBatch();
+    cooking=introducing=false;
+    get('skip-delivery').hidden=true;
+    get('recipe-view').classList.remove('is-cooking');
+    renderKitchen();
+    const grid=get('meal-grid');
+    if(first&&!reduced.matches) grid.classList.add('filling');
+    if(!first) grid.querySelector('[data-slot="'+kitchen.active+'"]').focus({preventScroll:true});
+    const slot=kitchen.slots[kitchen.active];
+    get('week-status').textContent=tr('Готово! ','Ready! ')+tr(...meals[slot.key])+' · '+slot.group.map(slotLabel).join(', ');
+    if(!reduced.matches) {
+      const art=get('dish-art');
+      art.animate([{opacity:0,transform:'scale(.87)'},{opacity:1,transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+      for(const i of slot.group) {
+        const cell=grid.querySelector('[data-slot="'+i+'"]');
+        if(!cell.offsetWidth) continue;
+        const token=document.createElement('span');
+        token.className='serving-token';
+        token.textContent=dishIcons[slot.key];
+        token.setAttribute('aria-hidden','true');
+        art.append(token);
+        fly(token,cell,210);
+      }
+    }
+    timer=setTimeout(()=>{
+      cancelFlights();
+      grid.classList.remove('filling');
+      get('dish-art').querySelectorAll('.serving-token').forEach(node=>node.remove());
+    },first?2550:1100);
+  }
+  function selectDish(n) {
+    if(cooking||introducing) return;
+    clearTimeout(timer);
+    get('meal-grid').classList.remove('filling');
+    kitchen.active=n;
+    renderKitchen();
+  }
+  get('meal-grid').addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    const {day,slot}=button.dataset;
+    if(day!==undefined) selectDish(+day*3+kitchen.active%3);
+    else selectDish(+slot);
+    const selector=day!==undefined?'[data-day="'+day+'"]':'[data-slot="'+slot+'"]';
+    get('meal-grid').querySelector(selector).focus({preventScroll:true});
   });
+  get('recipe-view').addEventListener('click',event=>{
+    if(event.target.closest('#cook')) startCooking();
+  });
+  for(const tab of ['plan-tab','pantry-tab']) get(tab).addEventListener('click',()=>{
+    inPantry=tab==='pantry-tab';
+    renderKitchen();
+  });
+  get('approve').addEventListener('click',deliver);
+  get('replay-delivery').addEventListener('click',deliver);
+  get('return-cart').addEventListener('click',()=>show('checkout'));
+  get('skip-delivery').addEventListener('click',skipDelivery);
+
   document.addEventListener('portfolio-language',()=>{if(view)render();});
   window.addEventListener('hashchange',()=>{if(location.hash==='#menu' && get('menu').hidden)configure();});
   if(location.hash==='#menu') configure();

@@ -49,7 +49,11 @@ The [web demo](https://perebendya.github.io/ai-automation-portfolio/meals.html?l
 2. Each entry in `meals` has two localized names and ingredient quantities for two people. After any Friday dinner swap, `basket()` sums quantities by ingredient ID across the week and subtracts `pantry` stock once if enabled.
 3. For each shortfall, it compares pack combinations from `shelf` and picks the cheapest sufficient set. Ties favour less surplus. The default plan needs 840 g of yogurt. A 900 g tub costs ₴109, while three 300 g tubs cost ₴132.
 4. Optional favourites only go into the cart when discounted. Select pesto and chocolate to see just the pesto added. Savings use the regular prices of the actual packs selected.
-5. The [cart mockup](../meals.html) lists products, packs, prices and the total. “Place order” ends the simulation and changes only the page state. Data is fictional, choices live only on the open page, and the demo never calls Codex, MCP or Silpo. The Mac app source is kept separately.
+5. The [cart mockup](../meals.html) shows packs, prices and the total. “Place order” starts an animated delivery from the store to the kitchen. `newKitchen()` multiplies pack size by pack count and records the full delivery. For example, buying 900 g of yogurt and using 840 g leaves 60 g in the pantry.
+6. The calendar fills with the same week the visitor approved. Monday lunch cooks automatically as an example. Select another meal and press “Cook” to try it. `ingredients()` uses existing stock first and takes the rest from the delivery. Each cooked meal keeps its original breakdown even as other meals use up stock.
+7. When dinner and the next day’s lunch share a batch, `cookBatch()` deducts four servings once and marks both calendar entries ready. Opening a cooked meal again shows its ingredients without deducting them twice. The Pantry tab shows starting stock, deliveries, usage and remaining quantities.
+
+Changes stay on the open page. Replaying the delivery rebuilds stock from the initial pantry and the selected cart. The demo uses sample data, makes no calls to Codex, MCP or Silpo, and never writes to the Mac app. The native source is kept separately.
 
 ### Testing the recovery path
 
