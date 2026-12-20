@@ -43,9 +43,13 @@ I use Codex to plan meals around two people’s preferences, time and kitchen eq
 
 ### What runs in the browser
 
-The [web demo](../meals.html) uses [CSS](../meals.css) and [JavaScript](../meals.js). It groups ingredients by ID, sums the quantities across selected recipes and subtracts sample stock once. Fully stocked ingredients move to a note. For partial coverage, the row shows the amount required, the amount on hand and the shortfall.
+The [web demo](https://perebendya.github.io/ai-automation-portfolio/meals.html?lang=en#menu) pauses after planning so you can review the week before shopping. [JavaScript](../meals.js) simulates the steps with short timers. You can skip the pauses, and reduced motion skips them automatically.
 
-Soup and cabbage stew call for 250 g of bread together. With 150 g at home, the list shows 100 g. Deselecting the soup removes bread from the shopping list because the stew alone needs only 100 g. No live prices, credentials, Codex requests or cart changes are involved. The native Mac source is kept separately.
+1. `week()` maps four dietary choices, three goals and two cooking schedules to 24 different weekly menus. Each day has breakfast, lunch and dinner. Quick meals use canned chickpeas. With batch cooking, Tuesday dinner doubles as Wednesday lunch. The calorie deficit option shows lighter meal ideas without estimating individual energy needs.
+2. Each entry in `meals` has two localized names and ingredient quantities for two people. After any Friday dinner swap, `basket()` sums quantities by ingredient ID across the week and subtracts `pantry` stock once if enabled.
+3. For each shortfall, it compares pack combinations from `shelf` and picks the cheapest sufficient set. Ties favour less surplus. The default plan needs 840 g of yogurt. A 900 g tub costs ₴109, while three 300 g tubs cost ₴132.
+4. Optional favourites only go into the cart when discounted. Select pesto and chocolate to see just the pesto added. Savings use the regular prices of the actual packs selected.
+5. The [cart mockup](../meals.html) lists products, packs, prices and the total. “Place order” ends the simulation and changes only the page state. Data is fictional, choices live only on the open page, and the demo never calls Codex, MCP or Silpo. The Mac app source is kept separately.
 
 ### Testing the recovery path
 

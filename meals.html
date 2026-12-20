@@ -3,11 +3,11 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-uk="Є що їсти · Дарія Кукла">Meal planner · Dariia Kukla</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
-  <meta name="description" content="Explore a SwiftUI meal planner and see how Codex builds a Silpo grocery cart using MCP." data-uk-description="Трекер харчування на SwiftUI. Склади меню й подивись, як Codex враховує домашні запаси, коли збирає кошик у «Сільпо» через MCP.">
+  <meta name="description" content="Explore a SwiftUI meal planner and see how Codex builds a Silpo grocery cart using MCP." data-uk-description="Трекер харчування на SwiftUI. Склади меню на тиждень і подивись, як Codex враховує домашні запаси, коли збирає кошик у «Сільпо» через MCP.">
   <link rel="stylesheet" href="portfolio-nav.css?v=meals">
-  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="meals.css?v=preview2">
+  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="meals.css?v=week-2">
 </head><body>
-<a class="skip" href="#menu" data-uk="До вибору страв">Skip to meal selection</a>
+<a class="skip" href="#menu" data-uk="До демо меню">Skip to meal demo</a>
 <header class="portfolio-masthead"><div class="wrap">
   <a class="signature" data-site-link href="index.html"><span class="monogram" aria-hidden="true">dk</span><span data-uk="Дарія Кукла">Dariia Kukla</span></a>
   <nav aria-label="Portfolio navigation">
@@ -36,31 +36,94 @@
       </figcaption>
     </figure>
   </header>
-  <section id="menu" aria-labelledby="menu-title">
-    <h2 id="menu-title" data-uk="Що потрапить у кошик?">What goes in the cart?</h2>
-    <p class="lead" data-uk="Додай страву або прибери її з меню. Список покупок оновиться одразу. У демо лише основні інгредієнти й умовні запаси. Кошик у «Сільпо» не зміниться.">Add or remove a dish to update the list. The demo uses key ingredients and sample pantry quantities. It won’t change your Silpo cart.</p>
-    <div class="workspace">
-      <div>
-        <fieldset id="dishes">
-          <legend data-uk="Меню на кілька днів">Meals for the next few days</legend>
-          <label><img src="assets/meal-chickpea-tomato-soup.jpg" alt=""><span><strong data-uk="Томатний суп із нутом">Tomato and chickpea soup</strong><small data-uk="6 порцій · нут замочити звечора">6 servings · soak chickpeas overnight</small></span><input type="checkbox" value="soup" checked></label>
-          <label><img src="assets/meal-beans-cabbage.jpg" alt=""><span><strong data-uk="Капуста з куркою та квасолею">Cabbage with chicken and beans</strong><small data-uk="4 порції · 45–55 хв">4 servings · 45–55 min</small></span><input type="checkbox" value="stew" checked></label>
-          <label><img src="assets/meal-roast-drumsticks.jpg" alt=""><span><strong data-uk="Запечені гомілки з картоплею">Roast chicken and potatoes</strong><small data-uk="4 порції · 75–85 хв">4 servings · 75–85 min</small></span><input type="checkbox" value="chicken"></label>
+  <section id="menu" aria-labelledby="menu-title" hidden>
+    <header class="week-header">
+      <h2 id="menu-title" tabindex="-1" data-uk="Меню на тиждень для двох">A week of meals for two</h2>
+      <button type="button" id="skip-run" hidden class="text-link" data-uk="Показати результат">Skip to results</button>
+      <button type="button" id="change" class="text-link" data-uk="Змінити вибір" hidden>Change preferences</button>
+    </header>
+    <p class="disclaimer" data-uk="Це демо. Ціни, акції й запаси умовні. Запитів до Codex або «Сільпо» немає.">Simulation only. Prices, offers and pantry quantities are illustrative. No requests go to Codex or Silpo.</p>
+    <form id="preferences">
+      <div class="options">
+        <fieldset>
+          <legend data-uk="Що ви обоє їсте?">What do you both eat?</legend>
+          <label><input type="radio" name="diet" value="all" checked><span data-uk="Мʼясо й рибу">Meat and fish</span></label>
+          <label><input type="radio" name="diet" value="meat"><span data-uk="Мʼясо, без риби">Meat, no fish</span></label>
+          <label><input type="radio" name="diet" value="fish"><span data-uk="Рибу, без мʼяса">Fish, no meat</span></label>
+          <label><input type="radio" name="diet" value="veg"><span data-uk="Вегетаріанське меню">Vegetarian</span></label>
         </fieldset>
-        <label class="stock"><input type="checkbox" id="use-stock" checked><span data-uk="Врахувати продукти, які є вдома">Use ingredients from the pantry</span></label>
-        <a class="jump" href="#cart"><span data-uk="До списку покупок">View shopping list</span> <span id="cart-count"></span> ↓</a>
+        <fieldset>
+          <legend data-uk="Яка у вас ціль?">What’s your goal?</legend>
+          <label><input type="radio" name="goal" value="regular" checked><span data-uk="Звичний раціон">Everyday meals</span></label>
+          <label><input type="radio" name="goal" value="light"><span data-uk="Дефіцит калорій">Calorie deficit</span></label>
+          <label><input type="radio" name="goal" value="protein"><span data-uk="Більше білка">More protein</span></label>
+          <p class="goal-help" id="goal-help"></p>
+        </fieldset>
+        <fieldset>
+          <legend data-uk="Скільки часу є на готування?">How much time do you have?</legend>
+          <label><input type="radio" name="time" value="quick"><span data-uk="До 20 хвилин">Up to 20 minutes</span></label>
+          <label><input type="radio" name="time" value="batch" checked><span data-uk="До години, на кілька прийомів їжі">Up to an hour, with leftovers</span></label>
+        </fieldset>
+        <button type="submit" class="primary" data-uk="Підібрати страви">Find meals</button>
       </div>
-      <section class="cart" id="cart" tabindex="-1" aria-labelledby="cart-title">
-        <h3 id="cart-title" data-uk="Список покупок">Shopping list</h3>
-        <div id="items"></div>
-        <span class="sronly" id="list-update" role="status"></span>
+      <aside class="brief">
+        <div class="dish-strip" id="brief-art" aria-hidden="true"></div>
+        <div class="brief-copy">
+          <h3 data-uk="Запит до Codex">Your request to Codex</h3>
+          <p id="request" aria-live="polite"></p>
+        </div>
+      </aside>
+    </form>
+    <div id="run" hidden>
+      <div class="conversation">
+        <div class="agent-name"><span class="spark" aria-hidden="true">✦</span> Codex <span class="muted" data-uk="· імітація роботи агента">· simulation</span></div>
+        <ol id="log"></ol>
+        <p class="prompt" id="prompt"></p>
+      </div>
+      <div id="preview"></div>
+    </div>
+    <div id="result" hidden>
+      <div class="week-summary">
+        <p id="chosen"></p>
+        <button class="text-link" id="jump-deals" data-uk="Вибрати улюблені продукти ↓">Pick your favourites ↓</button>
+      </div>
+      <div class="result-layout">
+        <div id="plan">
+          <table id="schedule"></table>
+          <div class="preferences">
+            <label><input type="checkbox" id="swap"><span id="swap-label"></span></label>
+            <label><input type="checkbox" id="stock" checked><span data-uk="Врахувати запаси вдома">Use pantry stock</span></label>
+          </div>
+        </div>
+        <aside class="deals" id="deals">
+          <h3 tabindex="-1" id="deals-title" data-uk="На що шукати акції?">What should I look for on sale?</h3>
+          <p data-uk="Виберіть улюблені продукти. Якщо на них є знижка, агент додасть їх до кошика, навіть якщо їх немає в меню.">Pick your favourites. If they’re on sale, the agent will add them even if they’re not on the menu.</p>
+          <div id="favorites" role="group" aria-labelledby="deals-title"></div>
+          <p id="deal-note" aria-live="polite"></p>
+          <button id="search" class="primary"></button>
+        </aside>
+      </div>
+    </div>
+    <div id="checkout" hidden>
+      <div class="recap">
+        <h3 id="verdict"></h3>
+        <div id="explain"></div>
+        <button id="back-plan" class="text-link" data-uk="← До меню й улюблених продуктів">← Back to meals and favourites</button>
+        <details id="trace">
+          <summary data-uk="Усі кроки агента">All agent steps</summary>
+          <ol id="history"></ol>
+        </details>
+      </div>
+      <section id="cart" aria-labelledby="cart-title">
+        <div class="app-top"><b data-uk="Сільпо">Silpo</b><span data-uk="Демо">Demo</span></div>
+        <div class="cart-head"><h3 id="cart-title" data-uk="Кошик">Cart</h3><span id="count"></span></div>
+        <ul id="receipt" tabindex="0" aria-labelledby="cart-title"></ul>
+        <div id="totals"></div>
+        <button type="button" id="approve"></button>
+        <p id="handoff"></p>
       </section>
     </div>
-    <div class="explanation">
-      <h3 data-uk="Як я збираю замовлення в «Сільпо»">How I shop at Silpo</h3>
-      <p data-uk="Перед замовленням Codex через MCP перевіряє, що я вже додала в кошик. Якщо в рецептах є спільні інгредієнти, він рахує загальну кількість і підбирає фасування за ціною й акціями.">Before I order, Codex uses MCP to check what I’ve already added to the cart. It combines shared ingredients across recipes and compares pack sizes, prices and offers.</p>
-      <p data-uk="Для зеленого песто в мене окреме правило. Якщо на нього хороша знижка, беремо, навіть коли в меню немає жодної страви з песто.">Green pesto has its own rule. If it’s on sale at a good price, it goes in the cart even when none of the recipes call for it.</p>
-    </div>
+    <div class="sronly" role="status" id="week-status" aria-atomic="true"></div>
   </section>
   <section class="tour" id="tour" aria-labelledby="tour-title">
     <div>
@@ -97,5 +160,5 @@
   <div class="zoom-scroll" tabindex="0" role="region" aria-label="Zoom"><img alt=""></div>
 </dialog>
 <script src="portfolio.js?v=tracker-locales"></script>
-<script src="meals.js?v=preview2"></script>
+<script src="meals.js?v=week-2"></script>
 </body></html>
