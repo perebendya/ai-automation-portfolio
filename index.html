@@ -5,7 +5,7 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
   <meta name="description" content="Explore Dariia Kukla’s job tracker, meal planner, board game recommender, rental assistant and automation projects at OBRIO." data-uk-description="Трекер вакансій «Точка росту», планування меню з Codex, підбір настільних ігор та квартир і кейси Дарії Кукли з автоматизації в OBRIO.">
   <link rel="stylesheet" href="portfolio-nav.css?v=meals">
-  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="projects.css?v=meals-tour">
+  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="projects.css?v=project-order">
 </head><body>
 <a class="skip" href="#projects" data-uk="До проєктів">Skip to projects</a>
 <header class="portfolio-masthead"><div class="wrap">
@@ -39,11 +39,12 @@
           <span class="card-action" data-uk="Спробувати трекер вакансій">Try the job tracker</span>
         </div>
       </a>
-      <a class="project-card" href="boardgames.html" data-site-link>
-        <div class="card-art game-art"><img src="assets/game-night.webp?v=meeple-pyramid" alt="" width="1023" height="682"></div>
-        <div class="card-copy"><h3 data-uk="Підбір настільної гри">Board Game Finder</h3>
-          <p data-uk="Вас четверо й маєте 45 хвилин? Для дипломної я зібрала систему, що підбирає ігри з каталогу на 30 224 назви. Вкажи, які правила тобі подобаються, і подивись, як зміниться добірка.">Four players and 45 minutes? My thesis recommender finds games in a catalogue of 30,224. Tell it how you like to play and see which game moves to the top.</p>
-          <span class="card-action" data-uk="Підібрати гру">Find a board game</span>
+      <a class="project-card" id="meal-planner" href="meals.html" data-site-link>
+        <div class="card-art meal-art"><img src="assets/meal-planner-day.jpg" alt="" width="1568" height="1162"></div>
+        <div class="card-copy">
+          <h3 data-uk="Є що їсти">Meal planner</h3>
+          <p data-uk="Я зробила застосунок для Mac, у якому планую меню на двох. Підʼєднала до Codex «Сільпо» через MCP, щоб він міг звірити рецепти із запасами вдома й зібрати кошик.">I built a Mac app to plan meals for two. I connected Codex to Silpo via MCP so it can check recipes against my pantry and build a grocery cart.</p>
+          <span class="card-action" data-uk="Скласти меню й перевірити кошик">Plan meals and check the cart</span>
         </div>
       </a>
       <a class="project-card" href="rental.html" data-site-link>
@@ -67,12 +68,11 @@
         </div>
       </a>
     </div>
-    <a class="project-card meal-card" id="meal-planner" href="meals.html" data-site-link>
-      <div class="card-art"><img src="assets/meal-planner-day.jpg" alt="" width="1568" height="1162" loading="lazy"></div>
-      <div class="card-copy">
-        <h3 data-uk="Є що їсти">Meal planner</h3>
-        <p data-uk="Я зробила застосунок для Mac, у якому планую меню на двох. Підʼєднала до Codex «Сільпо» через MCP, щоб він міг звірити рецепти із запасами вдома й зібрати кошик.">I built a Mac app to plan meals for two. I connected Codex to Silpo via MCP so it can check recipes against my pantry and build a grocery cart.</p>
-        <span class="card-action" data-uk="Скласти меню й перевірити кошик">Plan meals and check the cart</span>
+    <a class="project-card wide-card" href="boardgames.html" data-site-link>
+      <div class="card-art game-art"><img src="assets/game-night.webp?v=meeple-pyramid" alt="" width="1023" height="682" loading="lazy"></div>
+      <div class="card-copy"><h3 data-uk="Підбір настільної гри">Board Game Finder</h3>
+        <p data-uk="Вас четверо й маєте 45 хвилин? Для дипломної я зібрала систему, що підбирає ігри з каталогу на 30 224 назви. Вкажи, які правила тобі подобаються, і подивись, як зміниться добірка.">Four players and 45 minutes? My thesis recommender finds games in a catalogue of 30,224. Tell it how you like to play and see which game moves to the top.</p>
+        <span class="card-action" data-uk="Підібрати гру">Find a board game</span>
       </div>
     </a>
   </section>
