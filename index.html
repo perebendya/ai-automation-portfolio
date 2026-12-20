@@ -3,9 +3,9 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-uk="Проєкти · Дарія Кукла">Projects · Dariia Kukla</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
-  <meta name="description" content="Explore Dariia Kukla’s job tracker, board game recommender, rental assistant and automation projects at OBRIO." data-uk-description="Трекер вакансій «Точка росту», підбір настільних ігор та квартир і кейси Дарії Кукли з автоматизації в OBRIO.">
+  <meta name="description" content="Explore Dariia Kukla’s job tracker, meal planner, board game recommender, rental assistant and automation projects at OBRIO." data-uk-description="Трекер вакансій «Точка росту», планування меню з Codex, підбір настільних ігор та квартир і кейси Дарії Кукли з автоматизації в OBRIO.">
   <link rel="stylesheet" href="portfolio-nav.css">
-  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="projects.css?v=matching-covers">
+  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="projects.css?v=meal-planner">
 </head><body>
 <a class="skip" href="#projects" data-uk="До проєктів">Skip to projects</a>
 <header class="portfolio-masthead"><div class="wrap">
@@ -24,6 +24,7 @@
     <h1 data-uk="AI-автоматизації та застосунки">AI automation and apps</h1>
     <p class="intro" data-uk="В OBRIO я зібрала пошук для рекрутерів та автоматизувала звіт про модерацію. Тут можна спробувати й мої власні проєкти — від трекера вакансій до підбору настільної гри на вечір.">At OBRIO I built a search tool for recruiters and automated a weekly moderation report. You can also try my own projects here, from the tracker I use for my job search to a board game finder for game night.</p>
     <div class="intro-links">
+      <a href="#meal-planner" data-uk="Як Codex збирає кошик у «Сільпо»">See how Codex builds a grocery cart</a>
       <a href="#search" data-uk="Перевірити пошук кандидатів">Explore candidate search</a>
       <a href="#funnels" data-uk="Переглянути перевірку воронки">See a funnel review</a>
     </div>
@@ -66,6 +67,29 @@
         </div>
       </a>
     </div>
+    <article class="meal-case" id="meal-planner" aria-labelledby="meal-heading">
+      <div class="meal-copy">
+        <h3 id="meal-heading" data-uk="Є що їсти">What's for dinner?</h3>
+        <p data-uk="Я зробила застосунок для Mac на SwiftUI, щоб планувати меню на тиждень для двох. Codex підбирає страви за нашими смаками й зважає на те, скільки часу ми маємо на готування.">I built a Mac app in SwiftUI to plan a week of meals for two. Codex suggests dishes we both like and have time to cook.</p>
+        <p data-uk="Я підʼєднала до Codex «Сільпо» через MCP. Агент звіряє рецепти із запасами, порівнює ціни й додає в кошик те, чого бракує. Замовлення підтверджую я. Після готування вказую, скільки чого використала, і застосунок оновлює запаси.">I connected Codex to Silpo, a Ukrainian supermarket, via MCP. It checks recipes against my pantry, compares prices and adds missing ingredients to my cart. I confirm the order. After cooking, I record what I used so the app can update my pantry.</p>
+        <div class="meal-example">
+          <h4 data-uk="Скільки гауди докупити?">How much Gouda should I buy?</h4>
+          <p data-uk="На спагеті потрібно 50 г, на фритату — 100 г, на запіканку — ще 50 г. Зміни запас сиру вдома й подивись, скільки бракує.">Spaghetti needs 50 g, a frittata 100 g and a casserole another 50 g. Adjust the amount in the fridge to see how much is missing.</p>
+          <div class="meal-amounts">
+            <label for="gouda-stock"><span data-uk="Вдома">At home</span> <strong id="stock-value">75 g</strong></label>
+            <span><span data-uk="Докупити">To buy</span> <output for="gouda-stock" id="buy-value">125 g</output></span>
+          </div>
+          <input type="range" id="gouda-stock" min="0" max="300" step="5" value="75">
+        </div>
+      </div>
+      <figure class="meal-preview">
+        <a href="assets/meal-planner-day.jpg"><img src="assets/meal-planner-day.jpg" alt="The Today view shows roast chicken, two portions of borscht and a reminder to soak chickpeas. Open the full screenshot." data-uk-src="assets/meal-planner-day.jpg" data-uk-alt="На екрані «Сьогодні» видно запечені гомілки, дві порції борщу й нагадування замочити нут. Відкрити повний скриншот." width="1568" height="1162" loading="lazy"></a>
+        <figcaption>
+          <span data-uk="Коли в Києві сутеніє, застосунок сам перемикає тему.">The app switches themes at sunset in Kyiv.</span>
+          <label><input type="checkbox" id="meal-night"> <span data-uk="Темна тема">Dark mode</span></label>
+        </figcaption>
+      </figure>
+    </article>
   </section>
   <section class="casework" aria-labelledby="case-heading">
     <h2 id="case-heading" data-uk="Робочі кейси з OBRIO">Projects at OBRIO</h2>
@@ -121,6 +145,31 @@
 <footer class="footer"><div class="wrap"><p data-uk="Дарія Кукла · Київ">Dariia Kukla · Kyiv</p><div class="profile-links"><a href="https://github.com/perebendya/ai-automation-portfolio">GitHub</a><a href="https://www.linkedin.com/in/dariia-kukla">LinkedIn</a></div></div></footer>
 <script src="portfolio.js?v=tracker-locales"></script>
 <script>
+  const stock = document.getElementById("gouda-stock");
+  const nightMode = document.getElementById("meal-night");
+  const mealScreen = document.querySelector(".meal-preview img");
+  function showMealScreen() {
+    const src = nightMode.checked ? "assets/meal-planner-night.jpg" : "assets/meal-planner-day.jpg";
+    mealScreen.src = src;
+    mealScreen.parentElement.href = src;
+  }
+  function showShoppingExample() {
+    const grams = document.documentElement.lang === "uk" ? " г" : " g";
+    const needed = 50 + 100 + 50;
+    const atHome = stock.valueAsNumber;
+    document.getElementById("stock-value").textContent = atHome + grams;
+    document.getElementById("buy-value").textContent = Math.max(0, needed - atHome) + grams;
+    stock.setAttribute("aria-valuetext", atHome + grams);
+  }
+  stock.addEventListener("input", showShoppingExample);
+  nightMode.addEventListener("change", showMealScreen);
+  document.addEventListener("portfolio-language", () => {
+    showMealScreen();
+    showShoppingExample();
+  });
+  showMealScreen();
+  showShoppingExample();
+
   const searchExample = document.querySelector(".search-example");
   function showSearchResults() {
     const method = searchExample.querySelector("input:checked").value;

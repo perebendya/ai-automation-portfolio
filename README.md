@@ -14,6 +14,18 @@ On the Today tab, each golden leaf opens a recommended role. Mark it as applied 
 
 ![The Today tab with three recommended roles, one application sent today and a tree showing 18 of 25 applications.](assets/tracker-cover-en.jpg)
 
+<a id="meal-planner"></a>
+
+## What's for dinner? · Meal planning and grocery shopping
+
+I built a Mac app in SwiftUI to plan a week of meals for two. Codex suggests recipes that fit both our tastes and the time we have to cook. I can move meals around on the calendar and check the Today screen for leftovers and prep for tomorrow.
+
+I connected Codex to Silpo, a Ukrainian supermarket, via MCP. It adds up the ingredients across recipes and checks what I have at home and what's already in my cart. It then compares prices and adds the missing items. I review the cart and place the order myself.
+
+For example, three dishes call for 200 g of Gouda. With 75 g in the fridge, I need another 125 g. If I use more cheese than planned for the spaghetti, I record the actual amount. The app updates my pantry so Codex has the correct balance for the next shopping trip. [Adjust the amount of cheese and see what to buy](https://perebendya.github.io/ai-automation-portfolio/?lang=en#meal-planner)
+
+![The Today screen in Ukrainian shows a planned meal, leftover portions and a reminder to soak chickpeas for tomorrow.](assets/meal-planner-day.jpg)
+
 ## Board Game Finder
 
 Four people, 45 minutes before dinner. Which game fits? For my System Analysis thesis, I built a recommender for 30,224 board games. Group size and time narrow the catalogue. Each answer reorders the shortlist and helps the finder choose its next question.
