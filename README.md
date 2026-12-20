@@ -22,7 +22,7 @@ I built a Mac app in SwiftUI to plan a week of meals for two. Codex suggests rec
 
 I connected Codex to Silpo, a Ukrainian supermarket, via MCP. It adds up the ingredients across recipes and checks what I have at home and what's already in my cart. It then compares prices and adds the missing items. I review the cart and place the order myself.
 
-For example, three dishes call for 200 g of Gouda. With 75 g in the fridge, I need another 125 g. If I use more cheese than planned for the spaghetti, I record the actual amount. The app updates my pantry so Codex has the correct balance for the next shopping trip. [Adjust the amount of cheese and see what to buy](https://perebendya.github.io/ai-automation-portfolio/?lang=en#meal-planner)
+If I plan tomato soup for tomorrow, the app reminds me to soak the chickpeas the night before. After cooking, I confirm how much of each ingredient I used and how many portions are left. Codex uses the updated pantry the next time I shop. [Plan meals and check the cart](https://perebendya.github.io/ai-automation-portfolio/meals.html?lang=en) · [Implementation notes](meal-planner/README.en.md)
 
 ![The Today screen in Ukrainian shows a planned meal, leftover portions and a reminder to soak chickpeas for tomorrow.](assets/meal-planner-day.jpg)
 

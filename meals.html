@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-uk="Є що їсти · Дарія Кукла">Meal planner · Dariia Kukla</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
+  <meta name="description" content="Explore a SwiftUI meal planner and see how Codex builds a Silpo grocery cart using MCP." data-uk-description="Трекер харчування на SwiftUI. Склади меню й подивись, як Codex враховує домашні запаси, коли збирає кошик у «Сільпо» через MCP.">
+  <link rel="stylesheet" href="portfolio-nav.css?v=meals">
+  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="meals.css?v=preview2">
+</head><body>
+<a class="skip" href="#menu" data-uk="До вибору страв">Skip to meal selection</a>
+<header class="portfolio-masthead"><div class="wrap">
+  <a class="signature" data-site-link href="index.html"><span class="monogram" aria-hidden="true">dk</span><span data-uk="Дарія Кукла">Dariia Kukla</span></a>
+  <nav aria-label="Portfolio navigation">
+    <a data-site-link href="index.html" data-uk="Проєкти">Projects</a>
+    <a data-site-link href="tracker/" data-uk="Точка росту">Tochka Rostu</a>
+    <a data-site-link href="meals.html" aria-current="page" data-uk="Є що їсти">Meal planner</a>
+    <a data-site-link href="rental.html" data-uk="Пошук житла">Rental assistant</a>
+    <a data-site-link href="report.html" data-uk="Звіт n8n">n8n report</a>
+    <a data-site-link href="boardgames.html" data-uk="Настільні ігри">Board games</a>
+  </nav>
+  <button id="lang" class="language" type="button" lang="uk">Українською</button>
+</div></header>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <h1><span data-uk="Є що">What's for</span> <em data-uk="їсти">dinner?</em></h1>
+      <p data-uk="Щотижня ми з Codex складаємо меню на двох. Він знає, які страви ми любимо, скільки часу маємо на готування і навіть якого діаметра в мене сковорідки.">Every week, Codex and I plan meals for two. It knows which dishes we both like, how much time we have to cook and even the size of my frying pans.</p>
+      <p data-uk="Меню я зберігаю у своєму застосунку для Mac. А щоб одразу зібрати кошик, підʼєднала до Codex «Сільпо» через MCP. Агент звіряє рецепти із запасами й порівнює ціни. Замовлення підтверджую я.">I keep the menu in a Mac app I built. I connected Codex to Silpo, a Ukrainian supermarket, via MCP so it can check my pantry, compare prices and fill the cart. I review the order and check out myself.</p>
+      <a class="primary" href="#menu" data-uk="Скласти меню">Plan a menu</a>
+      <a class="see-app" href="#tour" data-uk="Подивитися екрани">Explore app screens</a>
+    </div>
+    <figure>
+      <a id="today-link" href="assets/meal-planner-day.jpg"><img id="today" src="assets/meal-planner-day.jpg" width="1568" height="1162" data-uk-src="assets/meal-planner-day.jpg" data-uk-alt="Екран «Сьогодні» з планом на день, готовими порціями й нагадуванням замочити нут. Збільшити." alt="Today’s meal, leftovers and a reminder to soak chickpeas. Enlarge screenshot."></a>
+      <figcaption><span data-uk="У Києві сутеніє, і застосунок змінює тему.">The theme changes at sunset in Kyiv.</span>
+        <button type="button" id="night" aria-pressed="false" data-uk="Темна тема">Dark mode</button>
+      </figcaption>
+    </figure>
+  </header>
+  <section id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title" data-uk="Що потрапить у кошик?">What goes in the cart?</h2>
+    <p class="lead" data-uk="Додай страву або прибери її з меню. Список покупок оновиться одразу. У демо лише основні інгредієнти й умовні запаси. Кошик у «Сільпо» не зміниться.">Add or remove a dish to update the list. The demo uses key ingredients and sample pantry quantities. It won’t change your Silpo cart.</p>
+    <div class="workspace">
+      <div>
+        <fieldset id="dishes">
+          <legend data-uk="Меню на кілька днів">Meals for the next few days</legend>
+          <label><img src="assets/meal-chickpea-tomato-soup.jpg" alt=""><span><strong data-uk="Томатний суп із нутом">Tomato and chickpea soup</strong><small data-uk="6 порцій · нут замочити звечора">6 servings · soak chickpeas overnight</small></span><input type="checkbox" value="soup" checked></label>
+          <label><img src="assets/meal-beans-cabbage.jpg" alt=""><span><strong data-uk="Капуста з куркою та квасолею">Cabbage with chicken and beans</strong><small data-uk="4 порції · 45–55 хв">4 servings · 45–55 min</small></span><input type="checkbox" value="stew" checked></label>
+          <label><img src="assets/meal-roast-drumsticks.jpg" alt=""><span><strong data-uk="Запечені гомілки з картоплею">Roast chicken and potatoes</strong><small data-uk="4 порції · 75–85 хв">4 servings · 75–85 min</small></span><input type="checkbox" value="chicken"></label>
+        </fieldset>
+        <label class="stock"><input type="checkbox" id="use-stock" checked><span data-uk="Врахувати продукти, які є вдома">Use ingredients from the pantry</span></label>
+        <a class="jump" href="#cart"><span data-uk="До списку покупок">View shopping list</span> <span id="cart-count"></span> ↓</a>
+      </div>
+      <section class="cart" id="cart" tabindex="-1" aria-labelledby="cart-title">
+        <h3 id="cart-title" data-uk="Список покупок">Shopping list</h3>
+        <div id="items"></div>
+        <span class="sronly" id="list-update" role="status"></span>
+      </section>
+    </div>
+    <div class="explanation">
+      <h3 data-uk="Як я збираю замовлення в «Сільпо»">How I shop at Silpo</h3>
+      <p data-uk="Перед замовленням Codex через MCP перевіряє, що я вже додала в кошик. Якщо в рецептах є спільні інгредієнти, він рахує загальну кількість і підбирає фасування за ціною й акціями.">Before I order, Codex uses MCP to check what I’ve already added to the cart. It combines shared ingredients across recipes and compares pack sizes, prices and offers.</p>
+      <p data-uk="Для зеленого песто в мене окреме правило. Якщо на нього хороша знижка, беремо, навіть коли в меню немає жодної страви з песто.">Green pesto has its own rule. If it’s on sale at a good price, it goes in the cart even when none of the recipes call for it.</p>
+    </div>
+  </section>
+  <section class="tour" id="tour" aria-labelledby="tour-title">
+    <div>
+      <h2 id="tour-title" data-uk="Від плану до вечері">From plan to plate</h2>
+      <div class="choices">
+        <button type="button" aria-pressed="true" data-uk="Календар">Calendar</button>
+        <button type="button" aria-pressed="false" data-uk="Рецепти">Recipes</button>
+        <button type="button" aria-pressed="false" data-uk="Готування">Cooking</button>
+        <button type="button" aria-pressed="false" data-uk="Запаси">Pantry</button>
+      </div>
+      <div class="notes" aria-live="polite">
+        <p data-uk="Я перетягую страви між днями або залишаю їх без дати. Якщо на завтра запланувала суп із нутом, ще сьогодні побачу нагадування замочити нут.">I can drag meals between days or leave them unscheduled. If I plan chickpea soup for tomorrow, I get a reminder to soak the chickpeas tonight.</p>
+        <p hidden data-uk="Якщо вдома є яблука, шукаю рецепти за інгредієнтом. Відкриваю шарлотку, перевіряю, що ще потрібно, й додаю її в план.">When I have apples at home, I search by ingredient. I open the apple cake recipe, check what else I need and add it to my plan.</p>
+        <p hidden data-uk="Звіряюся з фото на кожному кроці й запускаю таймер просто в рецепті. Якщо шарлотці треба ще трохи постояти в духовці, додаю пʼять хвилин одним натисканням.">I follow the photos and start a timer inside the recipe. If the cake needs a little longer in the oven, one click adds five minutes.</p>
+        <p hidden data-uk="Після готування вказую, скільки продуктів використала або скільки залишилося. Коли підтверджую зміни, застосунок оновлює запаси. Саме ці кількості Codex врахує перед наступною закупівлею.">After cooking, I can enter how much I used or how much is left. Once I confirm, the app updates the pantry. Codex uses those quantities the next time I shop.</p>
+      </div>
+    </div>
+    <div class="screens">
+      <a href="assets/meal-planner-calendar.jpg"><img src="assets/meal-planner-calendar.jpg" data-uk-src="assets/meal-planner-calendar.jpg" data-uk-alt="Календар меню й страви без дати. Збільшити." alt="Meal calendar and unscheduled dishes. Enlarge screenshot." loading="lazy"></a>
+      <a hidden href="assets/meal-recipes.jpg"><img src="assets/meal-recipes.jpg" data-uk-src="assets/meal-recipes.jpg" data-uk-alt="Книжка рецептів із відкритою шарлоткою. Збільшити." alt="Recipe library with the apple cake recipe open. Enlarge screenshot." loading="lazy"></a>
+      <a hidden href="assets/meal-recipe-steps-final.jpg"><img src="assets/meal-recipe-steps-final.jpg" data-uk-src="assets/meal-recipe-steps-final.jpg" data-uk-alt="Кроки приготування шарлотки з таймером. Збільшити." alt="Apple cake steps and baking timer. Enlarge screenshot." loading="lazy"></a>
+      <a hidden href="assets/meal-planner-cooking.png"><img src="assets/meal-planner-cooking.png" data-uk-src="assets/meal-planner-cooking.png" data-uk-alt="Підтвердження витрат продуктів після випікання. Збільшити." alt="Confirming ingredients used after baking. Enlarge screenshot." loading="lazy"></a>
+      <button type="button" id="open-screen" data-uk="Збільшити скриншот">Enlarge screenshot</button>
+    </div>
+  </section>
+  <aside class="implementation">
+    <a data-only="uk" href="https://github.com/perebendya/ai-automation-portfolio/blob/main/meal-planner/README.md">Технічна реалізація на GitHub →</a>
+    <a data-only="en" href="https://github.com/perebendya/ai-automation-portfolio/blob/main/meal-planner/README.en.md">Explore the implementation on GitHub →</a>
+  </aside>
+</main>
+<footer class="footer"><div class="wrap"><p data-uk="Дарія Кукла · Київ">Dariia Kukla · Kyiv</p><div class="profile-links"><a href="https://github.com/perebendya/ai-automation-portfolio">GitHub</a><a href="https://www.linkedin.com/in/dariia-kukla">LinkedIn</a></div></div></footer>
+<dialog id="zoom">
+  <form method="dialog"><button type="button" id="zoom-fit" data-uk="Умістити">Fit image</button><button data-uk="Закрити">Close</button></form>
+  <div class="zoom-scroll" tabindex="0" role="region" aria-label="Zoom"><img alt=""></div>
+</dialog>
+<script src="portfolio.js?v=tracker-locales"></script>
+<script src="meals.js?v=preview2"></script>
+</body></html>

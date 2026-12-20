@@ -10,12 +10,23 @@
   const localizedImages = Array.from(languageRoot.querySelectorAll("img[data-uk-src]"), image => ({
     image, en: [image.getAttribute("src"), image.alt], uk: [image.dataset.ukSrc, image.dataset.ukAlt]
   }));
+  // Demos share this script, including pages with their own release cycle.
+  const nav = document.querySelector(".portfolio-masthead nav");
+  const projects = nav.querySelector('a[href$="index.html"]');
+  if (projects && !nav.querySelector('a[href$="meals.html"]')) {
+    const meals = document.createElement("a");
+    meals.href = new URL("meals.html", projects.href).href;
+    meals.dataset.siteLink = "";
+    meals.dataset.uk = "Є що їсти";
+    meals.textContent = "Meal planner";
+    const tracker = nav.querySelector('a[data-uk="Точка росту"]');
+    (tracker || projects).after(meals);
+  }
   const translations = Array.from(languageRoot.querySelectorAll("[data-uk]"), node => ({
     node, en: node.textContent, uk: node.dataset.uk
   }));
   const meta = document.querySelector('meta[name="description"]');
   const englishDescription = meta.content;
-  const nav = document.querySelector(".portfolio-masthead nav");
   const toggle = document.getElementById("lang");
 
   const narrowScreen = window.matchMedia("(max-width: 640px)");
