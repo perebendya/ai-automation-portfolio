@@ -45,6 +45,10 @@ I use Codex to plan meals around two people’s preferences, time and kitchen eq
 
 The [web demo](https://perebendya.github.io/ai-automation-portfolio/meals.html?lang=en#menu) pauses after planning so you can review the week before shopping. [JavaScript](../meals.js) simulates the steps with short timers. You can skip the pauses, and reduced motion skips them automatically.
 
+“Try the demo” opens a full-window dialog. On a phone you can switch days, and long cart and pantry lists are paginated. Escape returns you to the case study.
+
+`previewPhotos()` picks three distinct dishes from the selected week. Choosing fish without meat puts a tuna dish first. Captions and photos share recipe IDs with the calendar. Preview images are AI-generated. The Mac screenshots use a sample month and a shortened apple cake recipe.
+
 1. `week()` maps four dietary choices, three goals and two cooking schedules to 24 different weekly menus. Each day has breakfast, lunch and dinner. Quick meals use canned chickpeas. With batch cooking, Tuesday dinner doubles as Wednesday lunch. The calorie deficit option shows lighter meal ideas without estimating individual energy needs.
 2. Each entry in `meals` has two localized names and ingredient quantities for two people. After any Friday dinner swap, `basket()` sums quantities by ingredient ID across the week and subtracts `pantry` stock once if enabled.
 3. For each shortfall, it compares pack combinations from `shelf` and picks the cheapest sufficient set. Ties favour less surplus. The default plan needs 840 g of yogurt. A 900 g tub costs ₴109, while three 300 g tubs cost ₴132.

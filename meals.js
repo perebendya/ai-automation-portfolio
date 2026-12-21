@@ -2,7 +2,7 @@ const night = document.querySelector('#night');
 const today = document.querySelector('#today');
 function showTheme() {
   const suffix = night.getAttribute('aria-pressed') === 'true' ? 'night' : 'day';
-  today.src = 'assets/meal-planner-' + suffix + '.jpg';
+  today.src = 'assets/meal-planner-' + suffix + '.jpg?v=full';
   today.parentElement.href = today.src;
 }
 night.addEventListener('click', () => {
@@ -31,7 +31,7 @@ document.querySelectorAll('#today-link, .screens a').forEach(link => {
     enlarged.alt = link.querySelector('img').alt;
     zoom.setAttribute('aria-label', enlarged.alt);
     zoom.showModal();
-    showZoom(true);
+    showZoom(false);
   });
 });
 zoom.addEventListener('click', event => { if (event.target === zoom) zoom.close(); });
@@ -117,14 +117,44 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     const time=quick()?tr('На одну страву є 20 хвилин.','We have 20 minutes per dish.'):tr('Можемо готувати до години й залишати порції на завтра.','We can spend up to an hour cooking and save portions for tomorrow.');
     return [food, goal, time].join(' ');
   }
+  // Three 3x3 photo sheets. Coordinates follow the recipe IDs used by week().
+  const sheets=[
+    ['fishPasta','fishSalad','fishBowl','tuna','hummus','cheeseWrap','vegPasta','tofuSalad','vegTray'],
+    ['oats','curd','fruit','egg','scramble','omelet','skillet','chickenSalad','tray'],
+    ['yogurt','toast','beanToast','salad','bowl','rice','beanStew','fastSoup','stew']
+  ];
+  function dishPhoto(key) {
+    const sheet=sheets.findIndex(row=>row.includes(key));
+    if(sheet<0) {
+      const file=key==='pasta'?'chicken-spaghetti':'chickpea-tomato-soup';
+      return '<img src="assets/meal-'+file+'.jpg?v=2" alt="">';
+    }
+    const index=sheets[sheet].indexOf(key);
+    return '<span class="food-photo" aria-hidden="true" style="background-image:url(assets/meal-dishes-'+
+      (sheet+1)+'.webp);background-position:'+(index%3*50)+'% '+(Math.floor(index/3)*50)+'%"></span>';
+  }
+  function previewPhotos() {
+    const plan=week();
+    const [breakfast,lunch,main]=plan[0];
+    const dinner=plan[1][2],weekend=plan[5][2];
+    const goal=selection('goal');
+    const fish=quick()?plan[6][1]:weekend;
+    const picks={
+      all:[goal==='light'?dinner:main,plan[4][2],quick()&&goal==='light'?plan[1][0]:breakfast],
+      meat:[goal==='light'?dinner:main,breakfast,quick()?lunch:weekend],
+      fish:[goal==='protein'?fish:dinner,breakfast,quick()?plan[4][2]:fish],
+      veg:[goal==='protein'?plan[3][2]:dinner,breakfast,weekend]
+    }[selection('diet')];
+    const keys=[...new Set([...picks,main,lunch,...plan.flat()])].slice(0,3);
+    return keys.map(key=>'<figure data-dish="'+key+'"><div>'+dishPhoto(key)+
+      '</div><figcaption>'+tr(...meals[key])+'</figcaption></figure>').join('');
+  }
   function updateBrief() {
     const request=tr('Склади меню на тиждень для двох. ','Plan a week of meals for two. ')+preferences()+
       tr(' Покажи сніданки, обіди й вечері.',' Include breakfast, lunch and dinner.');
     get('request').textContent=get('prompt').textContent=request;
     get('goal-help').textContent=goalHelp();
-    const art=get('brief-art');
-    const photos=hasMeat() ? ['chickpea-tomato-soup','beans-cabbage','roast-drumsticks'] : ['chickpea-tomato-soup'];
-    art.innerHTML=photos.map(file=>'<img src="assets/meal-'+file+'.jpg" alt="">').join('');
+    get('brief-art').innerHTML=previewPhotos();
   }
   function friday() {
     if (get('swap').checked) return hasFish() ? 'hummus' : 'cheeseWrap';
@@ -343,7 +373,7 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     get('log').innerHTML=log.map(([title],i)=>
       '<li class="'+(i<step?'done':i===step?'active':'')+'"><span aria-hidden="true">'+(i<step?'✓':i+1)+'</span>'+title+'</li>').join('');
     let visual;
-    if(!shopping()) visual='<div class="dish-strip" aria-hidden="true">'+get('brief-art').innerHTML+'</div>';
+    if(!shopping()) visual='<div class="dish-strip">'+get('brief-art').innerHTML+'</div>';
     else {
       const yogurt=data.lines.find(line=>line.id==='yogurt');
       const deals=data.lines.filter(line=>favourites.includes(line.id));
@@ -357,6 +387,7 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     }
     get('preview').innerHTML=visual+'<p>'+log[step][1]+'</p>';
     get('week-status').textContent=log[step].join('. ');
+    fitStage();
   }
   function render() {
     updateBrief();
@@ -374,11 +405,16 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     if(view==='checkout') renderCart();
     if(view==='journey') renderJourney();
     if(view==='kitchen') renderKitchen();
+    layoutDemo();
   }
   function show(name) {
     clearTimeout(timer);
     cancelFlights();
     view=name;
+    get('menu').dataset.view=name;
+    if(name==='result') showingDeals=false;
+    if(name==='checkout') {cartPage=0;showInfo=false;}
+    if(name==='preferences') prefPage=0;
     get('skip-delivery').hidden=!(name==='journey'||(name==='kitchen'&&introducing));
     for(const id of ['preferences','run','result','checkout','journey','kitchen']) get(id).hidden=name!==id;
     get('menu').hidden=false;
@@ -386,7 +422,7 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     get('skip-run').hidden=name!=='run';
     render();
     get('menu-title').focus({preventScroll:true});
-    get('menu').scrollIntoView({block:'start'});
+    fitStage();
     if(name!=='run') get('week-status').textContent=get('menu-title').textContent;
   }
   function finish() {
@@ -408,29 +444,146 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     show('run');
     timer=setTimeout(advance,1550);
   }
-  function configure() {show('preferences');}
+  const demo=get('demo'), stage=get('stage'), menu=get('menu');
+  const guided=matchMedia('(max-width:760px), (max-height:500px) and (max-width:900px)');
+  const split=matchMedia('(max-width:990px)');
+  let prefPage=0, planDay=0, cartPage=0, stockPage=0, stageScale=1;
+  let showingDeals=false, showInfo=false;
+  function fitStage() {
+    if(!demo.open) return;
+    const scale=Math.min(1,(stage.clientHeight-4)/menu.offsetHeight);
+    stageScale=scale;
+    menu.style.transform='scale('+scale+')';
+  }
+  new ResizeObserver(fitStage).observe(menu);
+  function updatePreferences() {
+    const small=guided.matches;
+    Array.from(form.querySelectorAll('fieldset')).forEach((field,i)=>field.hidden=small&&i!==prefPage);
+    get('next-pref').hidden=!small||prefPage===2;
+    get('prev-pref').hidden=!small||prefPage===0;
+    form.querySelector('[type=submit]').hidden=small&&prefPage!==2;
+    form.dataset.page=prefPage;
+  }
+  function goPref(delta) {
+    prefPage=Math.max(0,Math.min(2,prefPage+delta));
+    updatePreferences();
+    fitStage();
+    form.querySelector('fieldset:not([hidden]) :checked').focus({preventScroll:true});
+  }
+  function updatePlanDay() {
+    const list=get('plan-days');
+    list.innerHTML=days.map((day,i)=>'<button data-date="'+i+'" aria-pressed="'+(i===planDay)+'">'+tr(...day)+'</button>').join('');
+    Array.from(get('schedule').tBodies[0].rows).forEach((row,i)=>row.hidden=split.matches&&i!==planDay);
+  }
+  // Change the visible rows instead of scrolling a second surface inside the demo.
+  function paginate() {
+    const stock=view==='kitchen'&&inPantry;
+    if(!stock && view!=='checkout') return;
+    const controls=get(stock?'stock-pages':'cart-pages');
+    const rows=Array.from(menu.querySelectorAll(stock?'#inventory tbody tr':'#receipt li'));
+    const height=stage.clientHeight;
+    const size=height<430 ? (stock?4:3) : stock ? (innerWidth<=680?(height>685?4:3):Math.max(5,Math.min(11,Math.floor((height-250)/55)))) :
+      (height<620?3:height<800?4:5);
+    const pages=Math.ceil(rows.length/size);
+    const page=Math.max(0,Math.min(pages-1,stock?stockPage:cartPage));
+    if(stock) stockPage=page; else cartPage=page;
+    rows.forEach((row,i)=>row.hidden=Math.floor(i/size)!==page);
+    controls.innerHTML='<button data-by="-1" aria-label="'+tr('Попередня сторінка','Previous page')+'" '+(!page?'disabled':'')+'>‹</button>'+
+      '<span aria-live="polite">'+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+tr(' з ',' of ')+rows.length+'</span>'+
+      '<button data-by="1" aria-label="'+tr('Наступна сторінка','Next page')+'" '+(page+1>=pages?'disabled':'')+'>›</button>';
+    controls.hidden=pages<=1;
+  }
+  function layoutDemo() {
+    if(!demo.open) return;
+    const index={preferences:1,run:shopping()?3:2,result:2,checkout:3,journey:4,kitchen:5}[view];
+    get('progress-label').textContent=tr('Крок ','Step ')+index+tr(' із 5',' of 5');
+    get('demo-lang').textContent=tr('EN','UA');
+    get('demo-lang').setAttribute('aria-label',tr('Switch to English','Перейти на українську'));
+    if(view==='preferences') updatePreferences();
+    if(view==='result') {
+      get('result').classList.toggle('pick-deals',split.matches&&showingDeals);
+      updatePlanDay();
+    }
+    if(view==='checkout') {
+      get('checkout').classList.toggle('show-info',guided.matches&&showInfo);
+      get('cart-info').textContent=showInfo?tr('← До кошика','← Back to cart'):tr('Як агент зібрав кошик?','How did the agent shop?');
+    }
+    paginate();
+    fitStage();
+  }
+  for(const id of ['cart-pages','stock-pages']) get(id).addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    const by=Number(button.dataset.by);
+    if(id==='cart-pages') cartPage+=by; else stockPage+=by;
+    paginate();fitStage();
+    const target=get(id).querySelector('[data-by="'+by+'"]:enabled')||get(id).querySelector('button:enabled');
+    target?.focus({preventScroll:true});
+  });
+  get('prev-pref').addEventListener('click',()=>goPref(-1));
+  get('next-pref').addEventListener('click',()=>goPref(1));
+  get('plan-days').addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    planDay=Number(button.dataset.date);
+    updatePlanDay();
+    get('plan-days').children[planDay].focus({preventScroll:true});
+  });
+  get('back-deals').addEventListener('click',()=>{
+    showingDeals=false;layoutDemo();
+    get('jump-deals').focus({preventScroll:true});
+  });
+  get('cart-info').addEventListener('click',()=>{showInfo=!showInfo;layoutDemo();});
+  get('demo-lang').addEventListener('click',()=>get('lang').click());
+  window.addEventListener('resize',layoutDemo);
+  function configure() {get('swap').checked=false;planDay=0;show('preferences');}
+  function openDemo() {
+    if(demo.open) return;
+    if(location.hash!=='#menu') history.pushState({mealDemo:true},'','#menu');
+    demo.showModal();
+    configure();
+  }
+  function closeDemo() {
+    clearTimeout(timer);
+    cancelFlights();
+    view=null;
+    menu.hidden=true;
+    demo.close();
+    if(location.hash==='#menu') {
+      if(history.state?.mealDemo) history.back();
+      else history.replaceState(null,'',location.pathname+location.search);
+    }
+    document.querySelector('.hero a[href="#menu"]').focus({preventScroll:true});
+  }
+  get('exit-demo').addEventListener('click',closeDemo);
+  demo.addEventListener('cancel',event=>{event.preventDefault();closeDemo();});
+  function syncDemo() {
+    if(location.hash==='#menu') openDemo();
+    else if(demo.open) closeDemo();
+  }
+
   document.querySelectorAll('a[href="#menu"]').forEach(anchor=>anchor.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
-    if(location.hash!=='#menu') history.pushState(null,'','#menu');
-    configure();
+    openDemo();
   }));
-  form.addEventListener('change',updateBrief);
+  form.addEventListener('change',()=>{updateBrief();fitStage();});
   form.addEventListener('submit',event=>{
     event.preventDefault();
+    if(guided.matches&&prefPage<2) {goPref(1);return;}
     get('swap').checked=false;
     start(0);
   });
   get('skip-run').addEventListener('click',finish);
   get('change').addEventListener('click',configure);
   get('swap').addEventListener('change',()=>{
-    renderPlan();
+    planDay=4;renderPlan();updatePlanDay();
     get('week-status').textContent=tr('Вечеря в пʼятницю — ','Friday dinner — ')+tr(...meals[friday()]);
   });
   get('favorites').addEventListener('change',renderPicks);
   get('jump-deals').addEventListener('click',()=>{
+    showingDeals=true;layoutDemo();
     get('deals-title').focus({preventScroll:true});
-    get('deals').scrollIntoView({block:'start'});
   });
   get('search').addEventListener('click',()=>start(2));
   get('back-plan').addEventListener('click',()=>show('result'));
@@ -456,7 +609,7 @@ document.querySelector('#open-screen').addEventListener('click', () => {
   function fly(from,to,delay) {
     if(reduced.matches) return;
     const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
-    const dx=b.left+b.width/2-a.left-a.width/2, dy=b.top+b.height/2-a.top-a.height/2;
+    const dx=(b.left+b.width/2-a.left-a.width/2)/stageScale, dy=(b.top+b.height/2-a.top-a.height/2)/stageScale;
     const flight=from.animate([
       {transform:'translate(0,0) scale(1)',opacity:1},
       {transform:'translate('+dx*.48+'px,'+(dy*.45-48)+'px) rotate(14deg) scale(1.35)',opacity:1,offset:.5},
@@ -527,8 +680,8 @@ document.querySelector('#open-screen').addEventListener('click', () => {
           token.textContent=icon;
           token.className='unpacking';
           token.setAttribute('aria-hidden','true');
-          token.style.left=rect.left-frame.left+'px';
-          token.style.top=rect.top-frame.top+'px';
+          token.style.left=(rect.left-frame.left)/stageScale+'px';
+          token.style.top=(rect.top-frame.top)/stageScale+'px';
           get('kitchen').append(token);
           fly(token,get('pantry-tab'),90*index);
         });
@@ -597,9 +750,7 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     const rows=ingredients(slot).map(({id,home,delivery})=>'<li data-ingredient="'+id+'">'+icon(id)+
       '<div><b>'+product(id)+'</b><div class="sources">'+source(id,delivery,tr('Із «Сільпо»','From Silpo'))+
       source(id,home,tr('Удома','At home'))+'</div></div></li>').join('');
-    const picture={soup:'chickpea-tomato-soup',fastSoup:'chickpea-tomato-soup',stew:'beans-cabbage'}[slot.key];
-    const plate=picture?'<img src="assets/meal-'+picture+'.jpg" alt="">':
-      '<div class="plate" aria-hidden="true">'+dishIcons[slot.key]+'</div>';
+    const plate=dishPhoto(slot.key);
     const portions=group.length===2?tr('4 порції','4 servings'):tr('2 порції','2 servings');
     const when=group.map(i=>slotLabel(i)).join(' / ');
     const action=introducing&&!cooking?tr('Розкладаємо покупки…','Unpacking…'):ready?tr('Готово ✓','Ready ✓'):cooking||introducing?tr('Готуємо…','Cooking…'):
@@ -622,9 +773,11 @@ document.querySelector('#open-screen').addEventListener('click', () => {
       (cooking ? cookingMessage() : tr('Додаємо покупки до запасів…','Unpacking your delivery…')):
       inPantry?tr('Залишки після готування','Stock after cooking'):
       tr('Виберіть страву в календарі','Pick a meal in the calendar');
-    if(inPantry) return renderStock();
+    get('stock-pages').hidden=!inPantry;
+    if(inPantry) { renderStock();paginate();fitStage();return; }
     renderGrid();
     renderRecipe();
+    fitStage();
     if(cooking) animateIngredients();
   }
   function animateIngredients() {
@@ -698,7 +851,7 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     if(event.target.closest('#cook')) startCooking();
   });
   for(const tab of ['plan-tab','pantry-tab']) get(tab).addEventListener('click',()=>{
-    inPantry=tab==='pantry-tab';
+    stockPage=0;inPantry=tab==='pantry-tab';
     renderKitchen();
   });
   get('approve').addEventListener('click',deliver);
@@ -707,6 +860,6 @@ document.querySelector('#open-screen').addEventListener('click', () => {
   get('skip-delivery').addEventListener('click',skipDelivery);
 
   document.addEventListener('portfolio-language',()=>{if(view)render();});
-  window.addEventListener('hashchange',()=>{if(location.hash==='#menu' && get('menu').hidden)configure();});
-  if(location.hash==='#menu') configure();
+  window.addEventListener('hashchange',syncDemo);
+  syncDemo();
 })();

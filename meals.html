@@ -5,7 +5,7 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
   <meta name="description" content="Explore a SwiftUI meal planner and see how Codex builds a Silpo grocery cart using MCP." data-uk-description="Трекер харчування на SwiftUI. Склади меню на тиждень і подивись, як Codex враховує домашні запаси, коли збирає кошик у «Сільпо» через MCP.">
   <link rel="stylesheet" href="portfolio-nav.css?v=meals">
-  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="meals.css?v=kitchen-1">
+  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="meals.css?v=studio-1">
 </head><body>
 <a class="skip" href="#menu" data-uk="До демо меню">Skip to meal demo</a>
 <header class="portfolio-masthead"><div class="wrap">
@@ -26,16 +26,24 @@
       <h1><span data-uk="Є що">What's for</span> <em data-uk="їсти">dinner?</em></h1>
       <p data-uk="Щотижня ми з Codex складаємо меню на двох. Він знає, які страви ми любимо, скільки часу маємо на готування і навіть якого діаметра в мене сковорідки.">Every week, Codex and I plan meals for two. It knows which dishes we both like, how much time we have to cook and even the size of my frying pans.</p>
       <p data-uk="Меню я зберігаю у своєму застосунку для Mac. А щоб одразу зібрати кошик, підʼєднала до Codex «Сільпо» через MCP. Агент звіряє рецепти із запасами й порівнює ціни. Замовлення підтверджую я.">I keep the menu in a Mac app I built. I connected Codex to Silpo, a Ukrainian supermarket, via MCP so it can check my pantry, compare prices and fill the cart. I review the order and check out myself.</p>
-      <a class="primary" href="#menu" data-uk="Скласти меню">Plan a menu</a>
+      <a class="primary" href="#menu" aria-haspopup="dialog" data-uk="Спробувати демо">Try the demo</a>
       <a class="see-app" href="#tour" data-uk="Подивитися екрани">Explore app screens</a>
     </div>
     <figure>
-      <a id="today-link" href="assets/meal-planner-day.jpg"><img id="today" src="assets/meal-planner-day.jpg" width="1568" height="1162" data-uk-src="assets/meal-planner-day.jpg" data-uk-alt="Екран «Сьогодні» з планом на день, готовими порціями й нагадуванням замочити нут. Збільшити." alt="Today’s meal, leftovers and a reminder to soak chickpeas. Enlarge screenshot."></a>
+      <a id="today-link" href="assets/meal-planner-day.jpg?v=full"><img id="today" src="assets/meal-planner-day.jpg?v=full" width="2240" height="1660" data-uk-src="assets/meal-planner-day.jpg?v=full" data-uk-alt="Екран «Сьогодні» з планом на день, готовими порціями й нагадуванням замочити нут. Збільшити." alt="Today’s meal, leftovers and a reminder to soak chickpeas. Enlarge screenshot."></a>
       <figcaption><span data-uk="У Києві сутеніє, і застосунок змінює тему.">The theme changes at sunset in Kyiv.</span>
         <button type="button" id="night" aria-pressed="false" data-uk="Темна тема">Dark mode</button>
       </figcaption>
     </figure>
   </header>
+  <dialog id="demo" aria-labelledby="menu-title">
+    <div class="demo-bar">
+      <b data-uk="Є що їсти">What’s for dinner?</b>
+      <span id="progress-label"></span>
+      <button id="demo-lang" type="button"></button>
+      <button id="exit-demo" type="button"><span data-uk="Вийти з демо">Exit demo</span><span aria-hidden="true">×</span></button>
+    </div>
+    <div id="stage">
   <section id="menu" aria-labelledby="menu-title" hidden>
     <header class="week-header">
       <h2 id="menu-title" tabindex="-1" data-uk="Меню на тиждень для двох">A week of meals for two</h2>
@@ -43,7 +51,6 @@
       <button type="button" id="skip-delivery" class="text-link" hidden data-uk="Одразу до плану">Skip to plan</button>
       <button type="button" id="change" class="text-link" data-uk="Змінити вибір" hidden>Change preferences</button>
     </header>
-    <p class="disclaimer" data-uk="Це демо. Ціни, акції й запаси умовні. Запитів до Codex або «Сільпо» немає.">Simulation only. Prices, offers and pantry quantities are illustrative. No requests go to Codex or Silpo.</p>
     <form id="preferences">
       <div class="options">
         <fieldset>
@@ -65,10 +72,13 @@
           <label><input type="radio" name="time" value="quick"><span data-uk="До 20 хвилин">Up to 20 minutes</span></label>
           <label><input type="radio" name="time" value="batch" checked><span data-uk="До години, на кілька прийомів їжі">Up to an hour, with leftovers</span></label>
         </fieldset>
-        <button type="submit" class="primary" data-uk="Підібрати страви">Find meals</button>
+        <div class="option-actions">
+        <button type="button" id="prev-pref" class="text-link" hidden data-uk="Назад">Back</button>
+        <button type="button" id="next-pref" class="primary" hidden data-uk="Далі">Continue</button>
+        <button type="submit" class="primary" data-uk="Підібрати страви">Find meals</button></div>
       </div>
       <aside class="brief">
-        <div class="dish-strip" id="brief-art" aria-hidden="true"></div>
+        <div class="dish-strip" id="brief-art"></div>
         <div class="brief-copy">
           <h3 data-uk="Запит до Codex">Your request to Codex</h3>
           <p id="request" aria-live="polite"></p>
@@ -86,17 +96,19 @@
     <div id="result" hidden>
       <div class="week-summary">
         <p id="chosen"></p>
-        <button class="text-link" id="jump-deals" data-uk="Вибрати улюблені продукти ↓">Pick your favourites ↓</button>
+
       </div>
       <div class="result-layout">
         <div id="plan">
-          <table id="schedule"></table>
+          <div id="plan-days"></div><table id="schedule"></table>
           <div class="preferences">
             <label><input type="checkbox" id="swap"><span id="swap-label"></span></label>
             <label><input type="checkbox" id="stock" checked><span data-uk="Врахувати запаси вдома">Use pantry stock</span></label>
           </div>
         </div>
+        <button class="primary" id="jump-deals" data-uk="Вибрати улюблені продукти">Pick favourites</button>
         <aside class="deals" id="deals">
+          <button id="back-deals" class="text-link" data-uk="← До меню">← Back to menu</button>
           <h3 tabindex="-1" id="deals-title" data-uk="На що шукати акції?">What should I look for on sale?</h3>
           <p data-uk="Виберіть улюблені продукти. Якщо на них є знижка, агент додасть їх до кошика, навіть якщо їх немає в меню.">Pick your favourites. If they’re on sale, the agent will add them even if they’re not on the menu.</p>
           <div id="favorites" role="group" aria-labelledby="deals-title"></div>
@@ -106,6 +118,7 @@
       </div>
     </div>
     <div id="checkout" hidden>
+      <button id="cart-info" class="text-link"></button>
       <div class="recap">
         <h3 id="verdict"></h3>
         <div id="explain"></div>
@@ -119,7 +132,7 @@
         <div class="app-top"><b data-uk="Сільпо">Silpo</b><span data-uk="Демо">Demo</span></div>
         <div class="cart-head"><h3 id="cart-title" data-uk="Кошик">Cart</h3><span id="count"></span></div>
         <ul id="receipt" tabindex="0" aria-labelledby="cart-title"></ul>
-        <div id="totals"></div>
+        <div class="pages" id="cart-pages"></div><div id="totals"></div>
         <button type="button" id="approve"></button>
         <p id="handoff"></p>
       </section>
@@ -375,7 +388,7 @@
             <div id="meal-grid"></div>
             <div id="recipe-view"></div>
           </div>
-          <div id="inventory" hidden></div>
+          <div id="inventory" hidden></div><div class="pages" id="stock-pages" hidden></div>
         </div>
       </div>
       <div class="kitchen-actions">
@@ -385,6 +398,9 @@
     </div>
     <div class="sronly" role="status" id="week-status" aria-atomic="true"></div>
   </section>
+    </div>
+    <div class="demo-foot" data-uk="Демо з умовними цінами й запасами. Без запитів до Codex і «Сільпо».">Sample prices and stock. No requests to Codex or Silpo.</div>
+  </dialog>
   <section class="tour" id="tour" aria-labelledby="tour-title">
     <div>
       <h2 id="tour-title" data-uk="Від плану до вечері">From plan to plate</h2>
@@ -402,9 +418,9 @@
       </div>
     </div>
     <div class="screens">
-      <a href="assets/meal-planner-calendar.jpg"><img src="assets/meal-planner-calendar.jpg" data-uk-src="assets/meal-planner-calendar.jpg" data-uk-alt="Календар меню й страви без дати. Збільшити." alt="Meal calendar and unscheduled dishes. Enlarge screenshot." loading="lazy"></a>
+      <a href="assets/meal-planner-calendar.jpg?v=full"><img src="assets/meal-planner-calendar.jpg?v=full" data-uk-src="assets/meal-planner-calendar.jpg?v=full" data-uk-alt="Календар меню й страви без дати. Збільшити." alt="Meal calendar and unscheduled dishes. Enlarge screenshot." loading="lazy"></a>
       <a hidden href="assets/meal-recipes.jpg"><img src="assets/meal-recipes.jpg" data-uk-src="assets/meal-recipes.jpg" data-uk-alt="Книжка рецептів із відкритою шарлоткою. Збільшити." alt="Recipe library with the apple cake recipe open. Enlarge screenshot." loading="lazy"></a>
-      <a hidden href="assets/meal-recipe-steps-final.jpg"><img src="assets/meal-recipe-steps-final.jpg" data-uk-src="assets/meal-recipe-steps-final.jpg" data-uk-alt="Кроки приготування шарлотки з таймером. Збільшити." alt="Apple cake steps and baking timer. Enlarge screenshot." loading="lazy"></a>
+      <a hidden href="assets/meal-recipe-steps-final.jpg?v=full"><img src="assets/meal-recipe-steps-final.jpg?v=full" data-uk-src="assets/meal-recipe-steps-final.jpg?v=full" data-uk-alt="Усі три кроки приготування шарлотки з фото й таймером. Збільшити." alt="All three apple cake steps and the baking timer. Enlarge screenshot." loading="lazy"></a>
       <a hidden href="assets/meal-planner-cooking.png"><img src="assets/meal-planner-cooking.png" data-uk-src="assets/meal-planner-cooking.png" data-uk-alt="Підтвердження витрат продуктів після випікання. Збільшити." alt="Confirming ingredients used after baking. Enlarge screenshot." loading="lazy"></a>
       <button type="button" id="open-screen" data-uk="Збільшити скриншот">Enlarge screenshot</button>
     </div>
@@ -420,5 +436,5 @@
   <div class="zoom-scroll" tabindex="0" role="region" aria-label="Zoom"><img alt=""></div>
 </dialog>
 <script src="portfolio.js?v=tracker-locales"></script>
-<script src="meals.js?v=kitchen-1"></script>
+<script src="meals.js?v=studio-1"></script>
 </body></html>
