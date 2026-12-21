@@ -20,7 +20,10 @@
 .tracker-art, .meal-art { height:auto; aspect-ratio:16 / 9; }
 .meal-art > img { object-position:50% 26%; }
 #meal-planner { scroll-margin-top:1.5rem; }
-.game-art > img { object-position:50% 52%; }
+.game-art { display:flex; justify-content:center; align-items:center; gap:5%; padding:2.3rem 5%; background:linear-gradient(135deg,#eed9b8,#faf0dc); }
+.game-art > img { width:auto; max-width:29%; height:clamp(90px,12vw,150px); object-fit:contain; filter:drop-shadow(0 8px 6px #402a162a); }
+.game-art > img:first-child { transform:rotate(-6deg); }
+.game-art > img:last-child { transform:rotate(6deg); }
 .rental-art > img { object-position:50% 72%; }
 /* A small view of the moderation workflow, from the Slack channels to the report. */
 .report-art {

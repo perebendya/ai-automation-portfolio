@@ -2,7 +2,7 @@
 
 I built this recommender for my bachelor’s thesis in System Analysis. Choose a table size and time budget to see games that fit. Optional preference questions then reorder the shortlist. Both the website and the Python app use the full thesis snapshot of **30,224 board games**, the same 60 questions and the same trained model.
 
-[Find a board game](https://perebendya.github.io/ai-automation-portfolio/boardgames.html?lang=en) · [Підібрати настільну гру](https://perebendya.github.io/ai-automation-portfolio/boardgames.html?lang=uk)
+[Find a board game](https://perebendya.github.io/ai-automation-portfolio/boardgames.html?lang=en#finder) · [Підібрати настільну гру](https://perebendya.github.io/ai-automation-portfolio/boardgames.html?lang=uk#finder)
 
 ## How a recommendation is made
 
