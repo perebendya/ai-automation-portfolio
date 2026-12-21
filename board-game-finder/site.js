@@ -20,8 +20,11 @@ const play=el('play'), form=el('finder'), answers=el('answers');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const rounds=[];
 let worker, ready=false, failed=false, loadProgress, result, request=0, pending=false;
-let mode='setup', maxQuestions=12, page=0, nextFocus, direction=1, entering=false;
-const pieces=()=>innerHeight<610 ? 2 : innerHeight<740 || innerWidth<520 ? 3 : 4;
+let mode='setup', maxQuestions=12, listOrigin, nextFocus, direction=1, entering=false;
+const batchSize=10;
+const hasFilters=()=>Object.values(filters()).some(Boolean);
+const hasPreferences=()=>rounds.some(a=>a.value!=='s');
+const topTitle=()=>tr('Top games','Топ ігор');
 const focus=id=>el(id).focus({preventScroll:true});
 const isValid=()=>form.checkValidity();
 const on=(id,callback)=>el(id).addEventListener('click',callback);
@@ -86,7 +89,8 @@ function showGame(g) {
 // Keep the same DOM node for a returning game so its cover and focus survive a rerank.
 function gameRows(list,games,offset=0,motion=true) {
   const full=list.id==='games';
-  const old=new Map(Array.from(list.children,row=>[row.dataset.game,{row,y:row.getBoundingClientRect().top}]));
+  const old=new Map();
+  if(!offset) for(const row of list.children)old.set(row.dataset.game,{row,y:full?0:row.getBoundingClientRect().top});
   const rows=games.map((game,i)=>{
     const key=String(game.id);
     let row=old.get(key)?.row;
@@ -97,7 +101,7 @@ function gameRows(list,games,offset=0,motion=true) {
       button.setAttribute('aria-haspopup','dialog');
       button.append(textElement('span','','place'));
       const image=cover(game);
-      if(image)button.append(image);
+      if(image){if(full)image.loading='lazy';button.append(image);}
       button.append(textElement('span','','description'));
       row.append(button);
     }
@@ -110,7 +114,8 @@ function gameRows(list,games,offset=0,motion=true) {
     return row;
   });
   const stillFocused=list.contains(document.activeElement)?document.activeElement:null;
-  list.replaceChildren(...rows);
+  if(offset)list.append(...rows);
+  else list.replaceChildren(...rows);
   if(stillFocused?.isConnected)stillFocused.focus({preventScroll:true});
   if(!motion || reduce.matches)return;
   rows.forEach((row,i)=>{
@@ -119,28 +124,32 @@ function gameRows(list,games,offset=0,motion=true) {
       const dy=previous.y-row.getBoundingClientRect().top;
       if(dy)animate(row,[{transform:'translateY('+dy+'px)'},{transform:'none'}],430);
     } else {
-      animate(row,[{opacity:0,transform:'translate('+direction*16+'px,6px)'},{opacity:1,transform:'none'}],300+i*65);
+      animate(row,[{opacity:0,transform:'translate('+direction*16+'px,6px)'},{opacity:1,transform:'none'}],300+Math.min(i,4)*45);
     }
   });
 }
-function pageResults(motion=true) {
-  const size=pieces(), total=Math.ceil(result.results.length/size);
-  page=Math.max(0,Math.min(page,total-1));
-  const list=el('games');
-  const items=result.results.slice(page*size,(page+1)*size);
-  gameRows(list,items,page*size,motion);
-  // Keep the paging controls in place when the last page has fewer games.
-  if(!motion)delete list.dataset.fullHeight;
-  if(items.length===size)list.dataset.fullHeight=list.offsetHeight;
-  const reserved=Number(list.dataset.fullHeight)||0;
-  list.style.marginBottom=page && items.length<size && motion
-    ? Math.max(0,reserved-list.offsetHeight)+'px' : '';
-  el('page').textContent=(page+1)+' / '+total;
-  el('prev-page').disabled=page===0;
-  el('next-page').disabled=page+1>=total;
-  el('page').parentElement.hidden=total<=1;
-  el('prev-page').ariaLabel=tr('Previous page','Попередня сторінка');
-  el('next-page').ariaLabel=tr('Next page','Наступна сторінка');
+function listSummary() {
+  const shown=result.results.length;
+  el('summary').textContent=tr('Showing ','Показано ')+number(shown)+tr(' of ',' з ')+number(result.count);
+  el('more').hidden=shown>=result.count;
+  el('more').removeAttribute('aria-disabled');
+}
+on('more',()=>{
+  if(pending || mode!=='list' || result.results.length>=result.count)return;
+  if(el('more').hasAttribute('aria-disabled'))return;
+  el('more').setAttribute('aria-disabled','true');
+  worker.postMessage({type:'more',id:request,offset:result.results.length,limit:batchSize});
+});
+function appendBatch({offset,results}) {
+  if(mode!=='list' || offset!==result.results.length)return;
+  result.results.push(...results);
+  const moveFocus=document.activeElement===el('more');
+  const scrollTop=el('stage').scrollTop;
+  gameRows(el('games'),results,offset);
+  listSummary();
+  el('feedback').textContent=el('summary').textContent;
+  if(moveFocus)el('games').children[offset]?.firstElementChild.focus({preventScroll:true});
+  el('stage').scrollTop=scrollTop;
 }
 function status() {
   const busy=failed || !ready || !result;
@@ -157,12 +166,13 @@ function status() {
   el('leaders').hidden=busy || !result.count;
   el('count').hidden=busy;
   el('rank-title').textContent=!busy && !result.count ? tr('No games found','Ігор не знайдено') :
-    mode==='setup'?tr('For your table',filters().players===1?'Для одного гравця':'Для вашої компанії'):tr('Top picks','Зараз у топі');
+    hasPreferences() || hasFilters()?tr('Top picks','Зараз у топі'):topTitle();
   form.querySelector('.go').disabled=failed||(!busy && !result.count);
 }
 function fit() {
   if(!play.open)return;
   const box=el('workspace');
+  if(box.dataset.mode==='list'){box.style.transform='none';return;}
   const scale=Math.min(1,(el('stage').clientHeight-6)/box.offsetHeight);
   box.style.transform='scale('+scale+')';
 }
@@ -182,22 +192,20 @@ function render(motion=true) {
     if(i===['setup','quiz','list'].indexOf(mode))item.setAttribute('aria-current','step');
     else item.removeAttribute('aria-current');
   }
-  (list?el('summary'):el('rank-title').parentElement).append(el('edit-filters'));
-  el('edit-filters').hidden=mode==='setup';
-  (list?el('actions'):el('finish').parentElement).prepend(el('back'));
-  el('back').hidden=list && !rounds.length;
+  el('edit-filters').hidden=!quiz || !rounds.length;
+  const backParent=list?el('list-tools'):el('finish').parentElement;
+  if(el('back').parentElement!==backParent)backParent.prepend(el('back'));
+  el('back').textContent=tr('← Back','← Назад');
   status();
   if(!result || failed){fit();return;}
   const {count,results,next}=result;
-  const summary=tr('Matching games · ','Ігор за вашими умовами · ')+number(count);
+  const summary=(hasFilters()?tr('Matching games · ','Ігор за вашими умовами · '):tr('Games in catalogue · ','Ігор у каталозі · '))+number(count);
   el('count').textContent=count?summary:tr('Try more time or a lower rating.','Спробуйте збільшити час або знизити рейтинг.');
   if(list){
-    const label=textElement('span',tr('Showing ','Відібрано ')+results.length+tr(' of ',' з ')+number(count));
-    el('summary').replaceChildren(label,el('edit-filters'));
-    el('resume').hidden=!next;
-    el('restart').hidden=!rounds.length;
-    el('back').textContent=tr('← Undo last answer','← Змінити відповідь');
-    pageResults(motion);
+    el('results-title').textContent=hasFilters()||hasPreferences()?tr('Your picks','Ваша добірка'):topTitle();
+    gameRows(el('games'),results,0,motion);
+    listSummary();
+    if(motion)el('stage').scrollTop=0;
   } else {
     gameRows(el('leaders'),results.slice(0,3),0,motion);
     if(quiz && next){
@@ -213,7 +221,6 @@ function render(motion=true) {
         is_heavy_game:tr('Detailed rules and several moves to plan ahead.','Детальні правила й планування на кілька ходів уперед.')
       };
       el('hint').textContent=hint[next]||'';
-      el('back').textContent=rounds.length?tr('← Back','← Назад'):tr('← Filters','← До умов');
       if(motion && !entering)enter(el('prompt'),direction);
     }
   }
@@ -224,7 +231,8 @@ function render(motion=true) {
 }
 function switchMode(next,dir=1){
   entering=mode!==next;
-  mode=next;direction=dir;page=0;
+  if(next==='list')listOrigin=mode==='setup'?'setup':result?.next?'quiz':'completed';
+  mode=next;direction=dir;
   nextFocus=({setup:'setup-title',quiz:'question',list:'results-title'})[mode];
 }
 function update(){
@@ -235,7 +243,7 @@ function update(){
   answers.inert=true;
   el('direct').disabled=true;
   worker.postMessage({type:'rank',id,filters:filters(),answers:rounds,ml:el('model').checked,
-    limit:Number(el('limit').value),finished:false});
+    limit:batchSize,finished:false});
 }
 function load(){
   worker?.terminate();
@@ -244,7 +252,7 @@ function load(){
   const error=()=>{
     failed=true;ready=pending=false;mode='setup';result=null;nextFocus=null;render(false);
   };
-  try{worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});}
+  try{worker=new Worker(new URL('./worker.js?v=list-2',import.meta.url),{type:'module'});}
   catch{error();return;}
   worker.onerror=error;
   worker.onmessage=({data})=>{
@@ -255,7 +263,9 @@ function load(){
       maxQuestions=data.limit;ready=true;
       if(play.open)update();
     }
-    if(data.type!=='ranked' || data.id!==request || !play.open)return;
+    if(data.id!==request || !play.open)return;
+    if(data.type==='batch')return appendBatch(data);
+    if(data.type!=='ranked')return;
     result=data;pending=false;
     if(awaitingQuiz){awaitingQuiz=false;switchMode("quiz");}
     answers.inert=false;el('direct').disabled=false;
@@ -299,36 +309,24 @@ answers.addEventListener('click',event=>{
   update();
 });
 on('back',()=>{
-  if(!rounds.length)return setup();
+  if(mode==='list' && listOrigin==='quiz'){
+    switchMode('quiz',-1);update();return;
+  }
+  if(!rounds.length || (mode==='list' && listOrigin==='setup'))return setup();
   rounds.pop();switchMode('quiz',-1);update();
 });
-on('restart',()=>{rounds.length=0;switchMode('quiz',-1);update();});
 on('edit-filters',setup);
 on('clear',()=>{
   for(const key of ['players','minutes','weight','rating'])el(key).value='0';
   resetCustom();rounds.length=0;switchMode('quiz');update();
 });
 for(const key of ['finish','direct'])on(key,()=>{switchMode('list');update();});
-on('resume',()=>{switchMode('quiz',-1);update();});
-for(const [id,dir] of [['prev-page',-1],['next-page',1]])on(id,()=>{
-  page+=dir;direction=dir;pageResults();fit();
-  if(el(id).disabled)focus(dir===1?'prev-page':'next-page');
-});
-for(const key of ['model','limit'])el(key).addEventListener('change',()=>{page=0;update();});
-on('settings',()=>{el('options').showModal();enter(el('options').firstElementChild);});
+el('model').addEventListener('change',update);
 on('close-game',()=>el('details').close());
-for(const id of ['details','options'])on(id,event=>{if(event.target===el(id))el(id).close();});
+on('details',event=>{if(event.target===el('details'))el('details').close();});
 on('switch',()=>el('lang').click());
 document.addEventListener('portfolio-language',()=>render(false));
-window.addEventListener('resize',()=>{
-  if(!play.open)return;
-  if(mode==='list' && result?.count)pageResults(false);
-  fit();
-});
-for(const img of document.querySelectorAll('.shelf img')){
-  img.addEventListener('error',()=>img.remove(),{once:true});
-  if(img.complete && !img.naturalWidth)img.remove();
-}
+window.addEventListener('resize',fit);
 function openFinder(){
   if(play.open)return;
   play.showModal();
@@ -340,7 +338,7 @@ function openFinder(){
 }
 function closeFinder(){
   request++;
-  el('options').close();el('details').close();play.close();
+  el('details').close();play.close();
   if(['#finder','#setup-title'].includes(location.hash)){
     if(window.history.state?.finder)window.history.back();
     else window.history.replaceState(null,'',location.pathname+location.search);

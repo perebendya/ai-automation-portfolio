@@ -1,4 +1,4 @@
-import {Finder} from "./engine.js";
+import {Finder} from "./engine.js?v=list-2";
 
 async function readJSON(path) {
   const response = await fetch(new URL(path, import.meta.url));
@@ -12,7 +12,7 @@ async function readJSON(path) {
   return new Response(stream).json();
 }
 
-let finder;
+let finder, ranking, rankingId;
 async function load() {
   const [manifest, rules, model] = await Promise.all([
     readJSON("data/catalogue.json"), readJSON("ranking.json"), readJSON("models/trees.json")
@@ -30,8 +30,15 @@ async function load() {
 self.onmessage = async ({data}) => {
   try {
     if (data.type === "load") await load();
-    else if (data.type === "rank")
-      postMessage({type:"ranked", id:data.id, ...finder.rank(data.filters, data.answers, data.ml, data.limit, data.finished)});
+    else if (data.type === "rank") {
+      rankingId = data.id;
+      ranking = finder.ranking(data.filters, data.answers, data.ml, data.finished);
+      const {count, next, slice} = ranking;
+      postMessage({type:"ranked", id:data.id, count, next, results:slice(0, data.limit)});
+    } else if (data.type === "more" && data.id === rankingId) {
+      postMessage({type:"batch", id:data.id, offset:data.offset,
+        results:ranking.slice(data.offset, data.offset + data.limit)});
+    }
   } catch (error) {
     postMessage({type:"error", message:error.message});
   }

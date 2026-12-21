@@ -77,6 +77,12 @@ export class Finder {
   }
 
   rank(filters, history, useModel, limit, finished = false) {
+    const {count, next, slice} = this.ranking(filters, history, useModel, finished);
+    return {count, next, results:slice(0, limit)};
+  }
+
+  // Keep the sorted candidates in the worker and materialize only visible batches.
+  ranking(filters, history, useModel, finished = false) {
     const c = this.columns;
     const answers = history.map(a => ({q: this.questions.find(q => q.feature === a.feature), value:a.value}))
       .filter(a => a.q && a.value !== "s");
@@ -109,7 +115,7 @@ export class Finder {
       }
       games.sort((a,b) => b.score - a.score || a.index - b.index);
     }
-    const results = games.slice(0, limit).map(({index}) => {
+    const slice = (start, end) => games.slice(start, end).map(({index}) => {
       const r = this.rows[index];
       const matches = answers.filter(a => a.value === "y" && r[a.q.col] === 1 && a.q.known.every(i => r[i] > 0)).map(a => a.q.feature);
       return {
@@ -119,6 +125,6 @@ export class Finder {
         categories:r[c.categories_raw], mechanics:r[c.mechanics_raw], matches
       };
     });
-    return {count:games.length, next:next?.feature ?? null, results};
+    return {count:games.length, next:next?.feature ?? null, slice};
   }
 }

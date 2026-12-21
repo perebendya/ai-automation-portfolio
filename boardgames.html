@@ -5,7 +5,7 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
   <meta name="description" content="Find a game for your table with Dariia Kukla’s adaptive board-game recommender." data-uk-description="Підбери настільну гру для своєї компанії за допомогою рекомендаційної системи Дарії Кукли.">
   <link rel="stylesheet" href="portfolio-nav.css">
-  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="boardgames.css?v=finder-1">
+  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="boardgames.css?v=finder-list-2">
 </head><body>
 <a class="skip" href="#main-content" data-uk="До підбору гри">Skip to the finder</a>
 <header class="portfolio-masthead"><div class="wrap">
@@ -27,13 +27,9 @@
       <p data-uk="Любите грати в команді чи кожен за себе? Від ваших відповідей залежить, які ігри побачите першими.">Play as a team or compete against each other? Your answers decide which games come first.</p>
       <button class="primary" type="button" id="start" hidden aria-haspopup="dialog" data-uk="Підібрати гру">Find a game</button>
     </header>
-    <figure class="samples">
-      <div class="shelf">
-        <a href="https://boardgamegeek.com/boardgame/178900" target="_blank" rel="noopener noreferrer"><img src="https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__small/img/1iZav_8ZqurrDbvkZA9GcFhB5x0=/fit-in/200x150/filters:strip_icc()/pic8907965.jpg" alt="" referrerpolicy="no-referrer">Codenames</a>
-        <a href="https://boardgamegeek.com/boardgame/68448" target="_blank" rel="noopener noreferrer"><img src="https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__small/img/BUOso8b0M1aUOkU80FWlhE8uuxc=/fit-in/200x150/filters:strip_icc()/pic7149798.jpg" alt="" referrerpolicy="no-referrer">7 Wonders</a>
-        <a href="https://boardgamegeek.com/boardgame/822" target="_blank" rel="noopener noreferrer"><img src="https://cf.geekdo-images.com/peUgu3A20LRmAXAMyDQfpQ__small/img/oEEslN-EGqh82sNI6Aj4_MFXYg0=/fit-in/200x150/filters:strip_icc()/pic8621446.jpg" alt="" referrerpolicy="no-referrer">Carcassonne</a>
-      </div>
-      <figcaption data-uk="Для чотирьох гравців · до 45 хв">For four players · up to 45 min</figcaption>
+    <figure>
+      <img class="game-night" src="assets/game-night.webp?v=meeple-pyramid" alt="" width="1023" height="682" fetchpriority="high">
+      <figcaption class="photo-credit"><a href="https://www.flickr.com/photos/mhl20/4269041592/" title="Carcassonne Meeple Pyramid"><span data-uk="Фото Марка Лонґера">Photo by Mark Longair</span></a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license">CC BY-SA 2.0</a></figcaption>
     </figure>
   </div>
   <noscript><p>Увімкніть JavaScript для підбору. Enable JavaScript to find games.</p></noscript>
@@ -52,10 +48,10 @@
           <h2 id="setup-title" tabindex="-1"><span data-uk="Скільки вас і">How many players,</span> <em data-uk="скільки є часу?">how much time?</em></h2>
           <p data-uk="Відповідайте на запитання або одразу відкрийте добірку.">Answer a few questions or go straight to your picks.</p>
       <fieldset class="filters"><legend class="sronly" data-uk="Умови гри">Table settings</legend>
-      <div><label for="players" data-uk="Гравців">Players</label>
+      <div><label for="players" data-uk="Кількість гравців">Players</label>
         <span class="select-shell"><select id="players">
           <option value="0" data-uk="Будь-яка">Any</option>
-          <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
           <option value="custom" data-uk="Інша кількість">Other size</option>
         </select></span>
         <div id="custom-size" hidden><label for="customPlayers" data-uk="Точна кількість">Exact size</label><input id="customPlayers" type="number" min="1" step="1" value="13"></div>
@@ -64,7 +60,7 @@
         <option value="0" data-uk="Будь-який">Any</option>
         <option value="15" data-uk="До 15 хв">Up to 15 min</option>
         <option value="30" data-uk="До 30 хв">Up to 30 min</option>
-        <option selected value="45" data-uk="До 45 хв">Up to 45 min</option>
+        <option value="45" data-uk="До 45 хв">Up to 45 min</option>
         <option value="60" data-uk="До 60 хв">Up to 60 min</option>
         <option value="90" data-uk="До 90 хв">Up to 90 min</option>
         <option value="120" data-uk="До 120 хв">Up to 120 min</option>
@@ -113,34 +109,20 @@
           <button class="link" id="direct" data-uk="Переглянути добірку →">See all picks →</button>
         </aside>
         <section id="list" hidden>
-          <header class="row">
-            <h2 id="results-title" tabindex="-1" data-uk="Ваша добірка">Your picks</h2>
-            <button class="link" id="settings" aria-haspopup="dialog" data-uk="Налаштування">Settings</button>
-          </header>
-          <div id="summary" class="row"></div>
-          <ol id="games"></ol>
-          <nav class="pages">
-            <button id="prev-page">←</button><span id="page" aria-live="polite"></span><button id="next-page">→</button>
-          </nav>
-          <div class="row" id="actions">
-            <button id="resume" class="link" data-uk="Продовжити підбір">Keep refining</button>
-            <button id="restart" class="link" data-uk="Пройти ще раз">Start over</button>
+          <div class="row" id="list-tools">
+            <label class="model"><input type="checkbox" id="model" role="switch" aria-describedby="model-help" checked><span data-uk="Враховувати ML">Use ML</span></label>
+            <span id="model-help" class="sronly" data-uk="Оцінка моделі становить 30% бала.">The model contributes 30% of the score.</span>
           </div>
+          <header class="row results-heading">
+            <h2 id="results-title" tabindex="-1">Top games</h2>
+            <span id="summary"></span>
+          </header>
+          <ol id="games" aria-labelledby="results-title"></ol>
+          <button id="more" type="button" aria-controls="games" data-uk="Показати ще">Show more</button>
         </section>
       </div>
     </div>
     <div class="sronly" id="feedback" role="status"></div>
-  </dialog>
-  <dialog id="options" class="sheet" aria-labelledby="options-head">
-    <form method="dialog">
-      <h2 id="options-head" data-uk="Налаштування добірки">Shortlist settings</h2>
-              <div class="result-controls">
-          <label class="model"><input type="checkbox" id="model" aria-describedby="model-help" checked><span data-uk="Враховувати оцінку моделі">Use the model’s score</span></label>
-          <label class="limit"><span data-uk="Показати">Show</span><span class="select-shell"><select id="limit"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></span></label>
-        </div>
-<p id="model-help" data-uk="Модель дає 30% бала. Вимкніть її, щоб порівняти ігри лише за рейтингом і відповідями.">The model contributes 30% of the score. Switch it off to rank by popularity and your answers alone.</p>
-      <button class="primary" data-uk="Готово">Done</button>
-    </form>
   </dialog>
   <dialog id="details" class="sheet" aria-labelledby="game-name">
     <div><button class="close" id="close-game">×</button><article id="game-info"></article></div>
@@ -148,7 +130,7 @@
   <details class="method" id="method">
     <summary data-uk="Про дипломну та алгоритм підбору">About the thesis and the ranking algorithm</summary>
     <p data-uk="Для бакалаврської роботи із системного аналізу я побудувала систему рекомендацій на даних BoardGameGeek. Спочатку система залишає ігри, які відповідають вашим умовам. Після кожної відповіді вона перераховує бали й обирає наступне запитання за тим, як добре воно розділяє перших 200 кандидатів.">For my bachelor’s thesis in systems analysis, I built this recommender using BoardGameGeek data. The finder filters games to fit your table, updates their scores after each answer, and picks the next question by how well it separates the leading 200 candidates.</p>
-    <p data-uk="Навчена модель оцінює кожну гру за 94 характеристиками й дає 30% підсумкового бала. Решта 70% — початковий рейтинг і ваші відповіді. Для навчання я використовувала синтетичні сценарії. У налаштуваннях добірки можна вимкнути модель і порівняти результат.">The gradient boosting model scores each game using 94 features and supplies 30% of the final score. The starting rank and your answers supply the other 70%. I trained the model on synthetic scenarios. Turn it off in the shortlist settings to compare the results.</p>
+    <p data-uk="Навчена модель оцінює кожну гру за 94 характеристиками й дає 30% підсумкового бала. Решта 70% — початковий рейтинг і ваші відповіді. Для навчання я використовувала синтетичні сценарії. Над списком ігор можна вимкнути ML і порівняти результати.">The gradient boosting model scores each game using 94 features and supplies 30% of the final score. The starting rank and your answers supply the other 70%. I trained the model on synthetic scenarios. Turn ML off above the list to compare the results.</p>
     <a href="https://github.com/perebendya/ai-automation-portfolio/tree/main/board-game-finder" data-uk="Код, модель і запуск на Python">Source code, model and Python app</a>
   </details>
 </main>
@@ -157,5 +139,5 @@
     <p data-uk="Дарія Кукла · Київ">Dariia Kukla · Kyiv</p>
   </div>
 </footer>
-<script src="portfolio.js?v=tracker-tab"></script><script type="module" src="board-game-finder/site.js?v=finder-1"></script>
+<script src="portfolio.js?v=tracker-tab"></script><script type="module" src="board-game-finder/site.js?v=finder-list-2"></script>
 </body></html>
