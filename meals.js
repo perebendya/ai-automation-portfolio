@@ -119,11 +119,16 @@ document.querySelector('#open-screen').addEventListener('click', () => {
   }
   // Three 3x3 photo sheets. Coordinates follow the recipe IDs used by week().
   const sheets=[
-    ['fishPasta','fishSalad','fishBowl','tuna','hummus','cheeseWrap','vegPasta','tofuSalad','vegTray'],
+    ['fishPasta','fishSalad','fishBowl',null,null,null,'vegPasta','tofuSalad','vegTray'],
     ['oats','curd','fruit','egg','scramble','omelet','skillet','chickenSalad','tray'],
     ['yogurt','toast','beanToast','salad','bowl','rice','beanStew','fastSoup','stew']
   ];
   function dishPhoto(key) {
+    const wrap = ['tuna', 'hummus', 'cheeseWrap'].indexOf(key);
+    if (wrap !== -1) {
+      return '<span class="food-photo" aria-hidden="true" style="background-image:url(assets/meal-lavash.webp);'+
+        'background-size:153% 306%;background-position:50% '+(wrap * 50)+'%"></span>';
+    }
     const sheet=sheets.findIndex(row=>row.includes(key));
     if(sheet<0) {
       const file=key==='pasta'?'chicken-spaghetti':'chickpea-tomato-soup';
