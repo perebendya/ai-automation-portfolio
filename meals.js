@@ -161,16 +161,15 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     get('goal-help').textContent=goalHelp();
     get('brief-art').innerHTML=previewPhotos();
   }
-  function friday() {
-    if (get('swap').checked) return hasFish() ? 'hummus' : 'cheeseWrap';
-    return hasFish()?'tuna':'hummus';
-  }
-  function week() {
+  let editedWeek=null;
+  const undoStack=[];
+  const week=()=>editedWeek || initialWeek();
+  function initialWeek() {
     const fish=hasFish(), meat=hasMeat(), fast=quick();
     const light=selection('goal')==='light', protein=selection('goal')==='protein';
     const main=meat?(fast?'skillet':'stew'):(fast?'beanToast':'beanStew');
     const pasta=light?(meat?'chickenSalad':fish?'fishSalad':'tofuSalad') :
-      meat?'pasta':fish?'fishPasta':'vegPasta';
+      meat?(fast?'chickenSalad':'pasta'):fish?'fishPasta':'vegPasta';
     const weekend=meat?(fast?'skillet':'tray'):fish?'fishBowl':(fast?'tofuSalad':'vegTray');
     const lunch=fast?'fastSoup':'soup';
     const breakfast=light?'fruit':protein?'curd':'oats';
@@ -180,7 +179,7 @@ document.querySelector('#open-screen').addEventListener('click', () => {
       [light?'omelet':'egg',fast?'salad':main,pasta],
       ['yogurt',fast?'beanToast':pasta,fast?'rice':lunch],
       [protein?'curd':light?'omelet':'toast',fast?'tofuSalad':lunch,thursday],
-      [breakfast,fast?'fastSoup':thursday,friday()],
+      [breakfast,fast?'fastSoup':thursday,fish?'tuna':'hummus'],
       ['yogurt',protein?'scramble':light?'tofuSalad':'salad',weekend],
       [protein?'curd':'egg',fast?(fish?'fishSalad':'omelet'):weekend,fast?'vegPasta':'bowl']
     ];
@@ -270,23 +269,37 @@ document.querySelector('#open-screen').addEventListener('click', () => {
       : (n>1 ? n+' × ' : '') + amount(line.id,size)).join(' + ');
   }
   function trace(data) {
-    const dinner=tr(...meals[week()[1][2]]);
+    const plan=week();
+    const dinner=tr(...meals[plan[1][2]]);
+    const paired=!quick() && plan[1][2]===plan[2][1];
     const remaining=names(data.covered);
     return [
       [tr('Звіряю ваші вподобання','Checking preferences'),preferences()],
-      [tr('Планую сніданки, обіди й вечері','Planning seven days'),quick()?
-        tr('Беру консервований нут, щоб не замочувати його звечора. У вівторок на вечерю — ','I’ll use canned chickpeas to avoid overnight soaking. Tuesday dinner is ')+dinner.toLowerCase()+'.':
-        tr('У вівторок на вечерю — ','Tuesday dinner is ')+dinner.toLowerCase()+tr('. Готуємо чотири порції, дві залишаємо на обід у середу.','. Cook four portions and save two for Wednesday lunch.')],
-      [tr('Перевіряю запаси','Checking the pantry'),get('stock').checked?
-        tr('Удома вже є ','We already have enough ')+remaining+'.':
+      [tr('Планую сніданки, обіди й вечері','Planning seven days'),
+        tr('У вівторок на вечерю — ','Tuesday dinner is ')+dinner.toLowerCase()+'.'+
+        (paired ? tr(' Готуємо чотири порції, дві залишаємо на обід у середу.',' Cook four portions and save two for Wednesday lunch.') :
+          tr(' У середу на обід — ',' Wednesday lunch is ')+tr(...meals[plan[2][1]]).toLowerCase()+'.')],
+      [tr('Перевіряю запаси','Checking the pantry'),get('stock').checked ?
+        (remaining ? tr('Удома вже є ','We already have enough ')+remaining+'.' :
+          tr('Кожен продукт зі списку потрібно докупити.','Every item on the list needs topping up.')) :
         tr('Рахую всі основні продукти без домашніх запасів.','Planning to buy all key ingredients without pantry stock.')],
       [tr('Порівнюю пропозиції «Сільпо»','Comparing Silpo offers'),offerText(data)],
       [selected().length ? tr('Шукаю акції на улюблені продукти','Checking your favourites for deals') : tr('Звіряю список із меню','Checking the shopping list'),dealsText(data)],
       [tr('Збираю кошик','Building the cart'),tr('За списком виходить ','The grocery total is ')+money(data.total)+tr('. Перед замовленням перевірте кошик у «Сільпо».','. Review the cart in Silpo before placing your order.')]
     ];
   }
+  function sampleLine(data) {
+    return data.lines.find(line=>line.id==='yogurt') ||
+      data.lines.find(line=>!favourites.includes(line.id) && !weighted.has(line.id)) || data.lines[0];
+  }
   function offerText(data) {
     const yogurt=data.lines.find(line=>line.id==='yogurt');
+    if(!yogurt || yogurt.need<=600) {
+      const item=sampleLine(data);
+      return product(item.id)+tr(' на тиждень — ',' for the week — ')+amount(item.id,item.need)+
+        (item.have?tr('. Удома є ','. Already at home: ')+amount(item.id,item.have):'')+
+        tr('. У кошику — ','. In the cart: ')+packText(item)+tr(' за ',' for ')+money(item.price)+'.';
+    }
     const smallCost=Math.ceil(yogurt.need/300)*44;
     return tr('На тиждень треба '+yogurt.need+' г йогурту. Беру ','You need '+yogurt.need+' g of yogurt. I chose ')+packText(yogurt)+
       tr(' за ',' for ')+money(yogurt.price)+tr('. Лише маленькими упаковками по 300 г вийшло б ','. Buying only 300 g tubs would cost ')+money(smallCost)+'.';
@@ -329,15 +342,19 @@ document.querySelector('#open-screen').addEventListener('click', () => {
   function renderPlan() {
     get('chosen').textContent=tr('7 днів на двох','7 days for two')+' · '+
       Array.from(form.querySelectorAll('input:checked'),input=>input.nextElementSibling.textContent).join(' · ');
-    get('swap-label').textContent=hasFish()
-      ? tr('У пʼятницю замінити тунець у лаваші на хумус','Swap tuna for hummus in Friday’s wraps')
-      : tr('У пʼятницю замінити хумус у лаваші на кисломолочний сир','Swap hummus for cottage cheese in Friday’s wraps');
+    const original=initialWeek();
+    get('undo-edit').hidden=!undoStack.length;
     get('schedule').innerHTML='<caption class="sronly">'+tr('План харчування на 7 днів','Seven-day meal plan')+
       '</caption><thead><tr><th scope="col">'+tr('День','Day')+'</th>'+
       headings.map(h=>'<th scope="col">'+tr(...h)+'</th>').join('')+'</tr></thead><tbody>'+
       week().map((row,i)=>'<tr><th scope="row">'+tr(...days[i])+'</th>'+
-        row.map((key,j)=>'<td data-label="'+tr(...headings[j])+'"'+(i===4&&j===2?' class="swappable"':'')+'>'+
-          tr(...meals[key])+'</td>').join('')+'</tr>').join('')+'</tbody>';
+        row.map((key,j)=>{
+          const index=i*3+j;
+          const label=tr(...meals[key]);
+          return '<td data-label="'+tr(...headings[j])+'"><button type="button" data-edit="'+index+
+            '" aria-haspopup="dialog" aria-label="'+slotLabel(index)+' · '+label+tr(' · Замінити',' · Swap')+
+            '" class="'+(original[i][j]!==key?'changed':'')+'">'+label+'</button></td>';
+        }).join('')+'</tr>').join('')+'</tbody>';
     renderPicks();
   }
   function shoppingPrompt() {
@@ -355,8 +372,7 @@ document.querySelector('#open-screen').addEventListener('click', () => {
   function renderCart() {
     const data=basket(), {lines,covered,total,saving}=data;
     const log=trace(data);
-    const stockText = covered.length ? tr('Удома вже є ','Already at home: ')+names(covered)+'.'
-      : tr('Рахую кошик без домашніх запасів.','The cart includes all ingredients regardless of pantry stock.');
+    const stockText = log[2][1];
     get('explain').innerHTML='<p>'+stockText+'</p><p>'+offerText(data)+'</p><p>'+dealsText(data)+'</p>'+
       '<p class="next-order">'+tr('Тепер ваша черга. Перевірте товари й натисніть «Замовити» в демоверсії кошика.','Your turn. Review the items and tap “Place order” in the demo cart.')+'</p>';
     get('history').innerHTML=log.map(([label,copy])=>'<li><strong>'+label+'</strong> '+copy+'</li>').join('');
@@ -380,11 +396,11 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     let visual;
     if(!shopping()) visual='<div class="dish-strip">'+get('brief-art').innerHTML+'</div>';
     else {
-      const yogurt=data.lines.find(line=>line.id==='yogurt');
+      const sample=sampleLine(data);
       const deals=data.lines.filter(line=>favourites.includes(line.id));
       const finding=[
         [tr('Запаси вдома','In the pantry'),data.covered.length ? listOf(data.covered.slice(0,3).map(product)) : tr('Без запасів','No stock used')],
-        [product('yogurt')+' · '+packText(yogurt),money(yogurt.price)],
+        [product(sample.id)+' · '+packText(sample),money(sample.price)],
         [tr('Улюблені продукти зі знижкою','Favourites on sale'),deals.length ? deals.map(line=>icons[line.id]+' '+money(line.price)).join(' · ') : tr('Без додаткових покупок','No extras')],
         [tr('Кошик у «Сільпо»','Silpo cart'),money(data.total)]
       ][step-2];
@@ -541,14 +557,23 @@ document.querySelector('#open-screen').addEventListener('click', () => {
   get('cart-info').addEventListener('click',()=>{showInfo=!showInfo;layoutDemo();});
   get('demo-lang').addEventListener('click',()=>get('lang').click());
   window.addEventListener('resize',layoutDemo);
-  function configure() {get('swap').checked=false;planDay=0;show('preferences');}
+  function configure() {planDay=0;show('preferences');}
   function openDemo() {
     if(demo.open) return;
+    clearEdits();
     if(location.hash!=='#menu') history.pushState({mealDemo:true},'','#menu');
+    // Prepare the photo sheets before the first swap, including on reduced motion.
+    for(const file of ['meal-dishes-1.webp','meal-dishes-2.webp','meal-dishes-3.webp','meal-lavash.webp',
+                       'meal-chicken-spaghetti.jpg?v=2','meal-chickpea-tomato-soup.jpg?v=2']) {
+      const image=new Image();
+      image.src='assets/'+file;
+      image.decode().catch(()=>{});
+    }
     demo.showModal();
     configure();
   }
   function closeDemo() {
+    picker.close();
     clearTimeout(timer);
     cancelFlights();
     view=null;
@@ -572,18 +597,100 @@ document.querySelector('#open-screen').addEventListener('click', () => {
     event.preventDefault();
     openDemo();
   }));
-  form.addEventListener('change',()=>{updateBrief();fitStage();});
+  form.addEventListener('change',()=>{clearEdits();updateBrief();fitStage();});
   form.addEventListener('submit',event=>{
     event.preventDefault();
     if(guided.matches&&prefPage<2) {goPref(1);return;}
-    get('swap').checked=false;
     start(0);
   });
   get('skip-run').addEventListener('click',finish);
   get('change').addEventListener('click',configure);
-  get('swap').addEventListener('change',()=>{
-    planDay=4;renderPlan();updatePlanDay();
-    get('week-status').textContent=tr('Вечеря в пʼятницю — ','Friday dinner — ')+tr(...meals[friday()]);
+  const picker=get('meal-picker');
+  let editing, companion;
+  function clearEdits() {
+    editedWeek=null;
+    undoStack.length=0;
+  }
+  function alternatives(index,plan) {
+    const current=plan[index], goal=selection('goal');
+    const breakfast={
+      light:['omelet','fruit','yogurt','curd','toast'],
+      protein:['curd','scramble','omelet','egg','cheeseWrap'],
+      regular:['oats','egg','yogurt','toast','omelet','curd','fruit']
+    };
+    const main={
+      light:['fishSalad','chickenSalad','tofuSalad','salad','omelet','fastSoup','hummus','cheeseWrap'],
+      protein:['fishBowl','skillet','scramble','tofuSalad','beanToast','tuna','cheeseWrap','salad'],
+      regular:['fishPasta','tray','vegTray','fishBowl','skillet','rice','soup','vegPasta','salad','beanToast','hummus','cheeseWrap']
+    };
+    const wraps=['tuna','hummus','cheeseWrap'];
+    const pool=index%3===0 ? breakfast[goal] : [...(wraps.includes(current)?wraps:[]),...main[goal]];
+    const slow=['soup','stew','tray','vegTray','beanStew','bowl','pasta'];
+    const candidates=[...new Set(pool)].filter(key=>{
+      const ingredients=meals[key][2];
+      return key!==current && (!ingredients.fillet || hasMeat()) && (!ingredients.tuna || hasFish()) &&
+        (!quick() || !slow.includes(key));
+    });
+    // Prefer variety within the day and week. Keep another filling easy to find.
+    const sameDay=plan.slice(dayOf(index)*3,dayOf(index)*3+3);
+    if(sameDay.includes('soup')) sameDay.push('fastSoup');
+    const preferred=key=>Boolean((hasFish() && meals[key][2].tuna) || (hasMeat() && meals[key][2].fillet));
+    const rank=key=>(sameDay.includes(key)?20:0)-(preferred(key)?2:0)+(wraps.includes(current)&&wraps.includes(key)?-10:0)
+      +plan.filter(other=>other===key).length;
+    candidates.sort((a,b)=>rank(a)-rank(b));
+    const original=initialWeek().flat()[index];
+    if(current!==original) candidates.unshift(original);
+    return [...new Set(candidates)].slice(0,3);
+  }
+  function editMeal(index) {
+    const plan=week().flat();
+    editing=index;
+    const other=index%3===2?index+2:index-2;
+    companion=!quick() && index%3!==0 && plan[index]===plan[other] ? other : null;
+    get('picker-date').textContent=tr(...dayNames[dayOf(index)])+' · '+tr(...headings[index%3]);
+    get('picker-current').textContent=tr('Зараз у меню — ','On the menu now — ')+tr(...meals[plan[index]]).toLowerCase();
+    get('dismiss-picker').setAttribute('aria-label',tr('Закрити без заміни','Close without swapping'));
+    get('pair-option').hidden=companion===null;
+    get('also-pair').checked=false;
+    if(companion!==null) {
+      const when=['в понеділок','у вівторок','у середу','в четвер','у пʼятницю','в суботу','в неділю'];
+      const day=dayOf(companion);
+      get('pair-text').textContent=tr('Замінити також '+(companion%3===1?'обід ':'вечерю ')+when[day],
+        'Also swap '+dayNames[day][1]+' '+headings[companion%3][1].toLowerCase());
+    }
+    get('replacements').innerHTML=alternatives(index,plan).map(key=>
+      '<button data-replace="'+key+'"><span class="swap-image">'+dishPhoto(key)+'</span>'+
+      '<span>'+tr(...meals[key])+'</span></button>').join('');
+    picker.showModal();
+  }
+  function refreshEdits(index) {
+    planDay=dayOf(index);
+    renderPlan();
+    layoutDemo();
+    get('schedule').querySelector('[data-edit="'+index+'"]').focus({preventScroll:true});
+    get('week-status').textContent=slotLabel(index)+' · '+tr(...meals[week()[planDay][index%3]]);
+  }
+  get('schedule').addEventListener('click',event=>{
+    const button=event.target.closest('[data-edit]');
+    if(button) editMeal(Number(button.dataset.edit));
+  });
+  get('dismiss-picker').addEventListener('click',()=>picker.close());
+  picker.addEventListener('click',event=>{if(event.target===picker) picker.close();});
+  get('replacements').addEventListener('click',event=>{
+    const chosen=event.target.closest('[data-replace]');
+    if(!chosen) return;
+    undoStack.push({index:editing,previous:editedWeek});
+    editedWeek=week().map(row=>row.slice());
+    const targets=[editing];
+    if(companion!==null && get('also-pair').checked) targets.push(companion);
+    for(const index of targets) editedWeek[dayOf(index)][index%3]=chosen.dataset.replace;
+    picker.close();
+    refreshEdits(editing);
+  });
+  get('undo-edit').addEventListener('click',()=>{
+    const {index,previous}=undoStack.pop();
+    editedWeek=previous;
+    refreshEdits(index);
   });
   get('favorites').addEventListener('change',renderPicks);
   get('jump-deals').addEventListener('click',()=>{

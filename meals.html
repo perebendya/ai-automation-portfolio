@@ -5,7 +5,7 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
   <meta name="description" content="Explore a SwiftUI meal planner and see how Codex builds a Silpo grocery cart using MCP." data-uk-description="Трекер харчування на SwiftUI. Склади меню на тиждень і подивись, як Codex враховує домашні запаси, коли збирає кошик у «Сільпо» через MCP.">
   <link rel="stylesheet" href="portfolio-nav.css?v=meals">
-  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="meals.css?v=studio-1">
+  <link rel="stylesheet" href="demo.css?v=portfolio-nav"><link rel="stylesheet" href="meals.css?v=edits-1">
 </head><body>
 <a class="skip" href="#menu" data-uk="До демо меню">Skip to meal demo</a>
 <header class="portfolio-masthead"><div class="wrap">
@@ -102,7 +102,8 @@
         <div id="plan">
           <div id="plan-days"></div><table id="schedule"></table>
           <div class="preferences">
-            <label><input type="checkbox" id="swap"><span id="swap-label"></span></label>
+            <span id="edit-tip" data-uk="Натисніть на страву, щоб замінити її.">Select a dish to swap it.</span>
+            <button class="text-link" id="undo-edit" hidden data-uk="↶ Скасувати заміну">↶ Undo swap</button>
             <label><input type="checkbox" id="stock" checked><span data-uk="Врахувати запаси вдома">Use pantry stock</span></label>
           </div>
         </div>
@@ -431,10 +432,20 @@
   </aside>
 </main>
 <footer class="footer"><div class="wrap"><p data-uk="Дарія Кукла · Київ">Dariia Kukla · Kyiv</p><div class="profile-links"><a href="https://github.com/perebendya/ai-automation-portfolio">GitHub</a><a href="https://www.linkedin.com/in/dariia-kukla">LinkedIn</a></div></div></footer>
+<dialog id="meal-picker" aria-labelledby="picker-title" aria-describedby="picker-current">
+  <div class="picker-body">
+    <button type="button" id="dismiss-picker" aria-label="Close" autofocus>×</button>
+    <p id="picker-date"></p>
+    <h2 id="picker-title" data-uk="Чим замінити страву?">Choose a replacement</h2>
+    <p id="picker-current"></p>
+    <label id="pair-option"><input type="checkbox" id="also-pair"><span id="pair-text"></span></label>
+    <div id="replacements"></div>
+  </div>
+</dialog>
 <dialog id="zoom">
   <form method="dialog"><button type="button" id="zoom-fit" data-uk="Умістити">Fit image</button><button data-uk="Закрити">Close</button></form>
   <div class="zoom-scroll" tabindex="0" role="region" aria-label="Zoom"><img alt=""></div>
 </dialog>
 <script src="portfolio.js?v=tracker-locales"></script>
-<script src="meals.js?v=studio-2"></script>
+<script src="meals.js?v=edits-1"></script>
 </body></html>

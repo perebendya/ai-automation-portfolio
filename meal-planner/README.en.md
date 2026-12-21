@@ -45,12 +45,12 @@ I use Codex to plan meals around two people’s preferences, time and kitchen eq
 
 The [web demo](https://perebendya.github.io/ai-automation-portfolio/meals.html?lang=en#menu) pauses after planning so you can review the week before shopping. [JavaScript](../meals.js) simulates the steps with short timers. You can skip the pauses, and reduced motion skips them automatically.
 
-“Try the demo” opens a full-window dialog. On a phone you can switch days, and long cart and pantry lists are paginated. Escape returns you to the case study.
+“Try the demo” opens a full-window dialog. On a phone you can switch days, and long cart and pantry lists are paginated. Escape dismisses the dish picker first, then returns you to the case study.
 
 `previewPhotos()` picks three distinct dishes from the selected week. Choosing fish without meat puts a tuna dish first. Captions and photos share recipe IDs with the calendar. Preview images are AI-generated. The Mac screenshots use a sample month and a shortened apple cake recipe.
 
 1. `week()` maps four dietary choices, three goals and two cooking schedules to 24 different weekly menus. Each day has breakfast, lunch and dinner. Quick meals use canned chickpeas. With batch cooking, Tuesday dinner doubles as Wednesday lunch. The calorie deficit option shows lighter meal ideas without estimating individual energy needs.
-2. Each entry in `meals` has two localized names and ingredient quantities for two people. After any Friday dinner swap, `basket()` sums quantities by ingredient ID across the week and subtracts `pantry` stock once if enabled.
+2. Each entry in `meals` has two localized names and ingredient quantities for two people. Select any of the 21 meals to see three alternatives with photos. `alternatives()` takes the meal type, diet, goal and cooking time into account. By default a swap changes one meal. When dinner and the next day’s lunch share a batch, you can change both at once. `undoStack` keeps the previous plan for each swap. For the revised menu, `basket()` sums quantities by ingredient ID across the week and subtracts `pantry` stock once if enabled.
 3. For each shortfall, it compares pack combinations from `shelf` and picks the cheapest sufficient set. Ties favour less surplus. The default plan needs 840 g of yogurt. A 900 g tub costs ₴109, while three 300 g tubs cost ₴132.
 4. Optional favourites only go into the cart when discounted. Select pesto and chocolate to see just the pesto added. Savings use the regular prices of the actual packs selected.
 5. The [cart mockup](../meals.html) shows packs, prices and the total. “Place order” starts an animated delivery from the store to the kitchen. `newKitchen()` multiplies pack size by pack count and records the full delivery. For example, buying 900 g of yogurt and using 840 g leaves 60 g in the pantry.
