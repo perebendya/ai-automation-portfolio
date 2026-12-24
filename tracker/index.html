@@ -911,13 +911,6 @@ summary::-webkit-details-marker { display: none; }
   .today-blooms .just-bloomed .shoot { transform-origin: 24px 61px; animation: task-blooms .6s ease-out both; }
   @keyframes task-blooms { from { transform: scale(.75,.33); } to { transform: scale(1); } }
 }
-.compact-garden { display: none; }
-@media (max-width: 80rem) {
-  .garden-has-shoots .with-today .compact-garden { display: flex; align-items: end; justify-content: space-between;
-    pointer-events: none; height: 3.1rem; margin-bottom: -.5rem;
-    filter: brightness(calc(.24 + .76 * var(--terrain-light, 1))); }
-  .compact-garden svg { width: min(25%, 7rem); height: 100%; }
-}
 .today-progress strong { font-size: 1.3rem; line-height: 1; font-weight: 500; color: var(--met); font-variant-numeric: tabular-nums; }
 .today-progress progress { width: 100%; }
 .today-progress progress { appearance: none; display: block; height: .45rem; border: 0; border-radius: 1rem; overflow: hidden; background: var(--progress-track); color: var(--met); }
@@ -1250,7 +1243,6 @@ body:has(dialog[open]) > :is(.course-entrance, .worm-entrance) { visibility: hid
   .view-title .view-count { margin-inline-start: .5rem; color: var(--muted); font: 400 .875rem/1.4 var(--body); white-space: nowrap; }
   .with-today .view-title { margin: 1.35rem 0 .7rem; font: 500 1.5rem/1.25 var(--body); letter-spacing: -.025em; }
   .with-today .view-title span { color: inherit; font-weight: inherit; }
-  .garden-has-shoots .with-today .compact-garden { display: none; }
   .with-today .tracker-overview { background: color-mix(in srgb, var(--panel-base) 96%, var(--field-teal)); }
   .plan-body {
     grid-template-columns: minmax(0, 1fr);
@@ -3582,10 +3574,9 @@ function dailyGarden() {
   borders.append(foreground, canopy);
   world.append(hillside, feeding, borders);
 
-  // The same plants appear on the hillside and, when the gutters disappear, below the navigation.
-  const beds = ["west", "east"].map(side => {
+  const beds = Array.from({ length: 2 }, () => {
     const bed = svg("g", { class: "daily-bed" });
-    const foliage = svg("g", { id: "daily-" + side, class: "daily-foliage" });
+    const foliage = svg("g", { class: "daily-foliage" });
     const plant = svg("g", {});
     foliage.append(plant);
     bed.append(foliage);
@@ -3760,7 +3751,6 @@ function dailyGarden() {
         plant.append(shoot);
       }
     });
-    document.documentElement.classList.toggle("garden-has-shoots", done > 0);
     previousDone = done;
     visibleRunner = page;
   }
@@ -3844,16 +3834,6 @@ function prepPlant(item, color) {
     head.append(svg("circle", { r: 3.4, fill: "var(--pollen)" }));
   }
   return art;
-}
-
-function compactGarden() {
-  const strip = el("div", { class: "compact-garden", "aria-hidden": "true" });
-  for (const side of ["west", "east"]) {
-    const image = svg("svg", { viewBox: "-105 -245 210 259" });
-    image.append(svg("use", { href: "#daily-" + side }));
-    strip.append(image);
-  }
-  return strip;
 }
 
 function gardenRunnerNav(earned) {
@@ -4115,7 +4095,6 @@ function render(jobs, errors = [], prep = [], treePicks = {}) {
       el("h1", { class: "tracker-name" }, demoIsEnglish() ? "Tochka " : "Точка ", el("em", { text: demoIsEnglish() ? "Rostu" : "росту" }), el("small", { class: "demo-caption", text: "Демо · Вигадані вакансії" })),
       growthPlant(growthPaths),
       el("nav", { class: "tabs", "aria-label": "Розділи трекера" }, ...buttons)),
-    compactGarden(),
     heading,
     goal && applicationProgress(applied, sentToday, goal, slots, todayPicks, openJob),
     applicationGarden(growthPaths, openJob),
